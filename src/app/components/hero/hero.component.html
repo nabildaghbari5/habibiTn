@@ -1,0 +1,27 @@
+<section class="hero">
+  <div class="hero-background">
+    <img src="./assets/images/hero.png">
+  </div>
+
+  <div class="hero-content">
+    <div class="search-container">
+      <form class="search-form" (ngSubmit)="onSearch()">
+        <div class="search-input-group">
+          <input type="text" class="search-input" placeholder="Catégorie ou Prestataire" [(ngModel)]="searchCategory"
+            name="category" aria-label="Rechercher par catégorie ou prestataire" />
+        </div>
+
+        <div class="search-divider"></div>
+
+        <div class="search-input-group">
+          <input type="text" class="search-input" placeholder="Où ?" [(ngModel)]="searchLocation" name="location"
+            aria-label="Rechercher par localisation" />
+        </div>
+
+        <button type="submit" class="search-button" aria-label="Lancer la recherche">
+          Recherche
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
