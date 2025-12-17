@@ -6,12 +6,15 @@
 
 .image-section {
   flex: 0 0 40%;
-  background: linear-gradient(135deg, rgba(214, 57, 72, 0.9) 0%, rgba(110, 5, 21, 0.9) 100%),
-              url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80') center/cover no-repeat;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  
+  background-image: url('/assets/images/future.png'); // note le / au début
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 
   &::before {
     content: '';
@@ -20,8 +23,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(2px);
+   
   }
 }
 
@@ -36,7 +38,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 10px;
   overflow-y: auto;
 }
 
@@ -47,7 +49,7 @@
 
 .logo-container {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 20px;
 
   .logo-link {
     display: inline-block;
@@ -60,65 +62,12 @@
 }
 
 .form-title {
-  font-size: 32px;
+  font-size: 25px;
   font-weight: 700;
   color: #1a1a1a;
-  margin: 0 0 32px 0;
+  margin: 0 0 25px 0;
   text-align: center;
   letter-spacing: -0.5px;
-}
-
-.gmail-button {
-  width: 100%;
-  padding: 16px 24px;
-  background-color: #ffffff;
-  border: 2px solid #e5e7eb;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #1a1a1a;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: #d63948;
-    box-shadow: 0 4px 12px rgba(214, 57, 72, 0.15);
-    transform: translateY(-2px);
-  }
-
-  &:active {
-    transform: translateY(0);
-  }
-}
-
-.gmail-icon {
-  width: 24px;
-  height: 24px;
-}
-
-.separator {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  margin: 24px 0;
-  color: #9ca3af;
-  font-size: 14px;
-
-  &::before,
-  &::after {
-    content: '';
-    flex: 1;
-    border-bottom: 1px solid #e5e7eb;
-  }
-
-  span {
-    padding: 0 16px;
-  }
 }
 
 .register-form {
@@ -127,15 +76,17 @@
   gap: 20px;
 }
 
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
 .form-group {
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a4a4a;
+  margin-bottom: 8px;
 }
 
 .form-input,
@@ -161,22 +112,78 @@
   }
 }
 
-.select-wrapper {
+.date-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.role-selection {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.role-option {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #ffffff;
   position: relative;
 
-  .form-select {
-    appearance: none;
-    padding-right: 50px;
+  input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
   }
 
-  .select-arrow {
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-    color: #6b7280;
+  &:hover {
+    border-color: #d63948;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(214, 57, 72, 0.15);
   }
+
+  &.selected {
+    border-color: #d63948;
+    background: linear-gradient(135deg, #fff5f6 0%, #ffe5e8 100%);
+    box-shadow: 0 4px 16px rgba(214, 57, 72, 0.2);
+
+    .role-icon {
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+  }
+}
+
+.role-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  color: #d63948;
+  transition: all 0.3s ease;
+
+  svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.role-option span {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
 }
 
 .submit-button {
@@ -253,17 +260,19 @@
 
   .form-title {
     font-size: 28px;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
   }
 
-  .form-row {
+  .role-selection {
+    flex-direction: column;
+  }
+
+  .role-option {
+    min-width: 100%;
+  }
+
+  .date-inputs {
     grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .gmail-button {
-    padding: 14px 20px;
-    font-size: 14px;
   }
 }
 
@@ -283,9 +292,14 @@
     font-size: 15px;
   }
 
-  .gmail-icon {
-    width: 20px;
-    height: 20px;
+  .role-icon {
+    width: 48px;
+    height: 48px;
+
+    svg {
+      width: 28px;
+      height: 28px;
+    }
   }
 }
 

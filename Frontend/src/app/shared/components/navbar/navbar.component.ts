@@ -286,9 +286,9 @@ export class NavbarComponent {
     this.closeUserTypeModal();
     
     if (type === 'prestataire') {
-      this.router.navigate(['/inscription/prestataire']);
+      this.router.navigate(['auth/prestataire']);
     } else if (type === 'futur-marie') {
-      this.router.navigate(['/inscription/futur-marie']);
+      this.router.navigate(['auth/futur-marie']);  
     }
   }
 }

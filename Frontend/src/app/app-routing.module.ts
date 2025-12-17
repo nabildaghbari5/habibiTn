@@ -1,18 +1,31 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { RegisterFuturMarieComponent } from './components/register-futur-marie/register-futur-marie.component';
-import { RegisterPrestataireComponent } from './components/register-prestataire/register-prestataire.component';
+import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component';
+import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
 
 const routes: Routes = [
   {
-    path: 'inscription/futur-marie',
-    component: RegisterFuturMarieComponent
+    path: '',
+    component: MainLayoutComponent,
+    children: [
+      { path: '', loadChildren: () => import('./pages/public/public.module').then(m => m.PublicModule) },
+      { path: 'admin', loadChildren: () => import('./pages/admin/admin.module').then(m => m.AdminModule) }
+    ]
   },
+
   {
-    path: 'inscription/prestataire', 
-    component: RegisterPrestataireComponent 
-  }
-];
+    path: 'auth',
+    component: AuthLayoutComponent,
+    children: [
+      {  
+        path: '',
+        loadChildren: () =>
+          import('./auth/auth.module').then(m => m.AuthModule)
+      }
+    ]
+  },
+  
+]
 
 @NgModule({
   imports: [ 
