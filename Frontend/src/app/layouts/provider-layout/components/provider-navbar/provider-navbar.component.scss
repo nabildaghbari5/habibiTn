@@ -1,0 +1,527 @@
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/mixins';
+
+$primary-red: #EA475F;
+$burgundy-grad: linear-gradient(90deg, #A11B2F 0%, #EA475F 100%);
+$text-gray: #666666;
+$border-color: #E8E8E8;
+
+.provider-navbar {
+  background-color: #F8F9FA;
+  
+  .navbar-header {
+    padding: 1rem 0;
+    border-bottom: 1px solid $border-color;
+
+    .main-logo { 
+      height: 40px;
+      max-width: 100%;
+    }
+
+    .logo-wrapper {
+      svg {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+
+    .premium-divider {
+      width: 1px;
+      height: 30px;
+      background: #ccc;
+      margin: 0 1.5rem;
+    }
+
+    .premium-badge {
+      background: linear-gradient(93.03deg, #EA475F 0.75%, #6E0515 98.35%); 
+      color: white;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .customer-service {
+      text-align: right;
+    }
+
+    .service-label { 
+      color: #333; 
+      font-size: 0.9rem;
+      line-height: 1.4;
+      margin-bottom: 0.125rem;
+    }
+    
+    .phone-number { 
+      font-weight: 600; 
+      color: #333;
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+    
+    .profile-avatar {
+      width: 45px;
+      height: 45px;
+      background-color: $primary-red;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+  }
+
+  .navbar-navigation {
+    background-color: #FFFFFF;
+    padding: 0;
+
+    .gap-5 {
+      gap: 2.5rem;
+      margin-left: 0;
+    }
+
+    .nav-tab {
+      text-decoration: none;
+      color: #333;
+      padding: 1.5rem 0 0.5rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      min-width: fit-content;
+
+      .tab-content {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.1rem;
+        font-weight: 500;
+        margin-bottom: 10px;
+        white-space: nowrap;
+      }
+
+      .tab-icon { 
+        width: 28px; 
+        height: 28px;
+        flex-shrink: 0;
+      }
+
+      .tab-label {
+        white-space: nowrap;
+      }
+
+      .active-indicator {
+        height: 3px;
+        width: 100%;
+        background: transparent;
+        transition: background 0.3s;
+      }
+
+      &.active {
+        color: $primary-red;
+        .active-indicator { background: $primary-red; }
+      }
+    }
+
+    .progress-section {
+      padding-bottom: 1rem;
+      
+      .progress-label { 
+        color: #555; 
+        font-size: 0.95rem;
+        white-space: nowrap;
+      }
+      
+      .progress-text { 
+        color: $primary-red; 
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .progress-bar-container {
+        height: 12px;
+        background-color: #C4C4C4;
+        border-radius: 10px;
+        overflow: hidden;
+
+        .progress-fill {
+          height: 100%;
+          background: $burgundy-grad;
+          border-radius: 10px;
+          transition: width 0.3s ease;
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design - Large Tablets and below (lg)
+@include media-breakpoint-down(lg) {
+  .provider-navbar {
+    .navbar-header {
+      padding: 0.875rem 0;
+
+      .logo-wrapper {
+        svg {
+          height: 35px;
+        }
+      }
+
+      .premium-divider {
+        height: 25px;
+        margin: 0 1rem;
+      }
+
+      .premium-badge {
+        font-size: 0.75rem;
+        padding: 3px 10px;
+      }
+
+      .customer-service {
+        .service-label {
+          font-size: 0.8rem;
+        }
+
+        .phone-number {
+          font-size: 0.8rem;
+        }
+      }
+
+      .profile-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+    }
+
+    .navbar-navigation {
+      .gap-5 {
+        gap: 1.5rem;
+      }
+
+      .nav-tab {
+        padding: 1.25rem 0 0.5rem 0;
+
+        .tab-content {
+          font-size: 1rem;
+          gap: 10px;
+        }
+
+        .tab-icon {
+          width: 24px;
+          height: 24px;
+        }
+      }
+
+      .progress-section {
+        .progress-label {
+          font-size: 0.875rem;
+        }
+
+        .progress-text {
+          font-size: 0.875rem;
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design - Tablets and below (md)
+@include media-breakpoint-down(md) {
+  .provider-navbar {
+    .navbar-header {
+      padding: 0.75rem 0;
+
+      .logo-wrapper {
+        svg {
+          height: 30px;
+        }
+      }
+
+      .premium-divider {
+        height: 20px;
+        margin: 0 0.75rem;
+      }
+
+      .premium-badge {
+        font-size: 0.7rem;
+        padding: 2px 8px;
+      }
+
+      .customer-service {
+        margin-right: 0.75rem !important;
+
+        .service-label {
+          font-size: 0.75rem;
+        }
+
+        .phone-number {
+          font-size: 0.75rem;
+        }
+      }
+
+      .profile-avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+      }
+    }
+
+    .navbar-navigation {
+      .gap-5 {
+        gap: 1rem;
+      }
+
+      .nav-tab {
+        padding: 1rem 0 0.5rem 0;
+
+        .tab-content {
+          font-size: 0.9rem;
+          gap: 8px;
+        }
+
+        .tab-icon {
+          width: 20px;
+          height: 20px;
+        }
+
+        .tab-label {
+          font-size: 0.9rem;
+        }
+      }
+
+      .progress-section {
+        padding-bottom: 0.75rem;
+
+        .progress-label {
+          font-size: 0.8rem;
+        }
+
+        .progress-text {
+          font-size: 0.8rem;
+        }
+
+        .progress-bar-container {
+          height: 10px;
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design - Small devices and below (sm)
+@include media-breakpoint-down(sm) {
+  .provider-navbar {
+    .navbar-header {
+      padding: 0.625rem 0;
+
+      .logo-section {
+        .logo-wrapper {
+          svg {
+            height: 28px;
+          }
+        }
+
+        .premium-divider {
+          display: none;
+        }
+
+        .premium-badge {
+          font-size: 0.65rem;
+          padding: 2px 6px;
+          margin-left: 0.5rem;
+        }
+      }
+
+      .navbar-actions {
+        .customer-service {
+          margin-right: 0.5rem !important;
+
+          .service-label {
+            font-size: 0.7rem;
+          }
+
+          .phone-number {
+            font-size: 0.7rem;
+          }
+        }
+
+        .profile-avatar {
+          width: 32px;
+          height: 32px;
+          font-size: 0.85rem;
+        }
+      }
+    }
+
+    .navbar-navigation {
+      .gap-5 {
+        gap: 0.75rem;
+      }
+
+      .nav-tab {
+        padding: 0.875rem 0 0.5rem 0;
+
+        .tab-content {
+          font-size: 0.85rem;
+          gap: 6px;
+        }
+
+        .tab-icon {
+          width: 18px;
+          height: 18px;
+        }
+
+        .tab-label {
+          font-size: 0.85rem;
+        }
+      }
+
+      .progress-section {
+        padding-bottom: 0.625rem;
+
+        .progress-label {
+          font-size: 0.75rem;
+        }
+
+        .progress-text {
+          font-size: 0.75rem;
+        }
+
+        .progress-bar-container {
+          height: 8px;
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design - Extra small devices (xs)
+@include media-breakpoint-down(xs) {
+  .provider-navbar {
+    .navbar-header {
+      padding: 0.5rem 0;
+
+      .logo-section {
+        .logo-wrapper {
+          svg {
+            height: 24px;
+          }
+        }
+
+        .premium-badge {
+          font-size: 0.6rem;
+          padding: 2px 5px;
+        }
+      }
+
+      .navbar-actions {
+        .customer-service {
+          .service-label {
+            display: none;
+          }
+
+          .phone-number {
+            font-size: 0.65rem;
+          }
+        }
+
+        .profile-avatar {
+          width: 28px;
+          height: 28px;
+          font-size: 0.75rem;
+        }
+      }
+    }
+
+    .navbar-navigation {
+      .gap-5 {
+        gap: 0.5rem;
+      }
+
+      .nav-tab {
+        padding: 0.75rem 0 0.5rem 0;
+
+        .tab-content {
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .tab-icon {
+          width: 16px;
+          height: 16px;
+        }
+
+        .tab-label {
+          font-size: 0.75rem;
+        }
+      }
+
+      .progress-section {
+        .progress-label {
+          font-size: 0.7rem;
+        }
+
+        .progress-text {
+          font-size: 0.7rem;
+        }
+      }
+    }
+  }
+}
+
+// Very small screens - hide some elements and stack vertically
+@media (max-width: 576px) {
+  .provider-navbar {
+    .navbar-navigation {
+      .row {
+        flex-direction: column;
+        align-items: stretch !important;
+      }
+
+      .gap-5 {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 1rem;
+      }
+
+      .progress-section {
+        width: 100%;
+        margin-top: 0.5rem;
+        margin-left: 0 !important;
+      }
+    }
+  }
+}
+
+// Very small screens - hide some elements
+@media (max-width: 360px) {
+  .provider-navbar {
+    .navbar-header {
+      .navbar-actions {
+        .customer-service {
+          display: none;
+        }
+      }
+    }
+
+    .navbar-navigation {
+      .nav-tab {
+        .tab-label {
+          display: none;
+        }
+      }
+
+      .progress-section {
+        .progress-label {
+          font-size: 0.65rem;
+        }
+      }
+    }
+  }
+}

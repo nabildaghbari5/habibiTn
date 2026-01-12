@@ -128,10 +128,12 @@
 
       <div class="navbar-actions">
         <div class="enterprise-section">
-         
+          <a (click)="inscriptionPrestataire()" routerLink="/auth/prestataire" class="enterprise-title">Accès entreprise</a>
         </div>
-        <button class="btn btn-connexion">Connexion</button>
-        <button class="btn btn-inscription" (click)="openInscriptionModal()">Inscription</button>
+        <div class="buttons-container">
+          <button class="btn btn-connexion">Connexion</button>
+          <button class="btn btn-inscription" (click)="openInscriptionModal()">Inscription</button>
+        </div>
       </div>
     </div>
   </div>

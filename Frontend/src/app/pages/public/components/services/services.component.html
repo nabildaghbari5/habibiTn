@@ -1,0 +1,56 @@
+<section class="services">
+  <div class="services-container">
+    <!-- Header Section -->
+    <div class="services-header">
+      <h2 class="services-title">{{ title }}</h2>
+      <p class="services-subtitle">{{ subtitle }}</p>
+    </div>
+
+    <!-- Scrollable Cards Section -->
+    <div class="services-cards-wrapper">
+      <button 
+        class="scroll-button scroll-button-left" 
+        (click)="scrollLeft()"
+        aria-label="Faire défiler vers la gauche">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="services-cards-container">
+        <div 
+          *ngFor="let card of serviceCards" 
+          class="service-card"
+          (click)="onCategoryClick({ id: card.id, label: card.title })">
+          <div class="service-card-image">
+            <img [src]="card.imageUrl" [alt]="card.title" />
+          </div>
+          <div class="service-card-content">
+            <h3 class="service-card-title">{{ card.title }}</h3>
+            <p class="service-card-description">{{ card.description }}</p>
+          </div>
+        </div>
+      </div>
+
+      <button 
+        class="scroll-button scroll-button-right" 
+        (click)="scrollRight()"
+        aria-label="Faire défiler vers la droite">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Category Buttons Section -->
+    <div class="services-categories">
+      <button 
+        *ngFor="let category of categoryButtons" 
+        class="category-button"
+        (click)="onCategoryClick(category)">
+        {{ category.label }}
+      </button>
+    </div>
+  </div>
+</section>
+

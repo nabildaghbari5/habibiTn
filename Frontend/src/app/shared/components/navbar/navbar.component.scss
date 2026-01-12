@@ -57,8 +57,10 @@
 
   &-actions {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 16px;
+    justify-content: center;
+    gap: 8px;
     flex-shrink: 0;
   }
 }
@@ -66,6 +68,30 @@
 .enterprise-section {
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100%;
+  
+  .enterprise-title {
+    font-size: 18px;
+    font-weight: 600;
+    background: linear-gradient(to right, #EA475F, #6E0515);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+    white-space: nowrap;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    display: inline-block;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
   
   .enterprise-link {
     color: #d63948;
@@ -287,6 +313,15 @@
   }
 }
 
+.buttons-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
 .btn {
   padding: 10px 24px;
   border: none;
@@ -296,15 +331,16 @@
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
+  color: #ffffff;
 
   &-connexion {
-    background-color: #e85c6a;
+    background: linear-gradient(to right, #EA475F, #6E0515);
     color: #ffffff;
 
     &:hover {
-      background-color: #d63948;
+      opacity: 0.9;
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(214, 57, 72, 0.3);
+      box-shadow: 0 4px 12px rgba(234, 71, 95, 0.4);
     }
 
     &:active {
@@ -313,13 +349,13 @@
   }
 
   &-inscription {
-    background-color: #c5434f;
+    background: linear-gradient(to right, #EA475F, #6E0515);
     color: #ffffff;
 
     &:hover {
-      background-color: #b13943;
+      opacity: 0.9;
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(197, 67, 79, 0.3);
+      box-shadow: 0 4px 12px rgba(234, 71, 95, 0.4);
     }
 
     &:active {
@@ -383,6 +419,7 @@
   }
 
   .navbar-actions {
+  
     gap: 12px;
   }
 
@@ -618,8 +655,13 @@
     }
   }
 
-  .btn {
+  .buttons-container {
     width: 100%;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: 1;
     padding: 14px 24px;
     font-size: 15px;
   }

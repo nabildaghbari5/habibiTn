@@ -1,0 +1,50 @@
+<div class="dashboard-container">
+    <!-- Top Statistics Cards -->
+    <div class="stats-row">
+      <app-statistics-card
+        [icon]="'eye'"
+        [value]="'36K'"
+        [label]="'Impressions sur votre vitrine'"
+        [subLabel]="'sur les 12 derniers mois'">
+      </app-statistics-card>
+      
+      <app-statistics-card
+        [icon]="'phone'"
+        [value]="'842'"
+        [label]="'Clics sur Numéro de Téléphone'"
+        [subLabel]="'sur les 12 derniers mois'">
+      </app-statistics-card>
+      
+      <app-statistics-card
+        [icon]="'clock'"
+        [value]="'7H 58 Min'"
+        [label]="'Temps de visite sur votre vitrine'"
+        [subLabel]="'sur les 12 derniers mois'">
+      </app-statistics-card>
+    </div>
+    
+    <!-- Lower Section -->
+    <div class="dashboard-content">
+      <!-- Left: Statistics Section -->
+      <div class="statistics-section">
+        <h2>Statistique</h2>
+        <app-statistics-card
+          [icon]="'eye'"
+          [value]="'36K'"
+          [label]="'Impressions sur votre vitrine'">
+        </app-statistics-card>
+        <app-statistics-card
+          [icon]="'phone'"
+          [value]="'842'"
+          [label]="'Clics sur Numéro de Téléphone'">
+        </app-statistics-card>
+      </div>
+      
+      <!-- Right: Graph Section -->
+      <div class="graph-section">
+        <app-impressions-graph
+         >
+        </app-impressions-graph>
+      </div>
+    </div>
+  </div>

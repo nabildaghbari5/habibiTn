@@ -84,28 +84,53 @@
         <span>Ou</span>
       </div>
 
-      <form (ngSubmit)="onSubmit()" class="register-form">
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
         <div class="form-row">
           <div class="form-group">
             <input 
               type="text" 
               id="fullName"
-              [(ngModel)]="formData.fullName"
-              name="fullName"
+              formControlName="fullName"
               placeholder="Nom & prénom"
               class="form-input"
-              required>
+              [class.error]="f['fullName'].invalid && f['fullName'].touched">
+            <div *ngIf="f['fullName'].invalid && f['fullName'].touched" class="error-message">
+              <div class="error-icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 6V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 14H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span *ngIf="f['fullName'].errors?.['required']">Le nom est obligatoire</span>
+              <span *ngIf="f['fullName'].errors?.['minlength']">Le nom doit contenir au moins 2 caractères</span>
+            </div>
           </div>
 
           <div class="form-group">
-            <input 
-              type="tel" 
-              id="phoneNumber"
-              [(ngModel)]="formData.phoneNumber"
-              name="phoneNumber"
-              placeholder="Numéro de téléphone"
-              class="form-input"
-              required>
+            <div class="phone-input-wrapper">
+              <span class="phone-prefix">+216</span>
+              <input 
+                type="tel" 
+                id="phoneNumber"
+                formControlName="phoneNumber"
+                placeholder="XXXXXXXX"
+                class="form-input phone-input"
+                maxlength="8"
+                pattern="[0-9]{8}"
+                [class.error]="f['phoneNumber'].invalid && f['phoneNumber'].touched">
+            </div>
+            <div *ngIf="f['phoneNumber'].invalid && f['phoneNumber'].touched" class="error-message">
+              <div class="error-icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 6V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 14H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span *ngIf="f['phoneNumber'].errors?.['required']">Le numéro de téléphone est obligatoire</span>
+              <span *ngIf="f['phoneNumber'].errors?.['pattern']">Le numéro doit contenir exactement 8 chiffres</span>
+            </div>
           </div>
         </div>
 
@@ -114,22 +139,42 @@
             <input 
               type="email" 
               id="email"
-              [(ngModel)]="formData.email"
-              name="email"
+              formControlName="email"
               placeholder="Email"
               class="form-input"
-              required>
+              [class.error]="f['email'].invalid && f['email'].touched">
+            <div *ngIf="f['email'].invalid && f['email'].touched" class="error-message">
+              <div class="error-icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 6V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 14H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span *ngIf="f['email'].errors?.['required']">L'email est obligatoire</span>
+              <span *ngIf="f['email'].errors?.['email']">Format d'email invalide</span>
+            </div>
           </div>
 
           <div class="form-group">
             <input 
               type="password" 
               id="password"
-              [(ngModel)]="formData.password"
-              name="password"
+              formControlName="password"
               placeholder="Mot de passe"
               class="form-input"
-              required>
+              [class.error]="f['password'].invalid && f['password'].touched">
+            <div *ngIf="f['password'].invalid && f['password'].touched" class="error-message">
+              <div class="error-icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 6V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 14H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span *ngIf="f['password'].errors?.['required']">Le mot de passe est obligatoire</span>
+              <span *ngIf="f['password'].errors?.['minlength']">Le mot de passe doit contenir au moins 6 caractères</span>
+            </div>
           </div>
         </div>
 
@@ -138,33 +183,57 @@
             <input 
               type="text" 
               id="businessName"
-              [(ngModel)]="formData.businessName"
-              name="businessName"
+              formControlName="businessName"
               placeholder="Nom de votre Business"
               class="form-input"
-              required>
+              [class.error]="f['businessName'].invalid && f['businessName'].touched">
+            <div *ngIf="f['businessName'].invalid && f['businessName'].touched" class="error-message">
+              <div class="error-icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 6V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 14H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span *ngIf="f['businessName'].errors?.['required']">Le nom du business est obligatoire</span>
+              <span *ngIf="f['businessName'].errors?.['minlength']">Le nom doit contenir au moins 2 caractères</span>
+            </div>
           </div>
 
           <div class="form-group">
             <div class="select-wrapper">
               <select 
                 id="category"
-                [(ngModel)]="formData.category"
-                name="category"
+                formControlName="category"
                 class="form-select"
-                required>
-                <option value="" disabled selected>Catégorie</option>
+                [class.error]="f['category'].invalid && f['category'].touched">
+                <option value="" disabled>Catégorie</option>
                 <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
               </select>
               <svg class="select-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
+            <div *ngIf="f['category'].invalid && f['category'].touched" class="error-message">
+              <div class="error-icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 6V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 14H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span>La catégorie est obligatoire</span>
+            </div>
           </div>
         </div>
 
-        <button type="submit" class="submit-button">
-          M'inscrire
+        <div *ngIf="errorMessage" class="error-message-general">
+          {{ errorMessage }}
+        </div>
+
+        <button type="submit" class="submit-button" [disabled]="loading || registerForm.invalid">
+          <span *ngIf="loading">Inscription en cours...</span>
+          <span *ngIf="!loading">M'inscrire</span>
         </button>
       </form>
 

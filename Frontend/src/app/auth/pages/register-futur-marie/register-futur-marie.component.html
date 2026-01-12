@@ -70,27 +70,70 @@
 
       <h1 class="form-title">inscrivez-vous</h1>
 
-      <form (ngSubmit)="onSubmit()" class="register-form">
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
         <div class="form-group">
-          <input type="text" id="fullName" [(ngModel)]="formData.fullName" name="fullName" placeholder="Prénom & Nom"
-            class="form-input" required>
+          <input 
+            type="text" 
+            id="fullName" 
+            formControlName="fullName"
+            placeholder="Prénom & Nom"
+            class="form-input"
+            [class.error]="f['fullName'].invalid && f['fullName'].touched">
+          <div *ngIf="f['fullName'].invalid && f['fullName'].touched" class="error-message">
+            <div class="error-icon">
+              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 6V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 14H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span *ngIf="f['fullName'].errors?.['required']">Le nom est obligatoire</span>
+            <span *ngIf="f['fullName'].errors?.['minlength']">Le nom doit contenir au moins 2 caractères</span>
+          </div>
         </div>
 
         <div class="form-group">
-          <input type="tel" id="phoneNumber" [(ngModel)]="formData.phoneNumber" name="phoneNumber" placeholder="Num"
-            class="form-input" required>
+          <div class="phone-input-wrapper">
+            <span class="phone-prefix">+216</span>
+            <input 
+              type="tel" 
+              id="phoneNumber" 
+              formControlName="phoneNumber"
+              placeholder="XXXXXXXX"
+              class="form-input phone-input"
+              maxlength="8"
+              pattern="[0-9]{8}"
+              [class.error]="f['phoneNumber'].invalid && f['phoneNumber'].touched">
+          </div>
+          <div *ngIf="f['phoneNumber'].invalid && f['phoneNumber'].touched" class="error-message">
+            <div class="error-icon">
+              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 6V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 14H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span *ngIf="f['phoneNumber'].errors?.['required']">Le numéro de téléphone est obligatoire</span>
+            <span *ngIf="f['phoneNumber'].errors?.['pattern']">Le numéro doit contenir exactement 8 chiffres</span>
+          </div>
         </div>
 
         <div class="form-group">
           <label class="form-label">Date de Mariage</label>
           <div class="date-inputs">
-            <select [(ngModel)]="formData.weddingYear" name="weddingYear" class="form-select" required>
-              <option value="" disabled selected>Année</option>
-              <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+            <select 
+              formControlName="weddingYear" 
+              class="form-select"
+              [class.error]="f['weddingYear'].invalid && f['weddingYear'].touched">
+              <option [ngValue]="null" disabled>Année</option>
+              <option *ngFor="let year of years" [ngValue]="year">{{ year }}</option>
             </select>
-            <select [(ngModel)]="formData.weddingMonth" name="weddingMonth" class="form-select" required>
-              <option value="" disabled selected>Mois</option>
-              <option *ngFor="let month of months" [value]="month.value">{{ month.label }}</option>
+            <select 
+              formControlName="weddingMonth" 
+              class="form-select"
+              [class.error]="f['weddingMonth'].invalid && f['weddingMonth'].touched">
+              <option [ngValue]="null" disabled>Mois</option>
+              <option *ngFor="let month of months" [ngValue]="month.value">{{ month.label }}</option>
             </select>
           </div>
         </div>
@@ -98,8 +141,12 @@
         <div class="form-group">
           <label class="form-label">Vous êtes ?</label>
           <div class="role-selection">
-            <label class="role-option" [class.selected]="formData.role === 'mariée'">
-              <input type="radio" name="role" value="mariée" [(ngModel)]="formData.role" (click)="selectRole('mariée')">
+            <label class="role-option" [class.selected]="registerForm.get('role')?.value === 'mariée'">
+              <input 
+                type="radio" 
+                formControlName="role" 
+                value="mariée" 
+                (click)="selectRole('MARIEE')">
               <div class="role-icon mariée">
                 <svg width="35" height="37" viewBox="0 0 35 37" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path
@@ -112,8 +159,12 @@
               <span>Mariée</span>
             </label>
 
-            <label class="role-option" [class.selected]="formData.role === 'marié'">
-              <input type="radio" name="role" value="marié" [(ngModel)]="formData.role" (click)="selectRole('marié')">
+            <label class="role-option" [class.selected]="registerForm.get('role')?.value === 'marié'">
+              <input 
+                type="radio" 
+                formControlName="role" 
+                value="marié" 
+                (click)="selectRole('MARIE')">
               <div class="role-icon marié">
                 <svg width="31" height="37" viewBox="0 0 31 37" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path
@@ -125,8 +176,12 @@
               <span>Marié</span>
             </label>
 
-            <label class="role-option" [class.selected]="formData.role === 'autres'">
-              <input type="radio" name="role" value="autres" [(ngModel)]="formData.role" (click)="selectRole('autres')">
+            <label class="role-option" [class.selected]="registerForm.get('role')?.value === 'autres'">
+              <input 
+                type="radio" 
+                formControlName="role" 
+                value="autres" 
+                (click)="selectRole('AUTRES')">
               <div class="role-icon autres">
                 <svg width="42" height="35" viewBox="0 0 42 35" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path
@@ -140,8 +195,20 @@
           </div>
         </div>
 
-        <button type="submit" class="submit-button">
-          Plannifier mon mariage
+        <div *ngIf="errorMessage" class="error-message-general">
+          <div class="error-icon">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 6V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 14H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <button type="submit" class="submit-button" [disabled]="loading || registerForm.invalid">
+          <span *ngIf="loading">Inscription en cours...</span>
+          <span *ngIf="!loading">Plannifier mon mariage</span>
         </button>
       </form>
 

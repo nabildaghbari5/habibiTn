@@ -1,0 +1,352 @@
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.image-section {
+  flex: 0 0 40%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-image: url('/assets/images/prestataire.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+.image-overlay {
+  position: relative;
+  z-index: 1;
+}
+
+.form-section {
+  flex: 0 0 60%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.form-content {
+  width: 100%;
+  max-width: 500px;
+}
+
+.logo-container {
+  text-align: center;
+  margin-bottom: 40px;
+
+  .logo-link {
+    display: inline-block;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+.form-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 32px 0;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+.gmail-button {
+  width: 100%;
+  padding: 16px 24px;
+  background-color: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: #d63948;
+    box-shadow: 0 4px 12px rgba(214, 57, 72, 0.15);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.gmail-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 24px 0;
+  color: #9ca3af;
+  font-size: 14px;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  span {
+    padding: 0 16px;
+  }
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 15px;
+  color: #1a1a1a;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+  font-family: inherit;
+
+  &:focus {
+    outline: none;
+    border-color: #d63948;
+    box-shadow: 0 0 0 3px rgba(214, 57, 72, 0.1);
+  }
+
+  &::placeholder {
+    color: #9ca3af;
+  }
+
+  &.error {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+
+    &:focus {
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+  }
+}
+
+.submit-button {
+  width: 100%;
+  padding: 18px 32px;
+  background: linear-gradient(135deg, #e85c6a 0%, #d63948 50%, #b13943 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+  box-shadow: 0 4px 16px rgba(214, 57, 72, 0.3);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(214, 57, 72, 0.4);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 4px;
+  padding: 8px 12px;
+  background-color: #fef2f2;
+  border-radius: 8px;
+  border-left: 3px solid #dc2626;
+  animation: slideIn 0.3s ease-out;
+
+  .error-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: #dc2626;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  span {
+    flex: 1;
+    line-height: 1.4;
+  }
+}
+
+.error-message-general {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 16px;
+  background-color: #fef2f2;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  margin-bottom: 16px;
+  animation: slideIn 0.3s ease-out;
+
+  .error-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: #dc2626;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  span {
+    flex: 1;
+    line-height: 1.4;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 15px;
+  color: #6b7280;
+
+  .register-link-text {
+    color: #d63948;
+    font-weight: 600;
+    margin-left: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #b13943;
+      text-decoration: underline;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 1024px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .image-section {
+    flex: 0 0 300px;
+    min-height: 300px;
+  }
+
+  .form-section {
+    flex: 1;
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .image-section {
+    flex: 0 0 250px;
+    min-height: 250px;
+  }
+
+  .form-section {
+    padding: 24px 20px;
+  }
+
+  .form-title {
+    font-size: 28px;
+    margin-bottom: 28px;
+  }
+
+  .gmail-button {
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-title {
+    font-size: 24px;
+  }
+
+  .form-input {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .submit-button {
+    padding: 16px 24px;
+    font-size: 15px;
+  }
+
+  .gmail-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+

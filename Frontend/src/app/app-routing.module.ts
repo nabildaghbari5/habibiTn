@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component';
 import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
+import { ProviderLayoutComponent } from './layouts/provider-layout/provider-layout.component';
 
 const routes: Routes = [
   {
@@ -24,6 +25,17 @@ const routes: Routes = [
       }
     ]
   },
+  {
+    path: 'prestataire',
+    component: ProviderLayoutComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./pages/prestataire/prestataire.module')
+          .then(m => m.PrestataireModule)
+      }
+    ]
+  }
   
 ]
 
