@@ -9,12 +9,18 @@ $border-color: #E8E8E8;
 
 .provider-navbar {
   background-color: #F8F9FA;
-  
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
   .navbar-header {
     padding: 1rem 0;
     border-bottom: 1px solid $border-color;
 
-    .main-logo { 
+    .main-logo {
       height: 40px;
       max-width: 100%;
     }
@@ -32,9 +38,9 @@ $border-color: #E8E8E8;
       background: #ccc;
       margin: 0 1.5rem;
     }
-
+ 
     .premium-badge {
-      background: linear-gradient(93.03deg, #EA475F 0.75%, #6E0515 98.35%); 
+      background: linear-gradient(93.03deg, #EA475F 0.75%, #6E0515 98.35%);
       color: white;
       padding: 4px 12px;
       border-radius: 4px;
@@ -47,20 +53,20 @@ $border-color: #E8E8E8;
       text-align: right;
     }
 
-    .service-label { 
-      color: #333; 
+    .service-label {
+      color: #333;
       font-size: 0.9rem;
       line-height: 1.4;
       margin-bottom: 0.125rem;
     }
-    
-    .phone-number { 
-      font-weight: 600; 
+
+    .phone-number {
+      font-weight: 600;
       color: #333;
       font-size: 0.875rem;
       line-height: 1.4;
     }
-    
+
     .profile-avatar {
       width: 45px;
       height: 45px;
@@ -80,9 +86,10 @@ $border-color: #E8E8E8;
     background-color: #FFFFFF;
     padding: 0;
 
-    .gap-5 {
-      gap: 2.5rem;
-      margin-left: 0;
+    .nav-spacing {
+      display: flex;
+      gap: 3.5rem;
+      margin-left: 5.5rem;
     }
 
     .nav-tab {
@@ -97,16 +104,22 @@ $border-color: #E8E8E8;
 
       .tab-content {
         display: flex;
+        flex-direction: row;
         align-items: center;
+        justify-content: center;
         gap: 12px;
         font-size: 1.1rem;
         font-weight: 500;
         margin-bottom: 10px;
         white-space: nowrap;
+
+        svg {
+          flex-shrink: 0;
+        }
       }
 
-      .tab-icon { 
-        width: 28px; 
+      .tab-icon {
+        width: 28px;
         height: 28px;
         flex-shrink: 0;
       }
@@ -124,21 +137,24 @@ $border-color: #E8E8E8;
 
       &.active {
         color: $primary-red;
-        .active-indicator { background: $primary-red; }
+
+        .active-indicator {
+          background: $primary-red;
+        }
       }
     }
 
     .progress-section {
       padding-bottom: 1rem;
-      
-      .progress-label { 
-        color: #555; 
+
+      .progress-label {
+        color: #555;
         font-size: 0.95rem;
         white-space: nowrap;
       }
-      
-      .progress-text { 
-        color: $primary-red; 
+
+      .progress-text {
+        color: $primary-red;
         font-weight: 600;
         white-space: nowrap;
       }
@@ -200,10 +216,6 @@ $border-color: #E8E8E8;
     }
 
     .navbar-navigation {
-      .gap-5 {
-        gap: 1.5rem;
-      }
-
       .nav-tab {
         padding: 1.25rem 0 0.5rem 0;
 
@@ -273,10 +285,6 @@ $border-color: #E8E8E8;
     }
 
     .navbar-navigation {
-      .gap-5 {
-        gap: 1rem;
-      }
-
       .nav-tab {
         padding: 1rem 0 0.5rem 0;
 
@@ -360,10 +368,6 @@ $border-color: #E8E8E8;
     }
 
     .navbar-navigation {
-      .gap-5 {
-        gap: 0.75rem;
-      }
-
       .nav-tab {
         padding: 0.875rem 0 0.5rem 0;
 
@@ -440,16 +444,13 @@ $border-color: #E8E8E8;
     }
 
     .navbar-navigation {
-      .gap-5 {
-        gap: 0.5rem;
-      }
-
       .nav-tab {
         padding: 0.75rem 0 0.5rem 0;
 
         .tab-content {
-          flex-direction: column;
-          gap: 4px;
+          flex-direction: row;
+          align-items: center;
+          gap: 12px;
         }
 
         .tab-icon {
@@ -482,12 +483,6 @@ $border-color: #E8E8E8;
       .row {
         flex-direction: column;
         align-items: stretch !important;
-      }
-
-      .gap-5 {
-        width: 100%;
-        justify-content: center;
-        margin-bottom: 1rem;
       }
 
       .progress-section {

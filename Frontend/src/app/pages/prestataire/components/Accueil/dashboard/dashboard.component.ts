@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { PrestataireService } from '../../services/prestataire.service';
+import { PrestataireService } from '../../../services/prestataire.service';
 
 @Component({
   selector: 'app-dashboard',

@@ -1,0 +1,31 @@
+<div class="showcase-container">
+  <!-- Sidebar Navigation -->
+  <aside class="showcase-sidebar">
+    <!-- Company Card -->
+    <div class="company-card">
+      <div class="company-name">{{ companyName }}</div>
+      <button class="view-showcase-btn" (click)="viewShowcase()">
+        Voir ma Vitrine
+      </button>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="sidebar-nav">
+      <ul class="nav-list">
+        <li 
+          *ngFor="let section of sections" 
+          class="nav-item"
+          [class.active]="isActive(section.id)"
+          (click)="onSectionClick(section)">
+          <i [class]="section.icon"></i>
+          <span>{{ section.label }}</span>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="showcase-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

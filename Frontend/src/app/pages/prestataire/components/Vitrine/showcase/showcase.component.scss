@@ -1,0 +1,129 @@
+.showcase-container {
+  display: flex;
+  min-height: calc(100vh - 120px);
+  background-color: #ffffff;
+}
+
+.showcase-sidebar {
+  width: 280px;
+  min-width: 280px;
+  background-color: #fafafa;
+
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.company-card {
+  background: linear-gradient(135deg, #6E0515 0%, #EA475F 100%);
+  border-radius: 8px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.company-name {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.view-showcase-btn {
+  width: 100%;
+  background-color: #ffffff;
+  color: #EA475F;
+  border: 2px solid #EA475F;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #EA475F;
+    color: #ffffff;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.sidebar-nav {
+  flex: 1;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #666666;
+  font-size: 14px;
+  font-weight: 400;
+
+  i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+  }
+
+  &:hover {
+    background-color: #f5f5f5;
+    color: #333333;
+  }
+
+  &.active {
+    background-color: #333333;
+    color: #ffffff;
+    font-weight: 600;
+
+    i {
+      color: #ffffff;
+    }
+  }
+}
+
+.showcase-content {
+  flex: 1;
+  padding: 32px 40px;
+  overflow-y: auto;
+  background-color: #fafafa;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .showcase-container {
+    flex-direction: column;
+  }
+
+  .showcase-sidebar {
+    width: 100%;
+    min-width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .showcase-content {
+    padding: 24px 16px;
+  }
+}
+
+

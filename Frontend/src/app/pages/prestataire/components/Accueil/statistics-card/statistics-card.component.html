@@ -1,0 +1,11 @@
+<div class="statistics-card">
+  <div class="card-icon">
+    <i [class]="getIconClass()"></i>
+  </div>
+  <div class="card-content">
+    <div class="card-value">{{ value }}</div>
+    <div class="card-label">{{ label }}</div>
+    <div class="card-sublabel" *ngIf="subLabel">{{ subLabel }}</div>
+  </div>
+</div>
+

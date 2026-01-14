@@ -1,0 +1,64 @@
+@import '../informations-entreprise/informations-entreprise.component.scss';
+
+.social-container {
+  max-width: 100%;
+  padding: 0;
+}
+
+.social-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.social-icon {
+  position: absolute;
+  left: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  background-color: #4a4a4a;
+  
+  span {
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+  }
+  
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.facebook-icon {
+  background-color: #1877f2;
+}
+
+.instagram-icon {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.youtube-icon {
+  background-color: #ff0000;
+}
+
+.tiktok-icon {
+  background-color: #000000;
+}
+
+.social-input {
+  padding-left: 52px !important;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

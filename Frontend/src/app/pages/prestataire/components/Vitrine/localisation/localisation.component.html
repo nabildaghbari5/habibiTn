@@ -1,0 +1,85 @@
+<div class="location-container">
+  <h1 class="page-title">Localisation et adresse</h1>
+  
+  <div class="info-banner">
+    <div class="info-banner-content">
+      <svg width="66" height="85" viewBox="0 0 66 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60.2387 14.3977C55.9794 8.19445 49.7379 3.62332 42.5385 1.43455C35.3391 -0.754218 27.6094 -0.430608 20.6182 2.35227C7.16472 7.57257 -2.1781 20.8948 0.440994 37.552C1.48685 44.2701 4.26248 50.6006 8.49516 55.9215C15.738 65.133 23.0822 74.279 30.3667 83.4667C30.8477 84.0991 31.4578 84.6217 32.1565 85H33.4869C34.0056 84.7293 34.4787 84.379 34.889 83.9619C42.3644 74.5355 49.9413 65.1927 57.3154 55.6888C62.4229 49.2537 65.3185 41.3429 65.5724 33.1311C65.9091 26.4693 64.0339 19.8831 60.2387 14.3977ZM32.3534 77.9959C25.7907 69.7388 19.2281 61.5117 12.6654 53.2427C8.80345 48.4785 6.25327 42.7878 5.26753 36.7346C5.06366 35.2873 4.9481 33.8289 4.92149 32.3675C4.92092 25.9358 7.19711 19.7115 11.3467 14.7974C15.4964 9.8834 21.2515 6.5969 27.5925 5.52025C39.2979 3.46196 50.6453 8.40186 56.7605 18.2876C60.0359 23.5795 61.1217 29.3785 60.4356 35.5295C59.66 42.4322 56.7665 48.4221 52.4829 53.8035C46.0793 61.8577 39.6737 69.9079 33.2662 77.9541C32.95 78.3657 32.777 78.5089 32.3534 77.9959Z" fill="black"/>
+        <path d="M49.3627 29.9033C44.4865 25.7708 39.5843 21.6244 34.6564 17.4641C33.3498 16.3544 32.2222 16.3902 30.8799 17.5238L22.0621 24.9754C20.0813 26.6578 18.0767 28.3223 16.096 30.0226C15.6122 30.4065 15.2938 30.9611 15.2061 31.5725C15.1185 32.1838 15.2682 32.8056 15.6247 33.3099C15.959 33.8093 16.4632 34.1704 17.0436 34.3262C17.624 34.482 18.2413 34.4219 18.7807 34.1571C18.9597 34.0795 19.0969 33.8349 19.3773 33.9901V46.0892C19.3773 48.3324 20.2543 49.2214 22.4737 49.2214C29.1259 49.2214 35.778 49.1498 42.4302 49.2512C45.4729 49.299 46.2663 48.1415 46.1947 45.4926C46.0993 41.6505 46.1947 37.8083 46.1947 33.8051C46.6174 34.1039 47.0998 34.3074 47.6087 34.4017C48.1349 34.4651 48.6676 34.3572 49.1276 34.0939C49.5876 33.8305 49.9504 33.4259 50.1622 32.94C50.4101 32.4212 50.4658 31.8312 50.3194 31.2751C50.173 30.719 49.834 30.2329 49.3627 29.9033ZM40.521 44.2517C37.9437 44.2517 35.3664 44.2517 32.7652 44.2517C30.164 44.2517 27.6701 44.2517 25.1167 44.2517C24.5678 44.2517 24.353 44.1562 24.359 43.5417C24.359 39.0612 24.359 34.5926 24.359 30.1002C24.3469 29.9244 24.3788 29.7484 24.4517 29.588C24.5246 29.4276 24.6362 29.2879 24.7766 29.1814C27.3181 27.0456 29.8597 24.9038 32.3774 22.7441C32.7115 22.4577 32.9024 22.5054 33.2007 22.7441C35.6985 24.8799 38.2122 27.0058 40.7418 29.1218C40.8905 29.239 41.0092 29.39 41.0881 29.5622C41.1669 29.7344 41.2036 29.9229 41.1952 30.1121C41.1952 34.5926 41.1952 39.0612 41.1952 43.5536C41.231 44.1383 41.046 44.2576 40.521 44.2517Z" fill="black"/>
+        </svg>
+        
+      <div class="info-text">
+        <div class="info-title">Remplir le formulaire pour indiquez ou se trouve votre entreprise.</div>
+        <div class="info-description">
+          L'adresse doit comporter le nom de la rue et le code postal. Exemple : 44 Avenue Bourguiba Tunis 1055
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Section -->
+  <form [formGroup]="locationForm" (ngSubmit)="onSubmit()">
+    <div class="form-section">
+      <div class="form-contact">
+        <h2 class="section-title">Détails de l'adresse</h2>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <input
+              type="text"
+              id="address"
+              formControlName="address"
+              class="form-control"
+              placeholder="Adresse"
+            />
+          </div>
+    
+          <div class="form-group">
+            <input
+              type="text"
+              id="postalCode"
+              formControlName="postalCode"
+              class="form-control"
+              [class.error]="postalCode?.invalid && postalCode?.touched"
+              placeholder="Code postal *"
+            />
+            <div class="error-message" *ngIf="postalCode?.invalid && postalCode?.touched">
+              Ce champ est obligatoire
+            </div>
+          </div>
+    
+          <div class="form-group">
+            <input
+              type="text"
+              id="city"
+              formControlName="city"
+              class="form-control"
+              [class.error]="city?.invalid && city?.touched"
+              placeholder="Ville *"
+            />
+            <div class="error-message" *ngIf="city?.invalid && city?.touched">
+              Ce champ est obligatoire
+            </div>
+          </div>
+    
+          <div class="form-group">
+            <input
+              type="text"
+              id="region"
+              formControlName="region"
+              class="form-control"
+              placeholder="Region"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Button -->
+    <div class="form-actions">
+      <button type="submit" class="save-btn">
+        Enregistrer
+      </button>
+    </div>
+  </form>
+</div>

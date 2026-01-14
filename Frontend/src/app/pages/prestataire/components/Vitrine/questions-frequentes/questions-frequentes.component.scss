@@ -1,0 +1,56 @@
+@import '../informations-entreprise/informations-entreprise.component.scss';
+
+.faq-container {
+  max-width: 100%;
+  padding: 0;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+}
+
+.service-checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333333;
+  user-select: none;
+  
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    cursor: pointer;
+    accent-color: #EA475F;
+    
+    &:checked {
+      background-color: #EA475F;
+    }
+  }
+  
+  .checkbox-label {
+    flex: 1;
+  }
+}
+
+.textarea-control {
+  min-height: 120px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
