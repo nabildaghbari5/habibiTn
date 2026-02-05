@@ -7,8 +7,7 @@ import lombok.Setter;
 @Setter
 public class PrestataireProfileDto {
 
-    private Integer userId;
-    private String fullName;
+    private Integer id;
     private String email;
     private String phoneNumber;
     private String businessName;

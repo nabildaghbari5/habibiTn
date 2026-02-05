@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { PrestataireService } from './prestataire.service';
+import { AuthGuardService } from './auth-guard.service';
 
-describe('PrestataireService', () => {
-  let service: PrestataireService;
+describe('AuthGuardService', () => {
+  let service: AuthGuardService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(PrestataireService);
+    service = TestBed.inject(AuthGuardService);
   });
 
   it('should be created', () => {

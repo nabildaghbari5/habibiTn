@@ -8,8 +8,7 @@ import lombok.Setter;
 @Setter
 public class ClientProfileDto {
 
-    private Integer userId;
-    private String fullName;
+    private Integer id;
     private String phoneNumber;
     private String email;
     private Integer weddingYear;

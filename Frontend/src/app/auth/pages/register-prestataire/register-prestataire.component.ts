@@ -15,29 +15,19 @@ export class RegisterPrestataireComponent implements OnInit {
   errorMessage = '';
 
   readonly categories = [
-    'Photographes',
-    'Wedding Cake',
-    'Traiteurs',
-    'Musiques',
+    'Lieux de mariage',
+    'Photographe',
+    'Musique',
+    'Voiture',
+    'Traiteur',
+    'Fleurs & Deco',
     'Notaire',
-    'Fleurs & Déco',
-    'Voitures',
-    'Sucré',
+    'Invitation',
     'Salé',
-    'Invitations',
+    'Sucré',
     'Jus',
-    'Robes',
-    'Bijoux',
-    'Lingerie',
-    'Soins & Esthétique',
-    'Coiffure & Maquillage',
-    'Costume',
-    'Coiffure',
-    'Salle des fetes',
-    'Hotels',
-    'Outdoor',
-    'Municipalités'
-  ] as const;
+    'Wedding Cake',
+   ] as const;
 
   constructor(
     private formBuilder: FormBuilder,

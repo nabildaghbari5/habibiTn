@@ -176,6 +176,8 @@ $border-color: #E8E8E8;
   }
 }
 
+
+
 // Responsive Design - Large Tablets and below (lg)
 @include media-breakpoint-down(lg) {
   .provider-navbar {
@@ -427,7 +429,7 @@ $border-color: #E8E8E8;
       .navbar-actions {
         .customer-service {
           .service-label {
-            display: none;
+            font-size: 0.7rem;
           }
 
           .phone-number {

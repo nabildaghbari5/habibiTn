@@ -14,11 +14,12 @@ export class InformationsEntrepriseComponent implements OnInit {
 
   constructor(private fb: FormBuilder) {
     this.companyInfoForm = this.fb.group({
-      contactPerson: ['', [Validators.required]],
-      phone1: ['', [Validators.required]],
+      contactPerson: ['', Validators.required],
+      phone1: ['', Validators.required],
       phone2: [''],
       website: [''],
-      email: ['']
+      email: ['', [Validators.required, Validators.email]],
+      description: ['', Validators.required]
     });
   }
 
@@ -42,27 +43,17 @@ export class InformationsEntrepriseComponent implements OnInit {
   }
 
   onSubmit(): void {
-    if (this.companyInfoForm.valid) {
-      const formData = {
-        ...this.companyInfoForm.value,
-        description: this.description
-      };
-      console.log('Form data:', formData);
-      // TODO: Save to backend
-      // this.showcaseService.saveCompanyInfo(formData).subscribe(...);
-    } else {
-      // Mark all fields as touched to show validation errors
-      Object.keys(this.companyInfoForm.controls).forEach(key => {
-        this.companyInfoForm.get(key)?.markAsTouched();
-      });
+    if (this.companyInfoForm.invalid) {
+      this.companyInfoForm.markAllAsTouched(); // déclenche l'affichage des erreurs pour tous les champs
+      return;
     }
+    // Ici : envoyer les données
+    console.log(this.companyInfoForm.value);
+
+  }
+  onDescriptionInput(event: Event): void {
+    const target = event.target as HTMLElement; // 🔑 Cast en HTMLElement
+    this.companyInfoForm.get('description')?.setValue(target.innerText);
   }
 
-  get contactPerson() {
-    return this.companyInfoForm.get('contactPerson');
-  }
-
-  get phone1() {
-    return this.companyInfoForm.get('phone1');
-  }
 }

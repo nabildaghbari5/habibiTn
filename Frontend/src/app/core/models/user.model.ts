@@ -29,25 +29,35 @@ export enum Role {
 }
 
 // Response DTOs
-export interface PrestataireProfileDto {
-  id?: number;
-  fullName?: string;
-  email?: string;
-  businessName?: string;
-  category?: string;
-  phoneNumber?: string;
-  [key: string]: any; // Pour permettre d'autres propriétés du DTO
-}
 
 export interface ClientProfileDto {
-  id?: number;
-  fullName?: string;
-  phoneNumber?: string;
+  id: number;
+  phoneNumber: string;
+  email: string;
   weddingYear?: number;
   weddingMonth?: number;
-  clientRole?: ClientRole;
-  [key: string]: any; // Pour permettre d'autres propriétés du DTO
+  clientRole?: string;
 }
+
+export interface PrestataireProfileDto {
+  id: number;
+  email: string;
+  phoneNumber: string;
+  businessName: string;
+  category: string;
+}
+
+export type ROLE = 'CLIENT' | 'PRESTATAIRE';
+
+export interface UserDto {
+  id: number;
+  fullName: string;
+  phoneNumber: string;
+  role: Role;
+  prestataireProfile?: PrestataireProfileDto;
+  clientProfile?: ClientProfileDto;
+}
+
 
 // Authentication Models
 export interface AuthenticationRequest {
@@ -60,9 +70,15 @@ export interface AuthenticationResponse {
   token: string;
   refreshToken: string;
   id: number;
-  firstname: string;
-  lastname: string;
+  fullName: string;
+  phoneNumber: string;
   email: string;
   role: Role;
 }
 
+export interface ConnectedUser {
+  id: number;
+  fullName: string;
+  phoneNumber: string;
+  role: Role;
+}

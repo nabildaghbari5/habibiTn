@@ -18,7 +18,7 @@ export class LoginFutureMarieComponent implements OnInit {
     private formBuilder: FormBuilder,
     private router: Router,
     private authService: AuthService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -46,7 +46,7 @@ export class LoginFutureMarieComponent implements OnInit {
 
     const formValue = this.loginForm.value;
     const phoneNumber = '+216' + formValue.phoneNumber.trim();
-    
+
     const authRequest = {
       login: phoneNumber,
       userType: Role.CLIENT
@@ -55,14 +55,12 @@ export class LoginFutureMarieComponent implements OnInit {
 
     this.authService.authenticate(authRequest).subscribe({
       next: (response) => {
-        console.log('Connexion réussie:', response);
-        // Store token in localStorage or a token service
         if (response.token) {
+          this.authService.setAccessToken(response.token);
           localStorage.setItem('user', JSON.stringify({
             id: response.id,
-            firstname: response.firstname,
-            lastname: response.lastname,
-            email: response.email,
+            fullName: response.fullName,
+            phoneNumber: response.phoneNumber,
             role: response.role
           }));
         }

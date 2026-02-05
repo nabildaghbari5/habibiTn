@@ -27,14 +27,16 @@ public class User implements UserDetails {
     private String phoneNumber;
     private String password;
 
+    @Builder.Default
     private boolean accountLocked = false;
+    @Builder.Default
     private boolean enabled = true;
 
     @Enumerated(EnumType.STRING)
     private Role role;
 
     /* ===== PROFILS ===== */
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
     private ClientProfile clientProfile;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)

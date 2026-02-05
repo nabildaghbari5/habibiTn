@@ -18,7 +18,7 @@ export class LoginPrestataireComponent implements OnInit {
     private formBuilder: FormBuilder,
     private router: Router,
     private authService: AuthService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -52,7 +52,7 @@ export class LoginPrestataireComponent implements OnInit {
     this.errorMessage = '';
 
     const formValue = this.loginForm.value;
-    
+
     const authRequest = {
       login: formValue.emailOrPhone,
       password: formValue.password,
@@ -64,11 +64,11 @@ export class LoginPrestataireComponent implements OnInit {
         console.log('Connexion réussie:', response);
         // Store token in localStorage or a token service
         if (response.token) {
+          this.authService.setAccessToken(response.token);
           localStorage.setItem('user', JSON.stringify({
             id: response.id,
-            firstname: response.firstname,
-            lastname: response.lastname,
-            email: response.email,
+            fullName: response.fullName,
+            phoneNumber: response.phoneNumber,
             role: response.role
           }));
         }

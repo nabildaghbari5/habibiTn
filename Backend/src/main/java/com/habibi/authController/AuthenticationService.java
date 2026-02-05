@@ -81,12 +81,11 @@ public class AuthenticationService {
 
         prestataireProfileRepository.save(profile);
 
-        // 4️⃣ Lier le profil au user (optionnel mais propre)
-        user.setPrestataireProfile(profile);
+
 
         // 5️⃣ Retourner DTO optimisé
-        return userMapper.toPrestataireProfileDto(user);
-    }
+       return userMapper.toPrestataireProfileDto(profile);
+      }
 
 
     public ClientProfileDto registerClient(ClientRegistrationRequest request) {
@@ -117,11 +116,10 @@ public class AuthenticationService {
 
         clientProfileRepository.save(clientProfile);
 
-        // 4️⃣ Lier le profil au user (propre)
-        user.setClientProfile(clientProfile);
+
 
         // 5️⃣ Retour DTO optimisé
-        return userMapper.toClientProfileDto(user);
+        return userMapper.toClientProfileDto(clientProfile);
     }
 
 
@@ -218,7 +216,8 @@ public class AuthenticationService {
         return AuthenticationResponse.builder()
                 .token(accessToken)     // Access Token → Frontend
                 .id(user.getId())
-                .email(user.getUsername())
+                .fullName(user.getFullName())
+                .phoneNumber(user.getPhoneNumber())
                 .role(user.getRole())
                 .build();
     }

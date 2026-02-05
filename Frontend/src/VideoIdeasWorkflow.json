@@ -1,0 +1,95 @@
+{
+  "name": "VideoIdeasWorkflow",
+  "nodes": [
+    {
+      "parameters": {
+        "mode": "everyDay",
+        "hour": 12,
+        "minute": 0
+      },
+      "name": "Daily Cron",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "resource": "text",
+        "operation": "completion",
+        "model": "gpt-3.5-turbo",
+        "prompt": "اعطيني فكرة فيديو قصير و virale للفيسبوك، max 2 جمل",
+        "temperature": 0.7,
+        "maxTokens": 100
+      },
+      "name": "OpenAI - Idea",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "resource": "text",
+        "operation": "completion",
+        "model": "gpt-3.5-turbo",
+        "prompt": "حول هذه الفكرة إلى نص فيديو قصير 30 ثانية، بالعربي التونسي، بسيط وجذاب\n{{ $json[\"choices\"][0].text }}",
+        "temperature": 0.7,
+        "maxTokens": 300
+      },
+      "name": "OpenAI - Script",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [750, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "VideoScript",
+              "value": "{{ $json[\"choices\"][0].text }}"
+            }
+          ]
+        }
+      },
+      "name": "Output Script",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Daily Cron": {
+      "main": [
+        [
+          {
+            "node": "OpenAI - Idea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI - Idea": {
+      "main": [
+        [
+          {
+            "node": "OpenAI - Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI - Script": {
+      "main": [
+        [
+          {
+            "node": "Output Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

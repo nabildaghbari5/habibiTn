@@ -10,12 +10,10 @@ import lombok.Setter;
 @Builder
 public class AuthenticationResponse {
     private String token ;
-    @JsonProperty("refresh_token")
-    private String refreshToken;
     private Integer id;
-    private String firstname;
-    private String lastname;
+    private String fullName;
     private String email;
+    private String phoneNumber;
     private Role role ;
 
   }

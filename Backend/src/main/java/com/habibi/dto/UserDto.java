@@ -12,4 +12,6 @@ public class UserDto {
     private String fullName;
     private String phoneNumber;
     private Role role;
+    private PrestataireProfileDto prestataireProfile;
+    private ClientProfileDto clientProfile;
 }

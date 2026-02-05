@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
+import { Observable } from 'rxjs';
 import { filter } from 'rxjs/operators';
+import { UserDto } from 'src/app/core/models/user.model';
+import { AuthService } from 'src/app/core/services/auth.service';
+import { UserService } from 'src/app/core/services/user/user.service';
 
 interface ShowcaseSection {
   id: string;
@@ -16,6 +20,10 @@ interface ShowcaseSection {
   styleUrls: ['./showcase.component.scss']
 })
 export class ShowcaseComponent implements OnInit {
+
+  // Observable pour le user complet
+  user$: Observable<UserDto | null>;
+
   sections: ShowcaseSection[] = [
     {
       id: 'company-info',
@@ -67,13 +75,23 @@ export class ShowcaseComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private route: ActivatedRoute
-  ) {}
+    private route: ActivatedRoute,
+    private userService: UserService,
+  ) {
+    this.user$ = this.userService.userDto$;
+  }
 
   ngOnInit(): void {
+    // Synchroniser depuis backend au chargement du composant
+    this.userService.getCurrentUserFromBackend().subscribe({
+      next: user => console.log('User complet:', user),
+      error: err => console.warn('Impossible de récupérer le user:', err)
+    });
+
+
     // Déterminer la section active depuis l'URL
     this.updateActiveSectionFromRoute();
-    
+
     // Écouter les changements de route
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))

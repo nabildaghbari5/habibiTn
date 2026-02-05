@@ -1,5 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, FormControl } from '@angular/forms';
+import { Observable } from 'rxjs';
+import { Category } from '../../../model/category';
+import { UserDto } from 'src/app/core/models/user.model';
+import { UserService } from 'src/app/core/services/user/user.service';
+import { CATEGORIES } from '../../../model/categories';
 
 @Component({
   selector: 'app-questions-frequentes',
@@ -7,42 +12,84 @@ import { FormBuilder, FormGroup } from '@angular/forms';
   styleUrls: ['./questions-frequentes.component.scss']
 })
 export class QuestionsFrequentesComponent implements OnInit {
-  faqForm: FormGroup;
-  
-  services = [
-    { id: 'coiffure', label: 'Coiffure', checked: false },
-    { id: 'esthetique', label: 'Esthétique', checked: false },
-    { id: 'soins', label: 'Soins', checked: false },
-    { id: 'maquillage', label: 'Maquillage', checked: false },
-    { id: 'pedicure', label: 'Pedicure', checked: false },
-    { id: 'manicure', label: 'Manicure', checked: false }
-  ];
 
-  constructor(private fb: FormBuilder) {
+  user$!: Observable<UserDto | null>;
+  faqForm!: FormGroup;
+
+  selectedCategory!: Category;
+  services:string [] = [];
+
+  constructor(
+    private fb: FormBuilder,
+    private userService: UserService
+  ) {}
+
+  ngOnInit(): void {
+
+    // Form de base
     this.faqForm = this.fb.group({
       minPrice: [''],
-      maxPrice: [''],
-      contactLeadTime: ['']
+      maxPrice: ['']
+    });
+
+    // Observable user
+    this.user$ = this.userService.userDto$;
+
+    this.user$.subscribe(user => {
+      if (!user?.prestataireProfile?.category) {
+        return;
+      }
+
+      const categoryId = user.prestataireProfile.category.toLowerCase();
+
+      // Trouver la catégorie
+      const category = CATEGORIES.find(
+        c => c.id === categoryId || c.label.toLowerCase() === categoryId
+      );
+
+      if (!category) {
+        return;
+      }
+
+      this.selectedCategory = category;
+
+      // Charger les services
+      this.services = category.services;
+
+      // Ajouter dynamiquement les questions au formulaire
+      this.initQuestionsForm();
     });
   }
 
-  ngOnInit(): void {
-    // Load existing data if available
+  // ===============================
+  // Initialisation dynamique des questions
+  // ===============================
+  private initQuestionsForm(): void {
+    if (!this.selectedCategory?.questions) return;
+
+    this.selectedCategory.questions.forEach(question => {
+      if (!this.faqForm.contains(question.id)) {
+        this.faqForm.addControl(
+          question.id,
+          new FormControl(question.type === 'yesno' ? false : '')
+        );
+      }
+    });
   }
 
-  onServiceChange(serviceId: string, event: any): void {
-    const service = this.services.find(s => s.id === serviceId);
-    if (service) {
-      service.checked = event.target.checked;
-    }
-  }
+ 
 
+  // ===============================
+  // Submit
+  // ===============================
   onSubmit(): void {
     const formData = {
       ...this.faqForm.value,
-      services: this.services.filter(s => s.checked).map(s => s.id)
+   
     };
-    console.log('FAQ Form data:', formData);
-    // TODO: Save to backend
+
+    console.log('FAQ Form Data:', formData);
+
+    // TODO : envoyer vers le backend
   }
 }
