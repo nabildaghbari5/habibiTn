@@ -91,7 +91,7 @@
   }
 
   &.active {
-    background-color: #333333;
+     background: linear-gradient(135deg, #EA475F 100% , #6E0515 0%);
     color: #ffffff;
     font-weight: 600;
 
@@ -99,6 +99,13 @@
       color: #ffffff;
     }
   }
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  object-fit: contain;
 }
 
 .showcase-content {

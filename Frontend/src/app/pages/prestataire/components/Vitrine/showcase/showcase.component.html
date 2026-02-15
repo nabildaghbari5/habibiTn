@@ -14,7 +14,7 @@
       <ul class="nav-list">
         <li *ngFor="let section of sections" class="nav-item" [class.active]="isActive(section.id)"
           (click)="onSectionClick(section)">
-          <i [class]="section.icon"></i>
+          <img [src]="section.icon" class="nav-icon" alt=""/>
           <span>{{ section.label }}</span>
         </li>
       </ul>

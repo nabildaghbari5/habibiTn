@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { PrestataireRoutingModule } from './prestataire-routing.module';
 import { DashboardComponent } from './components/Accueil/dashboard/dashboard.component';
@@ -30,6 +30,7 @@ import { PromotionsComponent } from './components/Vitrine/promotions/promotions.
   ],
   imports: [
     CommonModule,
+    FormsModule, 
     ReactiveFormsModule,
     PrestataireRoutingModule
   ]

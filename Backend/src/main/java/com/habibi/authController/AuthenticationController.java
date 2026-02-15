@@ -56,10 +56,9 @@ public class AuthenticationController {
     public ResponseEntity<AuthenticationResponse> authenticate(
             @RequestBody @Valid AuthenticationRequest request ,
             HttpServletResponse response
-
-    ){
-        return ResponseEntity.ok(service.authenticate(request , response));
-    }
+        ){
+            return ResponseEntity.ok(service.authenticate(request , response));
+        }
 
     @PostMapping("/refresh")
     public ResponseEntity<AuthenticationResponse> refreshToken(

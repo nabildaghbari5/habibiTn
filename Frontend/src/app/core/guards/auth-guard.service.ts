@@ -7,10 +7,9 @@ export const authGuard: CanActivateFn = (
   route: ActivatedRouteSnapshot,
   state: RouterStateSnapshot
 ) => {
-
   const authService = inject(AuthService);
   const router = inject(Router);
-
+  
   const user = authService.getConnectedUser();
   const expectedRoles: Role[] = route.data?.['roles'];
 

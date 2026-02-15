@@ -36,10 +36,10 @@ public class User implements UserDetails {
     private Role role;
 
     /* ===== PROFILS ===== */
-    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private ClientProfile clientProfile;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private PrestataireProfile prestataireProfile;
 
     /* ===== UserDetails ===== */

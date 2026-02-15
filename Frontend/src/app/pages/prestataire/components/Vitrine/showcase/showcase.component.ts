@@ -28,42 +28,42 @@ export class ShowcaseComponent implements OnInit {
     {
       id: 'company-info',
       label: 'Informations entreprise',
-      icon: 'fas fa-file-alt',
+      icon: './assets/icons/info_entreptise.svg',
       route: 'informations-entreprise',
       component: 'CompanyInfoComponent'
     },
     {
       id: 'faq',
       label: 'Questions fréquentes',
-      icon: 'fas fa-question-circle',
+      icon: './assets/icons/Questions_fréquentes_icon.svg',
       route: 'questions-frequentes',
       component: 'FAQComponent'
     },
     {
       id: 'location',
       label: 'Localisation et adresse',
-      icon: 'fas fa-map-marker-alt',
+      icon: './assets/icons/info_entreptise.svg',
       route: 'localisation',
       component: 'LocationComponent'
     },
     {
       id: 'media',
       label: 'Photos & Vidéos',
-      icon: 'fas fa-images',
+      icon: './assets/icons/info_entreptise.svg',
       route: 'photos-videos',
       component: 'MediaComponent'
     },
     {
       id: 'social',
       label: 'Réseaux Sociaux',
-      icon: 'fas fa-share-alt',
+      icon: './assets/icons/info_entreptise.svg',
       route: 'reseaux-sociaux',
       component: 'SocialNetworksComponent'
     },
     {
       id: 'promotions',
       label: 'Promotions',
-      icon: 'fas fa-percent',
+      icon: './assets/icons/info_entreptise.svg',
       route: 'promotions',
       component: 'PromotionsComponent'
     }
