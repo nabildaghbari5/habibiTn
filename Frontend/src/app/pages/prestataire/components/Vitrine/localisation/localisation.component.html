@@ -23,59 +23,60 @@
 
   <!-- Form Section -->
   <form [formGroup]="locationForm" (ngSubmit)="onSubmit()">
+    <div class="form-contact">
+      <div class="form-section">
+        <h2 class="section-title">Détails de l'adresse</h2>
 
-    <div class="form-section">
-      <h2 class="section-title">Détails de l'adresse</h2>
+        <div class="form-grid">
 
-      <div class="form-grid">
-
-        <!-- Adresse -->
-        <div class="form-group">
-          <label for="address" class="form-label">Adresse</label>
-          <input type="text" id="address" formControlName="address" class="form-control"
-            [class.error]="locationForm.get('address')?.invalid && locationForm.get('address')?.touched"
-            placeholder="Adresse" />
-          <div class="error-message"
-            *ngIf="locationForm.get('address')?.invalid && locationForm.get('address')?.touched">
-            Ce champ est obligatoire
+          <!-- Adresse -->
+          <div class="form-group">
+            <label for="address" class="form-label">Adresse</label>
+            <input type="text" id="address" formControlName="address" class="form-control"
+              [class.error]="locationForm.get('address')?.invalid && locationForm.get('address')?.touched"
+              placeholder="Adresse" />
+            <div class="error-message"
+              *ngIf="locationForm.get('address')?.invalid && locationForm.get('address')?.touched">
+              Ce champ est obligatoire
+            </div>
           </div>
-        </div>
 
-        <!-- Code postal -->
-        <div class="form-group">
-          <label for="postalCode" class="form-label">Code postal <span class="required">*</span></label>
-          <input type="text" id="postalCode" formControlName="postalCode" class="form-control"
-            [class.error]="locationForm.get('postalCode')?.invalid && locationForm.get('postalCode')?.touched"
-            placeholder="Code postal" />
-          <div class="error-message"
-            *ngIf="locationForm.get('postalCode')?.invalid && locationForm.get('postalCode')?.touched">
-            Ce champ est obligatoire
+          <!-- Code postal -->
+          <div class="form-group">
+            <label for="postalCode" class="form-label">Code postal <span class="required">*</span></label>
+            <input type="text" id="postalCode" formControlName="postalCode" class="form-control"
+              [class.error]="locationForm.get('postalCode')?.invalid && locationForm.get('postalCode')?.touched"
+              placeholder="Code postal" />
+            <div class="error-message"
+              *ngIf="locationForm.get('postalCode')?.invalid && locationForm.get('postalCode')?.touched">
+              Ce champ est obligatoire
+            </div>
           </div>
-        </div>
 
-        <!-- Ville -->
-        <div class="form-group">
-          <label for="city" class="form-label">Ville <span class="required">*</span></label>
-          <input type="text" id="city" formControlName="city" class="form-control"
-            [class.error]="locationForm.get('city')?.invalid && locationForm.get('city')?.touched"
-            placeholder="Ville" />
-          <div class="error-message" *ngIf="locationForm.get('city')?.invalid && locationForm.get('city')?.touched">
-            Ce champ est obligatoire
+          <!-- Ville -->
+          <div class="form-group">
+            <label for="city" class="form-label">Ville <span class="required">*</span></label>
+            <input type="text" id="city" formControlName="city" class="form-control"
+              [class.error]="locationForm.get('city')?.invalid && locationForm.get('city')?.touched"
+              placeholder="Ville" />
+            <div class="error-message" *ngIf="locationForm.get('city')?.invalid && locationForm.get('city')?.touched">
+              Ce champ est obligatoire
+            </div>
           </div>
-        </div>
 
-        <!-- Région -->
-        <div class="form-group">
-          <label for="region" class="form-label">Région</label>
-          <input type="text" id="region" formControlName="region" class="form-control" placeholder="Région" />
-           <div class="error-message" *ngIf="locationForm.get('region')?.invalid && locationForm.get('region')?.touched">
-            Ce champ est obligatoire
+          <!-- Région -->
+          <div class="form-group">
+            <label for="region" class="form-label">Région</label>
+            <input type="text" id="region" formControlName="region" class="form-control" placeholder="Région" />
+            <div class="error-message"
+              *ngIf="locationForm.get('region')?.invalid && locationForm.get('region')?.touched">
+              Ce champ est obligatoire
+            </div>
           </div>
-        </div>
 
+        </div>
       </div>
     </div>
-
     <!-- Save Button -->
     <div class="form-actions mt-3">
       <button type="submit" class="save-btn">

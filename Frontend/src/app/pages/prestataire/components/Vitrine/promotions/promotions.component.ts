@@ -1,29 +1,81 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { PromotionsService } from '../../../services/promotions.service';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-promotions',
   templateUrl: './promotions.component.html',
   styleUrls: ['./promotions.component.scss']
 })
-export class PromotionsComponent implements OnInit {
-  promotionsForm: FormGroup;
+export class PromotionsComponent implements OnInit, OnDestroy {
 
-  constructor(private fb: FormBuilder) {
+  promotionsForm!: FormGroup;
+  private destroy$ = new Subject<void>();
+
+  constructor(
+    private fb: FormBuilder,
+    private promotionsService: PromotionsService
+  ) {}
+
+  ngOnInit(): void {
+    this.initForm();
+    this.loadCurrentPromotion();
+  }
+
+  private initForm(): void {
     this.promotionsForm = this.fb.group({
-      discountDescription: [''],
-      discountPercentage: [''],
-      freebieDescription: ['']
+      id:[null],
+      discountDescription: ['', [Validators.required]],
+      discountPercentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
+      description: ['', [Validators.required]]
     });
   }
 
-  ngOnInit(): void {
-    // Load existing data if available
+  private loadCurrentPromotion(): void {
+    this.promotionsService.getCurrentPromotion()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any) => {
+          if (data) {
+            this.promotionsForm.patchValue(data);
+          }
+        },
+        error: (err) => {
+          console.error('Erreur lors du chargement des promotions', err);
+        }
+      });
   }
 
   onSubmit(): void {
-    const formData = this.promotionsForm.value;
-    console.log('Promotions Form data:', formData);
-    // TODO: Save to backend
+
+    if (this.promotionsForm.invalid) {
+      this.promotionsForm.markAllAsTouched();
+      return;
+    }
+
+    const payload = this.promotionsForm.getRawValue();
+    this.promotionsForm.disable();
+
+    this.promotionsService.create(payload)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          if (data) {
+            this.promotionsForm.patchValue(data);
+          }
+        },
+        error: (err) => {
+          console.error('Erreur lors de la sauvegarde des promotions', err);
+        },
+        complete: () => {
+          this.promotionsForm.enable();
+        }
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

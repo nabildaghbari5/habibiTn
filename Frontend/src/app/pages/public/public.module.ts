@@ -6,13 +6,15 @@ import { MainComponent } from './components/main/main.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { ServicesComponent } from './components/services/services.component';
 import { FormsModule } from '@angular/forms';
+import { VertineComponent } from './components/vertine/vertine.component';
 
 
 @NgModule({
   declarations: [
     MainComponent,
     HeroComponent,
-    ServicesComponent
+    ServicesComponent,
+    VertineComponent
   ],
   imports: [
     CommonModule,

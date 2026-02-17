@@ -24,79 +24,80 @@
   <!-- Form Section -->
   <form [formGroup]="companyInfoForm" (ngSubmit)="onSubmit()">
     <!-- Coordonnées -->
-    <div class="form-section">
-      <h2 class="section-title">Vos Coordonnées</h2>
+    <div class="form-contact">
+      <div class="form-section ">
+        <h2 class="section-title">Vos Coordonnées</h2>
 
-      <div class="form-grid">
+        <div class="form-grid">
 
-        <!-- Personne à contacter -->
-        <div class="form-group">
-          <label for="contactPerson" class="form-label">
-            Personne à contacter <span class="required">*</span>
-          </label>
-          <input type="text" id="contactPerson" formControlName="contactPerson" class="form-control" [class.error]="companyInfoForm.get('contactPerson')?.invalid &&
+          <!-- Personne à contacter -->
+          <div class="form-group">
+            <label for="contactPerson" class="form-label">
+              Personne à contacter <span class="required">*</span>
+            </label>
+            <input type="text" id="contactPerson" formControlName="contactPerson" class="form-control" [class.error]="companyInfoForm.get('contactPerson')?.invalid &&
                                companyInfoForm.get('contactPerson')?.touched"
-            placeholder="Nom de la personne à contacter" />
-          <div class="error-message" *ngIf="companyInfoForm.get('contactPerson')?.invalid &&
+              placeholder="Nom de la personne à contacter" />
+            <div class="error-message" *ngIf="companyInfoForm.get('contactPerson')?.invalid &&
                     companyInfoForm.get('contactPerson')?.touched">
-            Ce champ est obligatoire
+              Ce champ est obligatoire
+            </div>
           </div>
-        </div>
 
-        <!-- Téléphone 1 -->
-        <div class="form-group">
-          <label for="phone1" class="form-label">
-            Numéro de téléphone 1 <span class="required">*</span>
-          </label>
-          <input type="tel" id="phone1" formControlName="phone1" class="form-control" [class.error]="companyInfoForm.get('phone1')?.invalid &&
+          <!-- Téléphone 1 -->
+          <div class="form-group">
+            <label for="phone1" class="form-label">
+              Numéro de téléphone 1 <span class="required">*</span>
+            </label>
+            <input type="tel" id="phone1" formControlName="phone1" class="form-control" [class.error]="companyInfoForm.get('phone1')?.invalid &&
                                companyInfoForm.get('phone1')?.touched" placeholder="+216 XX XXX XXX" />
-          <div class="error-message" *ngIf="companyInfoForm.get('phone1')?.invalid &&
+            <div class="error-message" *ngIf="companyInfoForm.get('phone1')?.invalid &&
                     companyInfoForm.get('phone1')?.touched">
-            Ce champ est obligatoire
+              Ce champ est obligatoire
+            </div>
           </div>
-        </div>
 
-        <!-- Téléphone 2 -->
-        <div class="form-group">
-          <label for="phone2" class="form-label">Numéro de téléphone 2</label>
-          <input type="tel" id="phone2" formControlName="phone2" class="form-control" placeholder="+216 XX XXX XXX" />
-        </div>
+          <!-- Téléphone 2 -->
+          <div class="form-group">
+            <label for="phone2" class="form-label">Numéro de téléphone 2</label>
+            <input type="tel" id="phone2" formControlName="phone2" class="form-control" placeholder="+216 XX XXX XXX" />
+          </div>
 
-        <!-- Site web -->
-        <div class="form-group">
-          <label for="website" class="form-label">Site Internet</label>
-          <input type="url" id="website" formControlName="website" class="form-control"
-            placeholder="https://www.example.com" />
-          <div class="error-message" *ngIf="companyInfoForm.get('website')?.invalid &&
+          <!-- Site web -->
+          <div class="form-group">
+            <label for="website" class="form-label">Site Internet</label>
+            <input type="url" id="website" formControlName="website" class="form-control"
+              placeholder="https://www.example.com" />
+            <div class="error-message" *ngIf="companyInfoForm.get('website')?.invalid &&
                     companyInfoForm.get('website')?.touched">
-            Ce champ est obligatoire
+              Ce champ est obligatoire
+            </div>
           </div>
-        </div>
 
-        <!-- Email -->
-        <div class="form-group">
-          <label for="email" class="form-label">
-            Adresse e-mail <span class="required">*</span>
-          </label>
-          <input type="email" id="email" formControlName="email" class="form-control" [class.error]="companyInfoForm.get('email')?.invalid &&
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email" class="form-label">
+              Adresse e-mail <span class="required">*</span>
+            </label>
+            <input type="email" id="email" formControlName="email" class="form-control" [class.error]="companyInfoForm.get('email')?.invalid &&
                                companyInfoForm.get('email')?.touched" placeholder="contact@example.com" />
-          <div class="error-message" *ngIf="companyInfoForm.get('email')?.errors?.['required'] &&
+            <div class="error-message" *ngIf="companyInfoForm.get('email')?.errors?.['required'] &&
                     companyInfoForm.get('email')?.touched">
-            Ce champ est obligatoire
-          </div>
-          <div class="error-message" *ngIf="companyInfoForm.get('email')?.errors?.['email'] &&
+              Ce champ est obligatoire
+            </div>
+            <div class="error-message" *ngIf="companyInfoForm.get('email')?.errors?.['email'] &&
                     companyInfoForm.get('email')?.touched">
-            Email invalide
+              Email invalide
+            </div>
           </div>
-        </div>
 
+        </div>
       </div>
-    </div>
-    <!-- Description Section -->
-    <div class="form-section">
-      <h2 class="section-title">Décrivez votre entreprise</h2>
-       <div class="editor-container">
-        <!--
+      <!-- Description Section -->
+      <div class="form-section">
+        <h2 class="section-title">Décrivez votre entreprise</h2>
+        <div class="editor-container">
+          <!--
          <div class="editor-toolbar">
           <button type="button" class="toolbar-btn" [class.active]="isBold" (click)="toggleBold()" title="Gras">
             <strong>B</strong>
@@ -114,20 +115,21 @@
          <div class="editor-content" contenteditable="true" formControlName="description"
         ></div>
         -->
-        <textarea id="description" formControlName="description" class="form-control" placeholder="Description ...">
+          <textarea id="description" formControlName="description" class="form-control" placeholder="Description ...">
         </textarea>
-       </div>
-       <div class="error-message" *ngIf="companyInfoForm.get('description')?.invalid &&
-                  companyInfoForm.get('description')?.touched">
-            Ce champ est obligatoire
         </div>
+        <div class="error-message" *ngIf="companyInfoForm.get('description')?.invalid &&
+                  companyInfoForm.get('description')?.touched">
+          Ce champ est obligatoire
+        </div>
+      </div>
     </div>
-
     <!-- Save Button -->
     <div class="form-actions">
       <button type="submit" class="save-btn">
         Enregistrer
       </button>
     </div>
+
   </form>
 </div>
