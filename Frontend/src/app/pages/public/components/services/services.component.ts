@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 
 interface ServiceCard {
   id: number;
@@ -18,67 +18,63 @@ interface CategoryButton {
   styleUrls: ['./services.component.scss']
 })
 export class ServicesComponent {
-  title = 'Trouvez tous les prestataires dont vous avez besoin';
-  subtitle = 'Conctez-vous avec des professionnels du mariage chevronnés pour vous aider à donner vie à votre journée';
 
-  serviceCards: ServiceCard[] = [
+  @ViewChild('cardsContainer', { static: false }) cardsContainer!: ElementRef;
+
+  activeCategory: string = 'Coiffure';
+
+  services: any[] = [
     {
-      id: 1,
-      title: 'Lieux de Mariage',
-      description: 'Explorez et visitez les lieux de réception les mieux notés pour réserver un espace spécial pour célébrer votre amour.',
-      imageUrl: './assets/images/services/lieux-mariage.jpg'
+      title: 'Coiffure & Beauté',
+      description: 'Salons haut de gamme, colorations et soins capillaires d\'exception.',
+      icon: '✂',
+      gradient: 'linear-gradient(135deg,#3d2525,#6a3a3a)'
     },
     {
-      id: 2,
-      title: 'Musiques',
-      description: 'Explorez et visitez les lieux de réception les mieux notés pour réserver un espace spécial pour célébrer votre amour.',
-      imageUrl: './assets/images/services/musiques.jpg'
+      title: 'Photographie',
+      description: 'Portraits, mariages et événements avec des artistes reconnus.',
+      icon: '◈',
+      gradient: 'linear-gradient(135deg,#253d25,#3a6a3a)'
     },
     {
-      id: 3,
-      title: 'Wedding cake',
-      description: 'Explorez et visitez les lieux de réception les mieux notés pour réserver un espace spécial pour célébrer votre amour.',
-      imageUrl: './assets/images/services/wedding-cake.jpg'
+      title: 'Bien-être & Spa',
+      description: 'Massages, soins du visage et rituels de détente premium.',
+      icon: '♦',
+      gradient: 'linear-gradient(135deg,#25253d,#3a3a6a)'
     },
     {
-      id: 4,
-      title: 'Costume',
-      description: 'Explorez et visitez les lieux de réception les mieux notés pour réserver un espace spécial pour célébrer votre amour.',
-      imageUrl: './assets/images/services/costume.jpg'
+      title: 'Décoration florale',
+      description: 'Compositions florales sur mesure pour vos événements.',
+      icon: '⚘',
+      gradient: 'linear-gradient(135deg,#3d2525,#5a4040)'
     },
     {
-      id: 5,
-      title: 'Décoration',
-      description: 'Explorez et visitez les lieux de réception les mieux notés pour réserver un espace spécial pour célébrer votre amour.',
-      imageUrl: './assets/images/services/decoration.jpg'
+      title: 'Traiteur & Chef',
+      description: 'Gastronomie sur mesure et expériences culinaires privées.',
+      icon: '♚',
+      gradient: 'linear-gradient(135deg,#253a3d,#3a5a5d)'
     }
   ];
 
-  categoryButtons: CategoryButton[] = [
-    { id: 1, label: 'Fleurs de Mariage' },
-    { id: 2, label: 'Wedding Cake' },
-    { id: 3, label: 'Invitations' },
-    { id: 4, label: 'Hammam & Spa' },
-    { id: 5, label: 'Cadeaux aux invités' }
+  categories: string[] = [
+    'Coiffure',
+    'Beauté',
+    'Photographie',
+    'Bien-être',
+    'Événementiel',
+    'Traiteur'
   ];
 
-  scrollLeft(): void {
-    const container = document.querySelector('.services-cards-container');
-    if (container) {
-      container.scrollBy({ left: -400, behavior: 'smooth' });
-    }
+  scrollCards(dir: number) {
+    this.cardsContainer.nativeElement.scrollBy({
+      left: dir * 320,
+      behavior: 'smooth'
+    });
   }
 
-  scrollRight(): void {
-    const container = document.querySelector('.services-cards-container');
-    if (container) {
-      container.scrollBy({ left: 400, behavior: 'smooth' });
-    }
+  setActive(category: string) {
+    this.activeCategory = category;
   }
 
-  onCategoryClick(category: CategoryButton): void {
-    console.log('Category clicked:', category);
-    // TODO: Navigate to category page or filter services
-  }
 }
 

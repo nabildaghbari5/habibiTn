@@ -1,0 +1,168 @@
+// ============================================================
+// VITRINE CONTENT — vitrine-content.component.scss
+// Mise en page : Bootstrap utilities (row, col, d-flex, gap-*)
+// Styles custom : sections, titres, liste services, avis
+// ============================================================
+
+// ── Sections ─────────────────────────────────────────────────
+// Bootstrap : py-* gère le padding vertical des sections
+
+.info-section,
+.more-info-section,
+.reviews-section {
+  border-bottom: 1px solid #f0ece6;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+// ── Titre de section ─────────────────────────────────────────
+
+.section-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+  font-weight: 600;
+  color: #0f0f0f;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+
+  // Trait décoratif bicolore sous le titre
+  &::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 2px;
+    background: linear-gradient(90deg, #c8102e, #c9a84c);
+    border-radius: 1px;
+    margin-top: 8px;
+    transition: width 0.25s ease;
+  }
+
+  &:hover::after {
+    width: 56px;
+  }
+}
+
+// ── Texte descriptif ─────────────────────────────────────────
+
+.section-text {
+  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+  font-size: 0.97rem;
+  line-height: 1.8;
+  color: #4a5568;
+  margin: 0;
+}
+
+// ── Grille de services (liste à cocher) ──────────────────────
+// Bootstrap : row/col-6 peut remplacer la grille CSS si souhaité
+
+.services-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 24px;
+
+  @media (max-width: 500px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.service-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+  font-size: 0.875rem;
+  color: #1c1c1c;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(200, 16, 46, 0.04);
+  }
+}
+
+// ── Icône check ──────────────────────────────────────────────
+
+.checkmark {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: rgba(200, 16, 46, 0.08);
+  color: #c8102e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+
+  svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+// ── Bloc avis vide ────────────────────────────────────────────
+
+.reviews-placeholder {
+  background-color: #fdfbf8;
+  border: 1px dashed #e8e3db;
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  // Étoiles décoratives
+  &::before {
+    content: '★★★★★';
+    font-size: 1.4rem;
+    letter-spacing: 6px;
+    color: #e8e3db;
+    display: block;
+  }
+
+  p {
+    font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0;
+    max-width: 300px;
+    line-height: 1.65;
+  }
+}
+
+// ── Bouton laisser un avis ────────────────────────────────────
+
+.btn-review {
+  padding: 11px 26px;
+  background-color: transparent;
+  color: #c8102e;
+  border: 1.5px solid #c8102e;
+  border-radius: 6px;
+  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    background-color: #c8102e;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(200, 16, 46, 0.28);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #c8102e;
+    outline-offset: 3px;
+  }
+}

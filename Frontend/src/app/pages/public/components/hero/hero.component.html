@@ -1,26 +1,18 @@
 <section class="hero">
-  <div class="hero-background">
-    <img src="./assets/images/hero.png">
-  </div>
-
-  <div class="hero-content">
+  <div class="hero-background"></div>
+  <div class="hero-content d-flex flex-column align-items-center justify-content-center text-center px-3 py-5 gap-3">
+    <h1 class="hero-tagline">Trouvez les meilleurs prestataires<br>près de chez vous</h1>
+    <p class="hero-sub">Coiffeurs, esthéticiennes, photographes… des professionnels sélectionnés pour vous.</p>
     <div class="search-container">
-      <form class="search-form" (ngSubmit)="onSearch()">
+      <form class="search-form" onsubmit="return false">
         <div class="search-input-group">
-          <input type="text" class="search-input" placeholder="Catégorie ou Prestataire" [(ngModel)]="searchCategory"
-            name="category" aria-label="Rechercher par catégorie ou prestataire" />
+          <input class="search-input" type="text" placeholder="Catégorie ou Prestataire" aria-label="Rechercher par catégorie ou prestataire"/>
         </div>
-
         <div class="search-divider"></div>
-
         <div class="search-input-group">
-          <input type="text" class="search-input" placeholder="Où ?" [(ngModel)]="searchLocation" name="location"
-            aria-label="Rechercher par localisation" />
+          <input class="search-input" type="text" placeholder="Où ?" aria-label="Rechercher par localisation"/>
         </div>
-
-        <button type="submit" class="search-button" aria-label="Lancer la recherche">
-          Recherche
-        </button>
+        <button class="search-button" type="submit">Rechercher</button>
       </form>
     </div>
   </div>

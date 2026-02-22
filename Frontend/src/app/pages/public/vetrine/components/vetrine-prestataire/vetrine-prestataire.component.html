@@ -1,0 +1,41 @@
+<br><br><br>
+
+<div class="section section--spaced">
+  <div class="container-xl vitrine-wrapper">
+
+    <!-- LIGNE 1 : Slider pleine largeur -->
+    <div class="row">
+      <div class="col-12 vitrine-slider">
+        <app-vitrine-slider [slides]="slides"></app-vitrine-slider>
+      </div>
+    </div>
+
+    <!-- LIGNE 2 : Main + Sidebar -->
+    <div class="row mt-5">
+
+      <!-- Colonne principale -->
+      <div class="col-12 col-lg-8">
+        <main class="vitrine-main">
+          <app-vitrine-content
+            [services]="services">
+          </app-vitrine-content>
+        </main>
+      
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-12 col-lg-4">
+        <aside class="vitrine-sidebar">
+          <app-vitrine-sidebar
+            [rating]="rating"
+            [reviewCount]="reviewCount"
+            [socials]="socials"
+            [phoneNumber]="phoneNumber">
+          </app-vitrine-sidebar>
+        </aside>
+      </div>
+
+    </div>
+
+  </div>
+</div>

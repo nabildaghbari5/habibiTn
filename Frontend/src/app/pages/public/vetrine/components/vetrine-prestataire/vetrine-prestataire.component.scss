@@ -1,0 +1,29 @@
+
+/* Wrapper */
+.vitrine-wrapper {
+  max-width: 1400px;
+}
+
+/* Slider */
+.vitrine-slider {
+  width: 100%;
+}
+
+/* Main */
+.vitrine-main {
+  min-width: 0;
+}
+
+/* Sidebar sticky */
+.vitrine-sidebar {
+  position: sticky;
+  top: 96px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .vitrine-sidebar {
+    position: relative;
+    top: unset;
+  }
+}

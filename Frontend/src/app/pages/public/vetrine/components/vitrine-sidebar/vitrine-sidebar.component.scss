@@ -1,0 +1,262 @@
+// ============================================================
+// VITRINE SIDEBAR — vitrine-sidebar.component.scss
+// Mise en page : Bootstrap utilities (d-flex, gap-*, mb-*)
+// Styles custom : panel, rating, badges, social icons, CTA phone
+// ============================================================
+
+// ── Panneau sticky ────────────────────────────────────────────
+
+.sticky-panel {
+  position: sticky;
+  top: 24px;
+  z-index: 10;
+}
+
+// ── Panneau intérieur ─────────────────────────────────────────
+
+.panel-inner {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 32px 24px 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+  border: 1px solid #f0ece6;
+  overflow: hidden;
+
+  // Accent décoratif rouge → doré en tête de panneau
+  &::before {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, #c8102e, #c9a84c);
+    border-radius: 3px 3px 0 0;
+    margin: -32px -24px 24px;
+  }
+}
+
+// ── Nom du salon ──────────────────────────────────────────────
+
+.salon-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  font-weight: 600;
+  color: #0f0f0f;
+  letter-spacing: -0.4px;
+  line-height: 1.15;
+}
+
+// ── Ligne de notation ─────────────────────────────────────────
+// Bootstrap : d-flex align-items-center flex-wrap gap-2 mb-4
+
+.rating-row {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f0ece6;
+  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+  font-size: 0.8rem;
+}
+
+.stars {
+  display: flex;
+  gap: 1px;
+}
+
+.star {
+  font-size: 1rem;
+  line-height: 1;
+
+  &.full  { color: #c9a84c; }
+  &.half  { color: #c9a84c; opacity: 0.55; }
+  &.empty { color: #e8e3db; }
+}
+
+.rating-value {
+  font-weight: 700;
+  color: #0f0f0f;
+  font-size: 0.9rem;
+}
+
+.review-count,
+.divider {
+  color: #6b7280;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.loc-icon {
+  width: 11px;
+  height: 11px;
+  color: #c8102e;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+// ── Description ───────────────────────────────────────────────
+
+.salon-desc {
+  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #6b7280;
+
+  // Limite à 3 lignes pour équilibre visuel
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ── Badges prix / promo ───────────────────────────────────────
+// Bootstrap : d-flex flex-wrap gap-2 mb-4
+
+.badge-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  transition: all 0.25s ease;
+  cursor: default;
+
+  .badge-icon {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.2;
+  }
+}
+
+/* Badge prix */
+.badge-price {
+  background: linear-gradient(135deg, #fff8e1, #fef3c7);
+  color: #92400e;
+  border: 1px solid #fcd34d;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(146, 64, 14, 0.15);
+  }
+}
+
+/* Badge promo */
+.badge-promo {
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(6, 95, 70, 0.15);
+  }
+}
+
+// ── Réseaux sociaux ───────────────────────────────────────────
+// Bootstrap : d-flex gap-2 mb-4
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f6f2;
+  border: 1.5px solid #e8e3db;
+  color: var(--social-color, #6b7280);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease,
+              color 0.25s ease,
+              border-color 0.25s ease,
+              transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.25s ease;
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  &:hover {
+    background-color: var(--social-color, #1c1c1c);
+    color: #ffffff;
+    border-color: var(--social-color, #1c1c1c);
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  }
+
+  &:active {
+    transform: translateY(0) scale(1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #c8102e;
+    outline-offset: 3px;
+  }
+}
+
+// ── CTA téléphone ─────────────────────────────────────────────
+
+.btn-phone {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background-color: #c8102e;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: background-color 0.25s ease,
+              transform 0.25s ease,
+              box-shadow 0.25s ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  // Ligne label : icône + texte
+  span:first-of-type {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+
+  // Numéro sous le label
+  span:last-of-type {
+    font-size: 0.78rem;
+    opacity: 0.82;
+    letter-spacing: 1px;
+  }
+
+  &:hover {
+    background-color: #a00d24;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200, 16, 46, 0.28);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #c8102e;
+    outline-offset: 3px;
+  }
+}

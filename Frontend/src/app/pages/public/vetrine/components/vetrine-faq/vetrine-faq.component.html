@@ -1,0 +1,23 @@
+<section class="faq-section py-4">
+  <div class="faq-container">
+    <h2 class="faq-title mb-2">Foire aux questions</h2>
+    <p class="faq-subtitle mb-4">Tout ce que vous devez savoir avant votre visite.</p>
+
+    <div class="faq-list">
+      <div class="faq-item" *ngFor="let item of faqItems">
+        <div class="faq-header" (click)="toggleFaq(item)">
+          <div class="faq-question">
+            <span class="faq-number">{{ item.id }}</span>
+            <span class="question-text">{{ item.question }}</span>
+          </div>
+          <button class="toggle-btn" aria-label="Ouvrir">
+            {{ item.isOpen ? '×' : '+' }}
+          </button>
+        </div>
+        <div class="faq-answer" [class.open]="item.isOpen">
+          <p>{{ item.answer }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
