@@ -42,28 +42,28 @@ export class ShowcaseComponent implements OnInit {
     {
       id: 'location',
       label: 'Localisation et adresse',
-      icon: './assets/icons/info_entreptise.svg',
+      icon: './assets/icons/Localisation_icon.svg',
       route: 'localisation',
       component: 'LocationComponent'
     },
     {
       id: 'media',
       label: 'Photos & Vidéos',
-      icon: './assets/icons/info_entreptise.svg',
+      icon: './assets/icons/Galerie_icon.svg',
       route: 'photos-videos',
       component: 'MediaComponent'
     },
     {
       id: 'social',
       label: 'Réseaux Sociaux',
-      icon: './assets/icons/info_entreptise.svg',
+      icon: './assets/icons/reseaux_icon.svg',
       route: 'reseaux-sociaux',
       component: 'SocialNetworksComponent'
     },
     {
       id: 'promotions',
       label: 'Promotions',
-      icon: './assets/icons/info_entreptise.svg',
+      icon: './assets/icons/promotions_icon.svg',
       route: 'promotions',
       component: 'PromotionsComponent'
     }

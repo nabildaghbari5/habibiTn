@@ -240,23 +240,6 @@
   }
 }
 
-.select-wrapper {
-  position: relative;
-
-  .form-select {
-    appearance: none;
-    padding-right: 50px;
-  }
-
-  .select-arrow {
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-    color: #6b7280;
-  }
-}
 
 .submit-button {
   width: 100%;

@@ -15,25 +15,35 @@ export class RegisterPrestataireComponent implements OnInit {
   errorMessage = '';
 
   readonly categories = [
-    'Lieux de mariage',
-    'Photographe',
-    'Musique',
-    'Voiture',
-    'Traiteur',
-    'Fleurs & Deco',
-    'Notaire',
-    'Invitation',
-    'Salé',
-    'Sucré',
-    'Jus',
-    'Wedding Cake',
-   ] as const;
+    { "id": "bijoux", "label": "Bijoux" },
+    { "id": "coiffure", "label": "Coiffure" },
+    { "id": "coiffure_maquillage", "label": "Coiffure & Maquillage" },
+    { "id": "costume", "label": "Costume" },
+    { "id": "fleurs_deco", "label": "Fleurs & Deco" },
+    { "id": "invitation", "label": "Invitation" },
+    { "id": "jus", "label": "Jus" },
+    { "id": "lieux_mariage", "label": "Lieux de mariage" },
+    { "id": "lingerie", "label": "Lingerie" },
+    { "id": "lune_de_miel", "label": "Lune de miel" },
+    { "id": "meubles", "label": "Meubles" },
+    { "id": "musique", "label": "Musique" },
+    { "id": "notaire", "label": "Notaire" },
+    { "id": "photographe", "label": "Photographe" },
+    { "id": "robes", "label": "Robes" },
+    { "id": "sale", "label": "Salé" },
+    { "id": "soins_esthetique", "label": "Soins & Esthétique" },
+    { "id": "sucre", "label": "Sucré" },
+    { "id": "traiteur", "label": "Traiteur" },
+    { "id": "voiture", "label": "Voiture" },
+    { "id": "wedding_cake", "label": "Wedding Cake" },
+    { "id": "zhez", "label": "Zhez" }
+  ];
 
   constructor(
     private formBuilder: FormBuilder,
     private router: Router,
     private authService: AuthService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -85,8 +95,8 @@ export class RegisterPrestataireComponent implements OnInit {
     this.authService.registerPrestataire(request).subscribe({
       next: (response) => {
         this.loading = false;
-        this.router.navigate(['/auth/login-prestataire'], { 
-          queryParams: { registered: 'true' } 
+        this.router.navigate(['/auth/login-prestataire'], {
+          queryParams: { registered: 'true' }
         });
       },
       error: (error) => {

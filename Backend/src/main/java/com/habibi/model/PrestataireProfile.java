@@ -16,6 +16,13 @@ public class PrestataireProfile  {
     @Column(unique = true, nullable = false)
     private String email;
     private String businessName;
+
+    /***
+     * // Option future — PrestataireProfile.java
+     * @ManyToOne(fetch = FetchType.LAZY)
+     * @JoinColumn(name = "category_id")
+     * private Category category; // Entité complète au lieu de String
+     */
     private String category;
 
     @OneToOne

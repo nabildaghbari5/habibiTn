@@ -222,3 +222,112 @@ img {
     line-height: 1.4;
   }
 }
+
+
+
+/// ng select 
+/// 
+// ng-select custom styling
+
+@import "@ng-select/ng-select/themes/default.theme.css";
+
+ng-select.ng-select {
+  // Reset
+  font-family: inherit;
+  font-size: 15px;
+
+  .ng-select-container {
+    height: 55px !important;
+    padding: 16px 20px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: none;
+    transition: all 0.2s ease;
+    align-items: center;
+
+    .ng-value-container {
+      padding: 0;
+
+      .ng-placeholder {
+        color: #9ca3af;
+        font-size: 15px;
+      }
+
+      .ng-value {
+        color: #1a1a1a;
+        font-size: 15px;
+      }
+
+      .ng-input > input {
+        font-family: inherit;
+        font-size: 15px;
+        color: #1a1a1a;
+        padding: 0;
+      }
+    }
+
+    .ng-arrow-wrapper {
+      padding: 0;
+      width: 24px;
+
+      .ng-arrow {
+        border-color: #6b7280 transparent transparent;
+        border-width: 5px 4px 0;
+      }
+    }
+
+    .ng-clear-wrapper {
+      color: #6b7280;
+    }
+  }
+
+  // Focus
+  &.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+    border-color: #d63948;
+    box-shadow: 0 0 0 3px rgba(214, 57, 72, 0.1);
+  }
+
+  // Ouvert
+  &.ng-select-opened > .ng-select-container {
+    border-color: #d63948;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  // Erreur (classe ajoutée par [class.error])
+  &.error > .ng-select-container {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+  }
+
+  // Dropdown panel
+  .ng-dropdown-panel {
+    border: 2px solid #d63948;
+    border-top: none;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
+
+    .ng-dropdown-panel-items {
+      .ng-option {
+        padding: 12px 20px;
+        font-size: 15px;
+        color: #1a1a1a;
+        transition: background-color 0.15s ease;
+
+        &.ng-option-highlighted {
+          background-color: rgba(214, 57, 72, 0.08);
+          color: #d63948;
+        }
+
+        &.ng-option-selected {
+          background-color: rgba(214, 57, 72, 0.12);
+          color: #d63948;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
