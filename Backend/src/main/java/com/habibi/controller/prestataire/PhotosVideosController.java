@@ -31,6 +31,14 @@ public class PhotosVideosController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/prestataire/{id}")
+    public ResponseEntity< List<PhotosVideosResponse>> findByPrestataireId(@PathVariable Integer id) {
+
+        List<PhotosVideosResponse> response = photosVideosService.findByPrestataireId(id);
+
+        return ResponseEntity.ok(response);
+    }
+
 
 
 }

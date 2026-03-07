@@ -71,52 +71,33 @@
 
     <div class="navbar-menu" [class.mobile-open]="mobileMenuOpen">
       <ul class="menu-list">
-        <li *ngFor="let item of menuItems; let i = index" 
-            class="menu-item" 
-            [class.has-submenu]="item.submenu && item.submenu.length > 0"
-            [class.active]="activeDropdown === i"
-            (mouseenter)="item.submenu && item.submenu.length > 0 ? onMouseEnter(i) : null"
-            (mouseleave)="item.submenu && item.submenu.length > 0 ? onMouseLeave() : null">
-          <a [href]="item.link" 
-             class="menu-link" 
-             (click)="item.submenu && item.submenu.length > 0 ? toggleDropdown(i, $event) : null">
+        <li *ngFor="let item of menuItems; let i = index" class="menu-item"
+          [class.has-submenu]="item.submenu && item.submenu.length > 0" [class.active]="activeDropdown === i"
+          (mouseenter)="item.submenu && item.submenu.length > 0 ? onMouseEnter(i) : null"
+          (mouseleave)="item.submenu && item.submenu.length > 0 ? onMouseLeave() : null">
+          <a [href]="item.link" class="menu-link"
+            (click)="item.submenu && item.submenu.length > 0 ? toggleDropdown(i, $event) : null">
             {{ item.label }}
-            <svg *ngIf="item.submenu && item.submenu.length > 0" 
-                 class="dropdown-arrow" 
-                 width="12" 
-                 height="12" 
-                 viewBox="0 0 12 12" 
-                 fill="none" 
-                 xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg *ngIf="item.submenu && item.submenu.length > 0" class="dropdown-arrow" width="12" height="12"
+              viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
             </svg>
           </a>
-          
-          <div *ngIf="item.submenu && item.submenu.length > 0" 
-               class="dropdown-panel" 
-               [class.active]="activeDropdown === i"
-               [class.mobile-active]="activeDropdown === i && mobileMenuOpen"
-               (mouseenter)="onMouseEnter(i)"
-               (mouseleave)="onMouseLeave()">
+
+          <div *ngIf="item.submenu && item.submenu.length > 0" class="dropdown-panel"
+            [class.active]="activeDropdown === i" [class.mobile-active]="activeDropdown === i && mobileMenuOpen"
+            (mouseenter)="onMouseEnter(i)" (mouseleave)="onMouseLeave()">
             <div class="dropdown-header">
               <h3 class="dropdown-title">{{ item.label }}</h3>
             </div>
             <div class="dropdown-content">
-              <a *ngFor="let subItem of item.submenu" 
-                 [href]="subItem.link" 
-                 class="submenu-link"
-                 (click)="closeDropdown()">
+              <a *ngFor="let subItem of item.submenu" [href]="subItem.link" class="submenu-link"
+                (click)="closeDropdown()">
                 <div class="submenu-icon-wrapper">
-                  <svg *ngIf="subItem.iconSvg" 
-                       class="submenu-icon" 
-                       fill="none" 
-                       stroke="currentColor" 
-                       viewBox="0 0 24 24" 
-                       xmlns="http://www.w3.org/2000/svg">
-                    <path [attr.d]="subItem.iconSvg" 
-                          stroke-linecap="round" 
-                          stroke-linejoin="round" 
-                          stroke-width="2"/>
+                  <svg *ngIf="subItem.iconSvg" class="submenu-icon" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path [attr.d]="subItem.iconSvg" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
                   </svg>
                 </div>
                 <span class="submenu-label">{{ subItem.label }}</span>
@@ -126,21 +107,53 @@
         </li>
       </ul>
 
-      <div class="navbar-actions">
+      <div class="navbar-actions" *ngIf="!userConnected">
         <div class="enterprise-section">
-          <a (click)="inscriptionPrestataire()" routerLink="/auth/prestataire" class="enterprise-title">Accès entreprise</a>
+          <a (click)="inscriptionPrestataire()" routerLink="/auth/prestataire" class="enterprise-title">Accès
+            entreprise</a>
         </div>
         <div class="buttons-container">
           <button class="btn btn-connexion" (click)="openConnexionModal()">Connexion</button>
           <button class="btn btn-inscription" (click)="openInscriptionModal()">Inscription</button>
         </div>
       </div>
+      <div class="profile-icon-container" *ngIf="userConnected?.role==='PRESTATAIRE'">
+        <div class="profile-icon" (click)="toggleMenu()">
+          <div class="profile-avatar" *ngIf="userConnected">{{userConnected.fullName.charAt(0)|uppercase}}</div>
+        </div>
+
+        <div class="profile-dropdown" *ngIf="isMenuOpen">
+          <button class="logout-item" (click)="vitrine()">
+            <svg width="22" height="22" viewBox="0 0 43 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M41.1322 21.0823C40.7266 20.645 40.3063 20.2226 39.8922 19.7895C33.9647 13.5733 28.0364 7.35982 22.1074 1.1492C21.9808 1.01453 21.828 0.907217 21.6583 0.833859C21.4887 0.760501 21.3058 0.722656 21.1209 0.722656C20.9361 0.722656 20.7532 0.760501 20.5835 0.833859C20.4139 0.907217 20.261 1.01453 20.1344 1.1492C17.8403 3.5574 15.5462 5.96278 13.252 8.36535C12.969 8.66109 12.6732 8.94627 12.3606 9.2399C12.3064 9.29162 12.2383 9.3263 12.1646 9.33963C12.0909 9.35295 12.0149 9.34435 11.946 9.31487C11.8772 9.2854 11.8185 9.23636 11.7773 9.17384C11.7361 9.11131 11.7141 9.03806 11.7142 8.96317C11.7142 8.00201 11.7142 7.06196 11.7142 6.14305C11.7247 5.62338 11.5642 5.40157 11.0065 5.41636C9.82986 5.45016 8.65322 5.42692 7.47658 5.42692C6.73088 5.42692 6.67807 5.47973 6.67807 6.22121C6.67807 9.06035 6.67807 11.9016 6.67807 14.7407C6.68466 14.9056 6.65604 15.0701 6.59412 15.2231C6.5322 15.376 6.4384 15.5141 6.31895 15.628C4.61632 17.3855 2.93903 19.1642 1.24906 20.926C0.864595 21.3253 0.566738 21.7351 0.811783 22.316C1.05683 22.8969 1.59128 22.9899 2.16376 22.9835C3.3763 22.9709 4.59308 22.9983 5.80563 22.9688C6.22812 22.9688 6.33163 23.0828 6.32952 23.5032C6.31473 28.1168 6.32952 32.7325 6.32952 37.3461C6.32952 38.6896 6.91255 38.8692 8.83911 38.6368C17.0023 37.6514 25.2544 37.6514 33.4175 38.6368C35.3187 38.865 35.9081 38.6939 35.9081 37.3947C35.9081 32.779 35.9187 28.1633 35.9081 23.5497C35.9081 23.068 36.0518 22.9603 36.5038 22.9709C37.7713 22.9983 39.0388 22.9709 40.3063 22.9814C40.8217 22.9814 41.2104 22.7976 41.4259 22.3076C41.6413 21.8175 41.4575 21.433 41.1322 21.0823ZM29.4141 26.3557C26.6045 29.1723 24.3178 31.4453 21.5096 34.2619C21.2435 34.5281 21.0871 34.6147 20.766 34.2894C17.9586 31.4503 15.1173 28.647 12.3162 25.8079C10.7614 24.2362 10.2883 22.3287 10.9748 20.2373C11.6614 18.146 13.1506 16.9102 15.3096 16.5701C17.0946 16.2871 18.662 16.8426 19.976 18.0995C20.3604 18.4692 20.6794 19.1558 21.1463 19.1156C21.5476 19.0818 21.9068 18.465 22.2786 18.1017C23.0398 17.3335 24.0133 16.8106 25.074 16.6C26.1347 16.3893 27.2342 16.5007 28.2312 16.9197C29.2281 17.3387 30.077 18.0462 30.6688 18.9513C31.2606 19.8564 31.5683 20.9178 31.5522 21.9991C31.5511 22.7106 31.4073 23.4146 31.1294 24.0695C30.8515 24.7245 30.445 25.317 29.9341 25.8121L29.4141 26.3557Z"
+                stroke="#EA475F" stroke-width="1.44444" stroke-miterlimit="10" />
+            </svg>
+            <span>Ma vetrine</span>
+          </button>
+          <button class="logout-item" (click)="profile()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21a8 8 0 0 0-16 0"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Mon profile</span>
+          </button>
+          <button class="logout-item" (click)="logout()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Déconnexion</span>
+          </button>
+
+        </div>
+      </div>
     </div>
   </div>
 </nav>
 
-<app-user-type-selection 
-  *ngIf="showUserTypeModal"
-  (close)="closeUserTypeModal()"
+<app-user-type-selection *ngIf="showUserTypeModal" (close)="closeUserTypeModal()"
   (userTypeSelected)="onUserTypeSelected($event)">
 </app-user-type-selection>

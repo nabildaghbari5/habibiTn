@@ -30,6 +30,7 @@ html {
     padding: 0 3rem;
   }
 }
+
 .section--spaced {
   padding-top: 40px;
   padding-bottom: 40px;
@@ -141,6 +142,20 @@ img {
       }
     }
   }
+}
+
+.profile-avatar {
+  width: 45px;
+  height: 45px;
+  background-color: $primary-red;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  flex-shrink: 0;
 }
 
 // Animation simple
@@ -259,7 +274,7 @@ ng-select.ng-select {
         font-size: 15px;
       }
 
-      .ng-input > input {
+      .ng-input>input {
         font-family: inherit;
         font-size: 15px;
         color: #1a1a1a;
@@ -283,20 +298,20 @@ ng-select.ng-select {
   }
 
   // Focus
-  &.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+  &.ng-select-focused:not(.ng-select-opened)>.ng-select-container {
     border-color: #d63948;
     box-shadow: 0 0 0 3px rgba(214, 57, 72, 0.1);
   }
 
   // Ouvert
-  &.ng-select-opened > .ng-select-container {
+  &.ng-select-opened>.ng-select-container {
     border-color: #d63948;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
 
   // Erreur (classe ajoutée par [class.error])
-  &.error > .ng-select-container {
+  &.error>.ng-select-container {
     border-color: #dc2626;
     background-color: #fef2f2;
   }

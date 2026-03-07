@@ -20,4 +20,9 @@ export class SocialService  extends BaseService<any>{
     const url = `${this.getUrl()}/me`;
     return this.http.get<any>(url);
   }
+
+  getSocialsByPrestataireId(id:number): Observable<any[]> {
+    const url = `${this.getUrl()}/prestataire/${id}`;   
+  return this.http.get<any[]>(url);
+  }
 }

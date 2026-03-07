@@ -108,6 +108,17 @@ public class PhotosVideosServiceImpl implements PhotosVideosService {
         return mapToResponse(photosVideos);
     }
 
+    @Override
+    public List<PhotosVideosResponse> findByPrestataireId(Integer id) {
+        if(id ==null){
+           throw new IllegalArgumentException("Id not found" + id);
+        }
+        List<PhotosVideos> photosVideos = photosVideosRepository.findByPrestataireProfile_Id(id);
+
+        return mapToResponse(photosVideos);
+    }
+
+
     private List<PhotosVideosResponse> mapToResponse(List<PhotosVideos> phV) {
 
         String basePath = fileStorageService.fileUploadPath;

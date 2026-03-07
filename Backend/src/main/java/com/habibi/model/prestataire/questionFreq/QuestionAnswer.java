@@ -1,6 +1,7 @@
 package com.habibi.model.prestataire.questionFreq;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -9,7 +10,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-
+@AllArgsConstructor
 @Entity
 @Table(
         name = "question_answers",
@@ -38,6 +39,8 @@ public class QuestionAnswer {
     private String value;
 
 
-    public QuestionAnswer(PrestataireFaqProfile profile, QuestionDefinition def) {
+    public QuestionAnswer(PrestataireFaqProfile faqProfile, QuestionDefinition questionDefinition) {
+        this.faqProfile = faqProfile;
+        this.questionDefinition = questionDefinition;
     }
 }

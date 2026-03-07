@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { FaqProfileResponse } from 'src/app/pages/prestataire/components/Vitrine/model/faq-profile.models';
 
 @Component({
   selector: 'app-vitrine-content',
@@ -6,5 +7,6 @@ import { Component, Input } from '@angular/core';
   styleUrls: ['./vitrine-content.component.scss']
 })
 export class VitrineContentComponent {
-@Input() services!: string[];
+@Input() faqProfile!: FaqProfileResponse;
+@Input() informationsProfile:any 
 }

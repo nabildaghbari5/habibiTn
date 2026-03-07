@@ -29,7 +29,7 @@ const apiConfig: ApiConfig = {
   imports: [
     BrowserModule,
     AppRoutingModule,
-    LayoutsModule,
+    //LayoutsModule,
     FormsModule,
     ReactiveFormsModule,
     HttpClientModule,

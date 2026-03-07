@@ -71,6 +71,16 @@ public class ReseauxSociauxServiceImpl implements ReseauxSociauxService {
     }
 
     @Override
+    public ReseauxSociauxDto findByPrestataireId(Integer id) {
+        PrestataireProfile prestataireProfile = userContextService.getCurrentPrestataireProfile();
+        ReseauxSociaux reseauxSociaux = reseauxSociauxRepository
+                .findByPrestataireProfile_Id(prestataireProfile.getId());
+        return reseauxSociauxMapper.toDTO(reseauxSociaux);
+    }
+
+
+
+    @Override
     public ReseauxSociauxDto update(Integer integer, ReseauxSociauxDto dto) throws NotFoundException {
         return null;
     }

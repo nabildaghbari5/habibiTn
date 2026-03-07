@@ -1,88 +1,85 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { MediaItem } from '../../models/mediaItem';
 
 @Component({
   selector: 'app-vitrine-slider',
   templateUrl: './vitrine-slider.component.html',
   styleUrls: ['./vitrine-slider.component.scss']
 })
-export class VitrineSliderComponent implements OnInit, OnDestroy {
-  // Slider
-  currentSlide = 0;
- @Input() slides = [
-    { url: 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800&q=80', alt: 'Salon 1' },
-    { url: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80', alt: 'Salon 2' },
-    { url: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80', alt: 'Salon 3' },
-  ];
+export class VitrineSliderComponent implements OnChanges, OnDestroy {
 
-  // Phone reveal
-  phoneRevealed = false;
-  phoneNumber = '+216 71 234 567';
-  
-  // Rating
-  rating = 3.9;
-  reviewCount = 18;
-  stars = [1, 2, 3, 4, 5];
+  @Input() photosVedios: MediaItem[] = [];
+  @ViewChild('cardVideo') cardVideo!: ElementRef<HTMLVideoElement>;
+  @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
+  videoItem: MediaItem | null = null;
+  visiblePhotos: MediaItem[] = [];
+  extraPhotos: MediaItem[] = [];
+  extraCount = 0;
+  lightboxOpen = false;
+  lightboxIndex = 0;
+  videoModalOpen = false;
 
-  // Sticky panel visibility
-  isMobileMenuOpen = false;
+  private readonly MAX_VISIBLE_PHOTOS = 3;
 
-  // Services list
-  services = [
-    'Diététique et nutrition',
-    'Conseil en image',
-    'Quels services proposez-vous ?',
-    'Coiffure pour mariées',
-    'Coloration & Balayage',
-    'Soins capillaires premium',
-    'Extensions cheveux',
-    'Coupe & Styling homme'
-  ];
-
-  // Social links (placeholder hrefs)
-  socials = [
-    { icon: 'instagram', label: 'Instagram', href: '#', color: '#E1306C' },
-    { icon: 'facebook',  label: 'Facebook',  href: '#', color: '#1877F2' },
-    { icon: 'whatsapp', label: 'WhatsApp',  href: '#', color: '#25D366' },
-    { icon: 'tiktok',   label: 'TikTok',    href: '#', color: '#000000' },
-  ];
-
-  // Auto-slide interval
-  private sliderInterval: any;
-
-  ngOnInit() {
-    this.sliderInterval = setInterval(() => this.nextSlide(), 4500);
+  // ✅ Se déclenche à chaque fois que photosVedios change (y compris après l'appel API)
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['photosVedios'] && this.photosVedios?.length) {
+      this.processMedia();
+    }
   }
 
-  ngOnDestroy() {
-    clearInterval(this.sliderInterval);
+  ngOnDestroy(): void { }
+
+  private processMedia(): void {
+    this.videoItem = this.photosVedios.find(m => m.type === 'VIDEO') ?? null;
+    const photos = this.photosVedios.filter(m => m.type === 'PHOTO');
+    this.visiblePhotos = photos.slice(0, this.MAX_VISIBLE_PHOTOS);
+    this.extraPhotos = photos.slice(this.MAX_VISIBLE_PHOTOS);
+    this.extraCount = this.extraPhotos.length;
   }
 
-  prevSlide() {
-    this.currentSlide = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
-    this.resetInterval();
+  openVideoModal(): void {
+  // ✅ Mettre en pause la vidéo muette de la card
+  if (this.cardVideo?.nativeElement) {
+    this.cardVideo.nativeElement.pause();
   }
 
-  nextSlide() {
-    this.currentSlide = (this.currentSlide + 1) % this.slides.length;
+  this.videoModalOpen = true;
+
+  // ✅ Lancer le modal avec son
+  setTimeout(() => {
+    if (this.videoPlayer?.nativeElement) {
+      const video = this.videoPlayer.nativeElement;
+      video.currentTime = 0;
+      video.muted = false;
+      video.play().catch(err => console.warn('Autoplay bloqué:', err));
+    }
+  }, 100);
+}
+
+closeVideoModal(): void {
+  this.videoModalOpen = false;
+
+  // ✅ Reprendre la vidéo muette dans la card
+  setTimeout(() => {
+    if (this.cardVideo?.nativeElement) {
+      this.cardVideo.nativeElement.play();
+    }
+  }, 100);
+}
+
+  // ✅ L'URL est déjà construite dans le parent (decodeBase64), on la retourne directement
+  getImageSrc(item: MediaItem): string {
+    return item.url;
   }
 
-  goToSlide(i: number) {
-    this.currentSlide = i;
-    this.resetInterval();
+  getVideoSrc(item: MediaItem): string {
+    return item.url;
   }
 
-  resetInterval() {
-    clearInterval(this.sliderInterval);
-    this.sliderInterval = setInterval(() => this.nextSlide(), 4500);
-  }
-
-  getStarClass(index: number): string {
-    if (index < Math.floor(this.rating)) return 'star full';
-    if (index < this.rating) return 'star half';
-    return 'star empty';
-  }
-
-  revealPhone() {
-    this.phoneRevealed = true;
-  }
+  openLightbox(startIndex = 0): void { this.lightboxIndex = startIndex; this.lightboxOpen = true; }
+  closeLightbox(): void { this.lightboxOpen = false; }
+  prevPhoto(): void { this.lightboxIndex = (this.lightboxIndex - 1 + this.allPhotos.length) % this.allPhotos.length; }
+  nextPhoto(): void { this.lightboxIndex = (this.lightboxIndex + 1) % this.allPhotos.length; }
+  get allPhotos(): MediaItem[] { return [...this.visiblePhotos, ...this.extraPhotos]; }
 }

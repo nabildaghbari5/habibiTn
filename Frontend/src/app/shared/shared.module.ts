@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FooterComponent } from './components/footer/footer.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { UserTypeSelectionComponent } from './components/user-type-selection/user-type-selection.component';
+import { ServicesComponent } from './components/services/services.component';
 
 
 
@@ -10,7 +11,8 @@ import { UserTypeSelectionComponent } from './components/user-type-selection/use
   declarations: [
     NavbarComponent,
     FooterComponent,
-    UserTypeSelectionComponent 
+    UserTypeSelectionComponent,
+    ServicesComponent
   ],
   imports: [
     CommonModule
@@ -18,7 +20,8 @@ import { UserTypeSelectionComponent } from './components/user-type-selection/use
   exports: [
     NavbarComponent,
     FooterComponent,
-    UserTypeSelectionComponent // ✅ indispensable
+    UserTypeSelectionComponent, // ✅ indispensable
+    ServicesComponent
   ]
 })
 export class SharedModule { }

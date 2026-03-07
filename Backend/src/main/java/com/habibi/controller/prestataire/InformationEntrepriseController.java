@@ -1,6 +1,7 @@
 package com.habibi.controller.prestataire;
 
 import com.habibi.dto.prestataire.InformationEntrepriseDto;
+import com.habibi.dto.prestataire.PhotosVideosResponse;
 import com.habibi.exception.NotFoundException;
 import com.habibi.model.prestataire.InformationEntreprise;
 import com.habibi.service.InformationEntrepriseService;
@@ -9,6 +10,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/information_entreprise")
@@ -44,6 +47,13 @@ public class InformationEntrepriseController {
         return ResponseEntity.ok(dto);
     }
 
+    @GetMapping("/prestataire/{id}")
+    public ResponseEntity<InformationEntrepriseDto> findByPrestataireId(@PathVariable Integer id) {
+
+       InformationEntrepriseDto response = informationEntrepriseService.findByPrestataireId(id);
+
+        return ResponseEntity.ok(response);
+    }
 
 
 }

@@ -6,7 +6,7 @@
     <!-- LIGNE 1 : Slider pleine largeur -->
     <div class="row">
       <div class="col-12 vitrine-slider">
-        <app-vitrine-slider [slides]="slides"></app-vitrine-slider>
+        <app-vitrine-slider [photosVedios]="photosVedios"></app-vitrine-slider>
       </div>
     </div>
 
@@ -17,7 +17,8 @@
       <div class="col-12 col-lg-8">
         <main class="vitrine-main">
           <app-vitrine-content
-            [services]="services">
+            [informationsProfile]="informationsProfile"
+            [faqProfile]="faqProfile">
           </app-vitrine-content>
         </main>
       
@@ -30,7 +31,10 @@
             [rating]="rating"
             [reviewCount]="reviewCount"
             [socials]="socials"
-            [phoneNumber]="phoneNumber">
+            [informationsProfile]="informationsProfile"
+            [promotions]="promotions" 
+            [localisation]="localisation" 
+            >
           </app-vitrine-sidebar>
         </aside>
       </div>
@@ -39,3 +43,6 @@
 
   </div>
 </div>
+
+
+<app-services></app-services>

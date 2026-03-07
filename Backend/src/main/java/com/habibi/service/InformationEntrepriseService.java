@@ -5,4 +5,6 @@ import com.habibi.model.prestataire.InformationEntreprise;
 
 public interface InformationEntrepriseService extends BaseService<InformationEntrepriseDto, Integer >{
     InformationEntrepriseDto getByCurrentPrestataire();
+
+    InformationEntrepriseDto findByPrestataireId(Integer id);
 }

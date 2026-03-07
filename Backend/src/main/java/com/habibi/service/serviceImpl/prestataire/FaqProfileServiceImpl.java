@@ -48,13 +48,15 @@ public class FaqProfileServiceImpl implements FaqProfileService {
     public FaqProfileResponseDto getByCurrentPrestataire() {
 
         PrestataireProfile prestataireProfile = getCurrentPrestataireProfile();
-
+       // Appel 1 : charge le profil + answers + questionDefinitions
         PrestataireFaqProfile profile = faqProfileRepository
-                .findByPrestataireProfileIdWithDetails(prestataireProfile.getId())
+                .findByPrestataireProfileIdWithAnswers(prestataireProfile.getId())
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Profil FAQ non trouvé pour le prestataire id=" + prestataireProfile.getId()
                 ));
-
+        // Appel 2 : charge selectedServices sur la MÊME instance
+        // (Hibernate fusionne automatiquement car même id en session)
+        faqProfileRepository.findByPrestataireProfileIdWithServices(prestataireProfile.getId());
         // category dans PrestataireProfile est un String (ex: "photographe")
         // → on charge l'entité Category complète depuis le repository
         Category category = loadCategory(prestataireProfile.getCategory());
@@ -71,49 +73,43 @@ public class FaqProfileServiceImpl implements FaqProfileService {
     public FaqProfileResponseDto saveOrUpdate(FaqProfileRequestDto dto) {
 
         PrestataireProfile prestataireProfile = getCurrentPrestataireProfile();
-
-        // Charger la Category une seule fois — utilisée pour la validation ET le mapper
         String categoryId = prestataireProfile.getCategory();
         Category category = loadCategory(categoryId);
 
-        // Validation métier : minPrice <= maxPrice
         validatePricing(dto);
 
-        // Récupérer ou créer le profil FAQ
+        // Récupérer ou créer le profil
         PrestataireFaqProfile profile = faqProfileRepository
                 .findByPrestataireProfileId(prestataireProfile.getId())
                 .orElseGet(() -> {
-                    log.info("Création d'un nouveau profil FAQ pour prestataire id={}", prestataireProfile.getId());
                     PrestataireFaqProfile p = new PrestataireFaqProfile();
                     p.setPrestataireProfile(prestataireProfile);
                     return p;
                 });
 
-        // Pricing
+        // Pricing et services
         profile.setMinPrice(dto.getMinPrice());
         profile.setMaxPrice(dto.getMaxPrice());
-
-        // Services sélectionnés — validation d'appartenance à la catégorie
-        Set<CategoryService> selectedServices = resolveAndValidateServices(
-                dto.getSelectedServiceIds(), categoryId
+        profile.setSelectedServices(
+                resolveAndValidateServices(dto.getSelectedServiceIds(), categoryId)
         );
-        profile.setSelectedServices(selectedServices);
 
-        // Réponses aux questions — upsert
+        // ✅ ÉTAPE CRITIQUE : sauvegarder le profil EN PREMIER
+        // Cela génère l'ID en base → faq_profile_id sera non-null pour les réponses
+        PrestataireFaqProfile savedProfile = faqProfileRepository.save(profile);
+        faqProfileRepository.flush(); // Force l'INSERT immédiat, évite tout décalage
+
+        // Maintenant que savedProfile.getId() != null → les QuestionAnswer peuvent référencer cet ID
         if (dto.getAnswers() != null && !dto.getAnswers().isEmpty()) {
-            upsertAnswers(profile, dto.getAnswers(), categoryId);
-
+            upsertAnswers(savedProfile, dto.getAnswers(), categoryId);
+            faqProfileRepository.save(savedProfile); // Sauvegarde les réponses ajoutées
         }
 
-        PrestataireFaqProfile saved = faqProfileRepository.save(profile);
-        log.info("Profil FAQ sauvegardé id={} pour prestataire id={}", saved.getId(), prestataireProfile.getId());
-
-        // Recharger avec JOIN FETCH pour avoir toutes les collections hydratées
+        // Recharger avec JOIN FETCH pour la réponse complète
         PrestataireFaqProfile reloaded = faqProfileRepository
                 .findByPrestataireProfileIdWithDetails(prestataireProfile.getId())
-                .orElse(saved);
+                .orElse(savedProfile);
 
-        // ✅ CORRECTION 1 : on passe bien 'category' au mapper (manquait avant)
         return mapper.toResponseDto(reloaded, category);
     }
 

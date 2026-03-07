@@ -64,6 +64,15 @@ public class InformationEntrepriseServiceImpl  implements InformationEntrepriseS
         // Convertit en DTO
         return informationEntrepriseMapper.toDTO(info);
     }
+
+    @Override
+    public InformationEntrepriseDto findByPrestataireId(Integer id) {
+        PrestataireProfile prestataireProfile = userContextService.getCurrentPrestataireProfile();
+        InformationEntreprise info = informationEntrepriseRepository
+                .findByPrestataireProfile_Id(prestataireProfile.getId());
+        return informationEntrepriseMapper.toDTO(info);
+    }
+
     @Override
     @Transactional
     public InformationEntrepriseDto update(Integer id, InformationEntrepriseDto dto) throws NotFoundException {

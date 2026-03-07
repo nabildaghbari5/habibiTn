@@ -33,5 +33,10 @@ export class PhotoVideosService extends BaseService<any>{
   getMyDocuments(): Observable<any[]> {
   const url = this.getUrl() + '/me';
   return this.http.get<any[]>(url);
-}
+  }
+
+  getDocumentsByPrestataireId(id:number): Observable<any[]> {
+    const url = `${this.getUrl()}/prestataire/${id}`;   
+  return this.http.get<any[]>(url);
+  }
 }

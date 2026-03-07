@@ -28,4 +28,12 @@ public class ReseauxSociauxController {
         ReseauxSociauxDto dto = reseauxSociauxService.getByCurrentPrestataire();
         return ResponseEntity.ok(dto);
     }
+
+    @GetMapping("/prestataire/{id}")
+    public ResponseEntity<ReseauxSociauxDto> findByPrestataireId(@PathVariable Integer id) {
+
+        ReseauxSociauxDto response = reseauxSociauxService.findByPrestataireId(id);
+
+        return ResponseEntity.ok(response);
+    }
 }

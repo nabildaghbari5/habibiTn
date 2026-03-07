@@ -7,6 +7,7 @@ import { VitrineSliderComponent } from './components/vitrine-slider/vitrine-slid
 import { FormsModule } from '@angular/forms';
 import { VetrineRoutingModule } from './vetrine-routing.module';
 import { VetrineFaqComponent } from './components/vetrine-faq/vetrine-faq.component';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 
 
@@ -21,7 +22,8 @@ import { VetrineFaqComponent } from './components/vetrine-faq/vetrine-faq.compon
   imports: [
     CommonModule,
     VetrineRoutingModule,
-    FormsModule
+    FormsModule,
+    SharedModule
   ]
 })
 export class VetrineModule { }

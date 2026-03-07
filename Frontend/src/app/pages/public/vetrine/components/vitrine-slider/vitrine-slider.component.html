@@ -1,31 +1,124 @@
+<!-- ═══════════════════════════════════════════════════════
+     Gallery Grid
+══════════════════════════════════════════════════════════ -->
+<div class="gallery-grid" *ngIf="videoItem || visiblePhotos.length">
 
-
-<div class="gallery-grid">
+  <!-- ── LEFT : Video ─────────────────────────────────── -->
   <div class="main-image">
-    <div class="image-card">
-      <img src="assets/images/hero.png" alt="Main view">
-      <button class="video-badge">
-        <i class="bi bi-play-circle"></i>
-        Vidéo
-      </button>
-    </div>
-  </div>
-  <div class="secondary-images">
-    <div class="image-card">
-        <img src="assets/images/prestataire.png" alt="Main view">
-    </div>
-    <div class="row-images">
-      <div class="image-card">
-          <img src="assets/images/future.png" alt="Main view">
+    <div class="image-card" *ngIf="videoItem; else noVideo">
+  <video 
+    #cardVideo
+    [src]="getVideoSrc(videoItem)" 
+    preload="auto"
+    class="video-thumb"
+   
+    muted
+    loop
+    playsinline>
+  </video>
+  <button class="video-badge" (click)="openVideoModal()">
+    <i class="bi bi-play-circle-fill"></i>
+    Vidéo
+  </button>
+</div>
+    <ng-template #noVideo>
+      <div class="image-card" *ngIf="visiblePhotos[0]">
+        <img [src]="getImageSrc(visiblePhotos[0])" alt="Photo principale" (click)="openLightbox(0)">
       </div>
-      <div class="image-card">
-      <img src="assets/images/prestataire.png" alt="Main view">
-        <div class="more-photos">
+    </ng-template>
+  </div>
+
+  <!-- ── RIGHT : Photos ───────────────────────────────── -->
+  <div class="secondary-images">
+
+    <!-- Slot 1 -->
+    <div class="image-card" *ngIf="visiblePhotos[0]" (click)="openLightbox(0)">
+      <img [src]="getImageSrc(visiblePhotos[0])" alt="Photo 1">
+    </div>
+
+    <!-- Slots 2 & 3 (bottom row) -->
+    <div class="row-images">
+
+      <!-- Slot 2 -->
+      <div class="image-card" *ngIf="visiblePhotos[1]" (click)="openLightbox(1)">
+        <img [src]="getImageSrc(visiblePhotos[1])" alt="Photo 2">
+      </div>
+
+      <!-- Slot 3 : shows "+N" overlay if extra photos exist -->
+      <div class="image-card" *ngIf="visiblePhotos[2]" (click)="openLightbox(extraCount > 0 ? 3 : 2)">
+        <img [src]="getImageSrc(visiblePhotos[2])" alt="Photo 3">
+        <div class="more-photos" *ngIf="extraCount > 0">
           <i class="bi bi-images"></i>
-          +25
+          +{{ extraCount }}
         </div>
       </div>
+
     </div>
   </div>
 </div>
 
+<!-- ═══════════════════════════════════════════════════════
+     Lightbox Modal (all photos)
+══════════════════════════════════════════════════════════ -->
+<div class="lightbox-overlay" *ngIf="lightboxOpen" (click)="closeLightbox()">
+  <div class="lightbox-content" (click)="$event.stopPropagation()">
+
+    <!-- Close -->
+    <button class="lb-close" (click)="closeLightbox()">
+      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    <!-- Counter -->
+    <span class="lb-counter">{{ lightboxIndex + 1 }} / {{ allPhotos.length }}</span>
+
+    <!-- Image -->
+    <img [src]="getImageSrc(allPhotos[lightboxIndex])" alt="Photo {{ lightboxIndex + 1 }}" class="lb-image">
+
+    <!-- Navigation -->
+    <!-- Précédent -->
+    <button class="lb-nav lb-prev" (click)="prevPhoto()">
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+
+    <!-- Suivant -->
+    <button class="lb-nav lb-next" (click)="nextPhoto()">
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+
+    <!-- Thumbnails strip -->
+    <div class="lb-thumbnails">
+      <img *ngFor="let photo of allPhotos; let i = index" [src]="getImageSrc(photo)"
+        [class.active]="i === lightboxIndex" (click)="lightboxIndex = i" alt="Miniature {{ i + 1 }}">
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     Video Modal
+══════════════════════════════════════════════════════════ -->
+<!-- Video Modal -->
+<div class="lightbox-overlay" *ngIf="videoModalOpen" (click)="closeVideoModal()">
+  <div class="video-modal-content" (click)="$event.stopPropagation()">
+    <button class="lb-close" (click)="closeVideoModal()">
+      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <video
+      *ngIf="videoItem"
+      #videoPlayer
+      [src]="getVideoSrc(videoItem)"
+      controls
+      playsinline
+      class="video-player">
+    </video>
+  </div>
+</div>

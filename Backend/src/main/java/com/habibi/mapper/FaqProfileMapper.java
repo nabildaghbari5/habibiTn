@@ -60,7 +60,6 @@ public class FaqProfileMapper {
                 .collect(Collectors.toList());
 
         return FaqProfileResponseDto.builder()
-                .id(profile.getId())
                 .minPrice(profile.getMinPrice())
                 .maxPrice(profile.getMaxPrice())
                 .categoryId(category.getId())

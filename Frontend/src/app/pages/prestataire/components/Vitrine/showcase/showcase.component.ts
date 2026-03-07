@@ -23,7 +23,7 @@ export class ShowcaseComponent implements OnInit {
 
   // Observable pour le user complet
   user$: Observable<UserDto | null>;
-
+  prestataireId!:number|undefined;
   sections: ShowcaseSection[] = [
     {
       id: 'company-info',
@@ -84,7 +84,9 @@ export class ShowcaseComponent implements OnInit {
   ngOnInit(): void {
     // Synchroniser depuis backend au chargement du composant
     this.userService.getCurrentUserFromBackend().subscribe({
-      next: user => console.log('User complet:', user),
+      next: user => {
+        this.prestataireId=user.prestataireProfile?.id;
+      },
       error: err => console.warn('Impossible de récupérer le user:', err)
     });
 
@@ -125,9 +127,7 @@ export class ShowcaseComponent implements OnInit {
     return this.activeSection === sectionId;
   }
 
-  viewShowcase(): void {
-    // Rediriger vers la vue publique de la vitrine
-    // TODO: Implémenter la route publique
-    console.log('Voir ma Vitrine');
+  viewVetrine(): void {
+    this.router.navigate(['/vetrine/prestataire/' , this.prestataireId])
   }
 }

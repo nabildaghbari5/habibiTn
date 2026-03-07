@@ -26,8 +26,8 @@ export class LoginPrestataireComponent implements OnInit {
 
   private initializeForm(): void {
     this.loginForm = this.formBuilder.group({
-      emailOrPhone: ['', [Validators.required]],
-      password: ['', [Validators.required]]
+      emailOrPhone: ['+21623609464', [Validators.required]],
+      password: ['123456', [Validators.required]]
     });
   }
 

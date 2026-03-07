@@ -1,57 +1,45 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { Socials } from '../../models/Socials';
+import { Observable } from 'rxjs';
+import { UserDto } from 'src/app/core/models/user.model';
+import { UserService } from 'src/app/core/services/user/user.service';
 
 @Component({
   selector: 'app-vitrine-sidebar',
   templateUrl: './vitrine-sidebar.component.html',
   styleUrls: ['./vitrine-sidebar.component.scss']
 })
-export class VitrineSidebarComponent {
-@Input() rating!: number;
-@Input() reviewCount!: number;
-@Input()   socials = [
-    { icon: 'instagram', label: 'Instagram', href: '#', color: '#E1306C' },
-    { icon: 'facebook',  label: 'Facebook',  href: '#', color: '#1877F2' },
-    { icon: 'whatsapp', label: 'WhatsApp',  href: '#', color: '#25D366' },
-    { icon: 'tiktok',   label: 'TikTok',    href: '#', color: '#000000' },
-  ];
-
-@Input() phoneNumber!: string;
-
-
-
-  // Phone reveal
-  
-  // Rating
+export class VitrineSidebarComponent implements OnInit {
+  businessName!:any;
+  @Input() rating!: number;
+  @Input() reviewCount!: number;
+  @Input() socials!: Socials;
+  @Input() informationsProfile!: any;
+  @Input() promotions!: any;
+  @Input() localisation!: any;
+ 
+constructor(private userService: UserService,){
+}
   stars = [1, 2, 3, 4, 5];
-
-  // Sticky panel visibility
-  isMobileMenuOpen = false;
-
-  // Services list
-  services = [
-    'Diététique et nutrition',
-    'Conseil en image',
-    'Quels services proposez-vous ?',
-    'Coiffure pour mariées',
-    'Coloration & Balayage',
-    'Soins capillaires premium',
-    'Extensions cheveux',
-    'Coupe & Styling homme'
-  ];
-
 
 
   // Auto-slide interval
   private sliderInterval: any;
 
   ngOnInit() {
+     this.userService.getCurrentUserFromBackend().subscribe({
+      next: user => {
+        this.businessName=user.prestataireProfile?.businessName;
+      },
+      error: err => console.warn('Impossible de récupérer le user:', err)
+    });
   }
 
   ngOnDestroy() {
     clearInterval(this.sliderInterval);
   }
 
-
+ 
 
 
 

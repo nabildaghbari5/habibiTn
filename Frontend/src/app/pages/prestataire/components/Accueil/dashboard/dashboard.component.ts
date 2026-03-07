@@ -12,7 +12,7 @@ export class DashboardComponent implements OnInit {
   constructor(private prestataireService: PrestataireService) {}
   
   ngOnInit(): void {
-    this.loadDashboardData();
+    //this.loadDashboardData();
   }
   
   loadDashboardData(): void {

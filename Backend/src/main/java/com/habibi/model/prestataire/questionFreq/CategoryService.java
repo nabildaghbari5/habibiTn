@@ -15,15 +15,15 @@ public class CategoryService {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    @Column(nullable = false, length = 100)
+    private String name;
+    // UN SEUL mapping, explicite
+    @Column(name = "display_order")
+    private int displayOrder;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
-    @Column(nullable = false, length = 100)
-    private String name;
 
-    // UN SEUL mapping, explicite
-    @Column(name = "display_order")
-    private int displayOrder;
 }

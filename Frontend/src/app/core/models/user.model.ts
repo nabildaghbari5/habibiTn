@@ -27,7 +27,7 @@ export enum Role {
   CLIENT = 'CLIENT',
   PRESTATAIRE = 'PRESTATAIRE'
 }
-
+ 
 // Response DTOs
 
 export interface ClientProfileDto {

@@ -1,5 +1,8 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { Role } from 'src/app/core/models/user.model';
+import { AuthService } from 'src/app/core/services/auth.service';
+import { UserService } from 'src/app/core/services/user/user.service';
 
 interface SubMenuItem {
   label: string;
@@ -19,7 +22,7 @@ interface MenuItem {
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss']
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnInit {
 
 
   menuItems: MenuItem[] = [
@@ -217,15 +220,52 @@ export class NavbarComponent {
       submenu: []
     }
   ];
-
+  userConnected: any
+  prestataireId:number|undefined
+  isMenuOpen = false; // État du menu 
   mobileMenuOpen = false;
   activeDropdown: number | null = null;
   private hoverTimeout: any = null;
   showUserTypeModal = false;
   actionType: 'connexion' | 'inscription' | null = null;
 
-  constructor(private router: Router) { }
+  constructor(
+    private route: Router,
+    private userService: UserService,
+    private authService: AuthService
+  ) { }
+  ngOnInit(): void {
+    this.getConnectedUser();
+  }
 
+  getConnectedUser() {
+    this.userService.getCurrentUserFromBackend().subscribe({
+      next: user => {
+        this.userConnected = user;
+        if(user.role===Role.PRESTATAIRE){
+          this.prestataireId=user?.prestataireProfile?.id
+        }
+      },
+      error: err => console.warn('Impossible de récupérer le user:', err)
+    });
+  }
+
+  toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  logout() {
+    this.route.navigate(['/auth/login-prestataire']);
+    this.authService.logout();
+    this.isMenuOpen = false;
+  }
+  vitrine() {
+    this.route.navigate(['/vetrine/prestataire/' , this.prestataireId])
+    this.isMenuOpen = false;
+  }
+  profile(){
+    this.route.navigate(['/prestataire/dashboard'])
+  }
   toggleMobileMenu(): void {
     this.mobileMenuOpen = !this.mobileMenuOpen;
     if (!this.mobileMenuOpen) {
@@ -279,7 +319,7 @@ export class NavbarComponent {
   }
 
   inscriptionPrestataire() {
-    this.router.navigate(['auth/prestataire']);
+    this.route.navigate(['auth/prestataire']);
   }
 
   openInscriptionModal(): void {
@@ -297,24 +337,24 @@ export class NavbarComponent {
   }
 
   onUserTypeSelected(type: 'prestataire' | 'futur-marie'): void {
-  this.closeUserTypeModal();
+    this.closeUserTypeModal();
 
-  if (this.actionType === 'connexion') {
-    if (type === 'prestataire') {
-      this.router.navigate(['/auth/login-prestataire']);
-    } else { 
-      this.router.navigate(['/auth/login-future-marie']);
+    if (this.actionType === 'connexion') {
+      if (type === 'prestataire') {
+        this.route.navigate(['/auth/login-prestataire']);
+      } else {
+        this.route.navigate(['/auth/login-future-marie']);
+      }
     }
-  }
 
-  if (this.actionType === 'inscription') {
-    if (type === 'prestataire') {
-      this.router.navigate(['auth/prestataire']);
-    } else {
-      this.router.navigate(['/auth/futur-marie']);
+    if (this.actionType === 'inscription') {
+      if (type === 'prestataire') {
+        this.route.navigate(['auth/prestataire']);
+      } else {
+        this.route.navigate(['/auth/futur-marie']);
+      }
     }
+    this.actionType = null;
   }
-  this.actionType = null;
-}
 
 }

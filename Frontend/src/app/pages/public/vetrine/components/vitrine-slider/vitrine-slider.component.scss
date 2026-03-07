@@ -1,3 +1,5 @@
+// ── Grid ──────────────────────────────────────────────────────────────────
+
 .gallery-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -5,49 +7,61 @@
   height: auto;
 }
 
+// ── Image card ────────────────────────────────────────────────────────────
+
 .image-card {
   position: relative;
   overflow: hidden;
   border-radius: 16px;
   height: 100%;
   width: 100%;
-  border: 1px solid #a00d24; // ← Bordure rouge primaire
-  box-sizing: border-box; // pour que la bordure n’agrandisse pas le card
+  border: 1px solid #a00d24;
+  box-sizing: border-box;
+  cursor: pointer;
 
-  img {
+  img,
+  video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.3s ease;
   }
 
-  &:hover img {
+  &:hover img,
+  &:hover video {
     transform: scale(1.05);
   }
 
   &:hover {
-    border-color: #c8102e; // ← Bordure plus foncée au hover
+    border-color: #c8102e;
   }
 }
+
+// ── Main (video) ──────────────────────────────────────────────────────────
 
 .main-image {
   width: 100%;
   height: 635px;
   border-radius: 16px;
-  
+
   .image-card {
     height: 100%;
   }
 }
+
+.video-thumb {
+  pointer-events: none; // clicks go to the play button, not the video itself
+}
+
+// ── Secondary photos ──────────────────────────────────────────────────────
 
 .secondary-images {
   display: grid;
   grid-template-rows: 1fr 1fr;
   gap: 12px;
   height: 635px;
-  left: 953px;
   border-radius: 16px;
-  
+
   .image-card {
     height: 100%;
   }
@@ -57,11 +71,13 @@
   display: flex;
   gap: 12px;
   height: 100%;
+
+  .image-card {
+    flex: 1;
+  }
 }
 
-.row-images .image-card {
-  flex: 1;
-}
+// ── Badges ────────────────────────────────────────────────────────────────
 
 .video-badge {
   position: absolute;
@@ -75,11 +91,19 @@
   border: none;
   border-radius: 20px;
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, transform 0.15s;
+  z-index: 2;
+
+  i {
+    font-size: 18px;
+    color: #a00d24;
+  }
 
   &:hover {
     background: white;
+    transform: scale(1.04);
   }
 }
 
@@ -87,36 +111,204 @@
   position: absolute;
   inset: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  background: rgba(0, 0, 0, 0.4);
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.45);
   color: white;
-  font-size: 16px;
+  font-size: 18px;
+  font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s;
 
   &:hover {
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.6);
   }
 
   i {
-    font-size: 20px;
+    font-size: 28px;
   }
 }
+
+// ── Lightbox overlay ──────────────────────────────────────────────────────
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+// ── Lightbox content ──────────────────────────────────────────────────────
+
+.lightbox-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 90vw;
+  max-height: 90vh;
+  padding: 16px;
+}
+
+.lb-image {
+  width: 500px;
+  height: 500px;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.lb-counter {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.lb-close {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: white;
+  font-size: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: white;
+  font-size: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  &.lb-prev { left: -56px; }
+  &.lb-next { right: -56px; }
+}
+
+// ── Thumbnails strip ──────────────────────────────────────────────────────
+
+.lb-thumbnails {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 80vw;
+  padding-bottom: 4px;
+
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+  }
+
+  img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.55;
+    border: 2px solid transparent;
+    transition: opacity 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+
+    &.active,
+    &:hover {
+      opacity: 1;
+      border-color: #c8102e;
+    }
+  }
+}
+
+// ── Video modal ───────────────────────────────────────────────────────────
+
+.video-modal-content {
+  position: relative;
+  width: min(900px, 92vw);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+}
+
+.video-player {
+  width: 100%;
+  max-height: 80vh;
+  display: block;
+  outline: none;
+}
+
+// ── Responsive ────────────────────────────────────────────────────────────
 
 @media screen and (max-width: 768px) {
   .gallery-grid {
     grid-template-columns: 1fr;
   }
 
-  .row-images {
-    display: flex;
-    flex-direction: row;
-    gap: 8px;
+  .main-image,
+  .secondary-images {
+    height: auto;
   }
 
-  .row-images .image-card {
-    flex: 1;
+  .main-image .image-card {
+    height: 260px;
   }
+
+  .secondary-images {
+    height: auto;
+    grid-template-rows: 200px 140px;
+  }
+
+  .row-images {
+    flex-direction: row;
+    gap: 8px;
+    height: 140px;
+  }
+
+  .lb-nav.lb-prev { left: -44px; }
+  .lb-nav.lb-next { right: -44px; }
 }

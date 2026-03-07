@@ -11,4 +11,5 @@ public interface PhotosVideosService {
 
     List<PhotosVideosResponse> getDocumentsPrestataires();
 
+    List<PhotosVideosResponse> findByPrestataireId(Integer id);
 }

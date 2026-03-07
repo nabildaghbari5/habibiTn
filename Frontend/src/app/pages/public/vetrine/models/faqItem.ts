@@ -1,6 +1,6 @@
 
 export interface FaqItem {
-  id: string;
+  id: number;
   question: string;
   answer: string;
   isOpen: boolean;

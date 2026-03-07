@@ -1,62 +1,43 @@
+<!-- Contenu principal -->
+<div class="col-lg-12">
+  <main class="vitrine-main">
 
-      <!-- Contenu principal -->
-      <div class="col-lg-12">
-        <main class="vitrine-main">
+    <section class="info-section py-4">
+      <h2 class="section-title mb-4">Informations</h2>
+      <p class="section-text">{{informationsProfile.description}}</p>
+    </section>
 
-          <section class="info-section py-4">
-            <h2 class="section-title mb-4">Informations</h2>
-            <p class="section-text">Bienvenue chez Golden Coiffeur, votre salon de coiffure haut de gamme situé à Ariana, Manzah 6. Depuis plus de 10 ans, notre équipe de stylistes passionnés vous accompagne pour sublimer votre look avec des techniques modernes et des produits soigneusement sélectionnés. Que ce soit pour un rendez-vous quotidien ou un événement exceptionnel, nous mettons notre savoir-faire à votre service.</p>
-          </section>
+    <section class="more-info-section py-4">
+      <h2 class="section-title mb-4">Services proposés</h2>
 
-          <section class="more-info-section py-4">
-            <h2 class="section-title mb-4">Services proposés</h2>
-            <ul class="services-grid">
-              <li class="service-item">
-                <span class="checkmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
-                Coupe femme & homme
-              </li>
-              <li class="service-item">
-                <span class="checkmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
-                Coloration & mèches
-              </li>
-              <li class="service-item">
-                <span class="checkmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
-                Lissage brésilien
-              </li>
-              <li class="service-item">
-                <span class="checkmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
-                Soins capillaires
-              </li>
-              <li class="service-item">
-                <span class="checkmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
-                Coiffure de mariée
-              </li>
-              <li class="service-item">
-                <span class="checkmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
-                Extensions cheveux
-              </li>
-              <li class="service-item">
-                <span class="checkmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
-                Permanente & défrisage
-              </li>
-              <li class="service-item">
-                <span class="checkmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
-                Coaching beauté
-              </li>
-            </ul>
-          </section>
+      <!-- Aucun service sélectionné -->
+      <p *ngIf="!faqProfile?.selectedServices?.length" class="services-empty">
+        Aucun service renseigné pour le moment.
+      </p>
 
-           <section>
-              <app-vetrine-faq></app-vetrine-faq>
-           </section>
+      <ul class="services-grid" *ngIf="faqProfile?.selectedServices?.length">
+        <li class="service-item" *ngFor="let service of faqProfile.selectedServices">
+          <span class="checkmark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </span>
+          {{ service.name }} 
+        </li>
+      </ul>
+    </section>
 
-          <section class="reviews-section py-4">
-            <h2 class="section-title mb-4">Avis clients</h2>
-            <div class="reviews-placeholder">
-              <p>Aucun avis pour l'instant.<br>Soyez le premier à partager votre expérience !</p>
-              <button class="btn-review">Laisser un avis</button>
-            </div>
-          </section>
+    <section>
+      <app-vetrine-faq [faqProfile]="faqProfile"></app-vetrine-faq>
+    </section>
 
-        </main>
+    <section class="reviews-section py-4">
+      <h2 class="section-title mb-4">Avis clients</h2>
+      <div class="reviews-placeholder">
+        <p>Aucun avis pour l'instant.<br>Soyez le premier à partager votre expérience !</p>
+        <button class="btn-review">Laisser un avis</button>
       </div>
+    </section>
+
+  </main>
+</div>

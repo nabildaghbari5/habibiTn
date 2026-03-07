@@ -99,7 +99,6 @@ export class QuestionsFrequentesComponent implements OnInit, OnDestroy {
     .subscribe({
       next: ({ definition, profile }) => {
         this.categoryDefinition = definition;
-
         // Même logique que l'ancien initQuestionsForm() mais depuis le backend
         this.buildDynamicControls(definition);
 
@@ -132,6 +131,7 @@ export class QuestionsFrequentesComponent implements OnInit, OnDestroy {
   // Pré-remplissage du formulaire si un profil existe déjà en base
   // ---------------------------------------------------------------------------
   private prefillForm(profile: FaqProfileResponse): void {
+    console.log(":::::::::::::>>>>>>>>>>>>>>>>>" ,profile );
     this.faqForm.patchValue({
       minPrice: profile.minPrice ?? '',
       maxPrice: profile.maxPrice ?? ''
@@ -168,6 +168,7 @@ export class QuestionsFrequentesComponent implements OnInit, OnDestroy {
   // Soumission
   // ---------------------------------------------------------------------------
   onSubmit(): void {
+    debugger
     if (this.isSaving || !this.categoryDefinition) return;
 
     this.isSaving = true;

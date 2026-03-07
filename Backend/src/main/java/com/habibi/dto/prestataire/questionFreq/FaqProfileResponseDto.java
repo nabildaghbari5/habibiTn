@@ -16,7 +16,6 @@ import java.util.List;
 @AllArgsConstructor
 public class FaqProfileResponseDto {
 
-    private Integer id;
     private BigDecimal minPrice;
     private BigDecimal maxPrice;
     private String categoryId;

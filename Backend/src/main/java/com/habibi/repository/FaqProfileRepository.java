@@ -32,6 +32,26 @@ public interface FaqProfileRepository extends JpaRepository<PrestataireFaqProfil
         WHERE p.prestataireProfile.id = :prestataireProfileId
     """)
     Optional<PrestataireFaqProfile> findByPrestataireProfileIdWithDetails(
+            @Param("prestataireProfileId") Integer prestataireProfileId);
+
+    // Requête 1 : charge answers + leurs définitions
+    @Query("""
+        SELECT p FROM PrestataireFaqProfile p
+        LEFT JOIN FETCH p.answers a
+        LEFT JOIN FETCH a.questionDefinition
+        WHERE p.prestataireProfile.id = :prestataireProfileId
+    """)
+    Optional<PrestataireFaqProfile> findByPrestataireProfileIdWithAnswers(
+            @Param("prestataireProfileId") Integer prestataireProfileId
+    );
+
+    // Requête 2 : charge selectedServices (même entité, déjà en cache de session)
+    @Query("""
+        SELECT p FROM PrestataireFaqProfile p
+        LEFT JOIN FETCH p.selectedServices
+        WHERE p.prestataireProfile.id = :prestataireProfileId
+    """)
+    Optional<PrestataireFaqProfile> findByPrestataireProfileIdWithServices(
             @Param("prestataireProfileId") Integer prestataireProfileId
     );
 }
