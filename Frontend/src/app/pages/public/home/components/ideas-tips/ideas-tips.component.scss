@@ -1,0 +1,227 @@
+// ============================================================
+// IDEAS & TIPS — ideas-tips.component.scss
+// Section avec cartes circulaires d'idées et conseils
+// ============================================================
+
+$primary-red: #EA475F;
+$text-dark: #1c1c1c;
+$text-gray: #6b7280;
+$border-color: #e8e3db;
+
+.ideas-tips-section {
+  width: 100%;
+  padding: 60px 20px;
+  background-color: #faf9f7;
+
+  @media (min-width: 768px) {
+    padding: 80px 40px;
+  }
+
+  @media (min-width: 1200px) {
+    padding: 100px 60px;
+  }
+}
+
+// ── Grille de cartes ──────────────────────────────────────
+
+.ideas-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+
+  @media (min-width: 576px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 50px;
+  }
+
+  @media (min-width: 992px) {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+  }
+
+  @media (min-width: 1200px) {
+    gap: 32px;
+    margin-bottom: 60px;
+  }
+}
+
+// ── Carte idée ─────────────────────────────────────────────
+
+.idea-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+
+    .idea-card-image {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .idea-card-image img {
+      transform: scale(1.05);
+    }
+
+    .idea-card-title {
+      color: $primary-red;
+    }
+  }
+
+  @media (min-width: 768px) {
+    gap: 20px;
+  }
+}
+
+// ── Image circulaire ───────────────────────────────────────
+
+.idea-card-image {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #f0ece6;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  }
+}
+
+// ── Titre de la carte ─────────────────────────────────────
+
+.idea-card-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $text-dark;
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+  transition: color 0.25s ease;
+
+  @media (min-width: 768px) {
+    font-size: 1rem;
+  }
+
+  @media (min-width: 992px) {
+    font-size: 0.9375rem;
+  }
+}
+
+// ── Lien "Parcourir tous les articles" ─────────────────────
+
+.browse-all-container {
+  text-align: center;
+  margin-top: 20px;
+
+  @media (min-width: 768px) {
+    margin-top: 30px;
+  }
+
+  @media (min-width: 1200px) {
+    margin-top: 40px;
+  }
+}
+
+.browse-all-link {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: $primary-red;
+  text-decoration: none;
+  padding: 12px 24px;
+  transition: all 0.3s ease;
+  position: relative;
+
+  @media (min-width: 768px) {
+    font-size: 1.0625rem;
+    padding: 14px 28px;
+  }
+
+  @media (min-width: 1200px) {
+    font-size: 1.125rem;
+    padding: 16px 32px;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    background-color: $primary-red;
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+
+    @media (min-width: 768px) {
+      left: 28px;
+      right: 28px;
+    }
+
+    @media (min-width: 1200px) {
+      left: 32px;
+      right: 32px;
+    }
+  }
+
+  &:hover {
+    color: darken($primary-red, 10%);
+    transform: translateY(-2px);
+
+    &::after {
+      opacity: 0.6;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-red;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
+// ── Responsive ────────────────────────────────────────────
+
+@media (max-width: 575px) {
+  .ideas-cards-grid {
+    gap: 20px;
+  }
+
+  .idea-card {
+    gap: 12px;
+  }
+
+  .idea-card-title {
+    font-size: 0.8125rem;
+  }
+}

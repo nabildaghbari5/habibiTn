@@ -1,0 +1,275 @@
+// ============================================================
+// HONEYMOON PLANNER — honeymoon-planner.component.scss
+// Section avec carrousel de destinations pour la lune de miel
+// ============================================================
+
+$primary-red: #EA475F;
+$text-dark: #1c1c1c;
+$text-gray: #6b7280;
+$border-color: #e8e3db;
+
+.honeymoon-planner-section {
+  width: 100%;
+  padding: 60px 20px;
+  background-color: #faf9f7;
+
+  @media (min-width: 768px) {
+    padding: 80px 40px;
+  }
+
+  @media (min-width: 1200px) {
+    padding: 100px 60px;
+  }
+}
+
+// ── Wrapper carrousel ─────────────────────────────────────
+
+.destinations-cards-wrapper {
+  position: relative;
+
+  // Fondus sur les bords pour signaler le scroll horizontal
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 64px;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  &::before {
+    left: 0;
+    background: linear-gradient(to right, #faf9f7, transparent);
+  }
+
+  &::after {
+    right: 0;
+    background: linear-gradient(to left, #faf9f7, transparent);
+  }
+
+  @media (max-width: 768px) {
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}
+
+// ── Conteneur scroll ──────────────────────────────────────
+
+.destinations-cards-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  padding: 16px 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// ── Boutons de scroll ─────────────────────────────────────
+
+.scroll-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: none;
+  color: $primary-red;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.25s ease, transform 0.25s ease,
+              box-shadow 0.25s ease;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2.5;
+  }
+
+  &:hover {
+    background-color: #f5f5f5;
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 4px 12px rgba(234, 71, 95, 0.2);
+  }
+
+  &:active {
+    transform: translateY(-50%) scale(1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-red;
+    outline-offset: 3px;
+  }
+
+  &-left {
+    left: -22px;
+
+    @media (max-width: 768px) {
+      left: 8px;
+    }
+
+    @media (max-width: 480px) {
+      left: 4px;
+    }
+  }
+
+  &-right {
+    right: -22px;
+
+    @media (max-width: 768px) {
+      right: 8px;
+    }
+
+    @media (max-width: 480px) {
+      right: 4px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    width: 38px;
+    height: 38px;
+
+    svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    width: 34px;
+    height: 34px;
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    width: 30px;
+    height: 30px;
+
+    svg {
+      width: 13px;
+      height: 13px;
+    }
+  }
+}
+
+// ── Carte destination ─────────────────────────────────────
+
+.destination-card {
+  flex: 0 0 280px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+
+    .destination-card-image img {
+      transform: scale(1.07);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    flex: 0 0 260px;
+  }
+
+  @media (max-width: 768px) {
+    flex: 0 0 240px;
+  }
+
+  @media (max-width: 480px) {
+    flex: 0 0 220px;
+  }
+}
+
+.destination-card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #f0ece6;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  }
+}
+
+// ── Footer de la carte ─────────────────────────────────────
+
+.destination-card-footer {
+  background-color: #ffffff;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70px;
+
+  @media (min-width: 768px) {
+    padding: 24px;
+    min-height: 80px;
+  }
+}
+
+.destination-card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: $text-dark;
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+  transition: color 0.25s ease;
+
+  @media (min-width: 768px) {
+    font-size: 1.25rem;
+  }
+
+  @media (min-width: 1200px) {
+    font-size: 1.375rem;
+  }
+}
+
+// ── Responsive ────────────────────────────────────────────
+
+@media (max-width: 768px) {
+  .destinations-cards-wrapper {
+    margin-bottom: 0;
+  }
+}

@@ -1,21 +1,33 @@
+// ============================================================
+// NAVBAR — navbar.component.scss
+// Navigation principale avec menu déroulant et actions
+// ============================================================
+
+$primary-red: #EA475F;
+$dark-red: #6E0515;
+$text-dark: #1c1c1c;
+$text-gray: #6b7280;
+$border-color: #e8e3db;
+
 .navbar {
   background-color: #ffffff;
+  backdrop-filter: blur(12px);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   position: fixed;
   top: 0;
   z-index: 1000;
   width: 100%;
+  border-bottom: 1px solid $border-color;
    
   &-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 24px;
+    // Utilise la classe .section pour max-width et padding
+    // Override du margin-bottom de .section pour la navbar
+    margin-bottom: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     height: 80px;
     position: relative;
-    
   }
 
   &-logo {
@@ -27,23 +39,28 @@
       gap: 8px;
       text-decoration: none;
       color: inherit;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease;
 
       &:hover {
-        opacity: 0.8;
+        opacity: 0.85;
+        transform: scale(1.02);
+      }
+
+      &:active {
+        transform: scale(1);
       }
     }
 
     .logo-icon {
       width: 36px;
       height: 36px;
-      color: #d63948;
+      color: $primary-red;
     }
 
     .logo-text {
       font-size: 24px;
       font-weight: 700;
-      color: #1a1a1a;
+      color: $text-dark;
     }
   }
 
@@ -53,7 +70,27 @@
     gap: 48px;
     flex: 1;
     justify-content: space-between;
-    margin-left: 60px;
+    margin-left: 40px;
+
+    @media (min-width: 768px) {
+      margin-left: 48px;
+      gap: 40px;
+    }
+
+    @media (min-width: 1024px) {
+      margin-left: 56px;
+      gap: 44px;
+    }
+
+    @media (min-width: 1200px) {
+      margin-left: 60px;
+      gap: 48px;
+    }
+
+    @media (min-width: 1400px) {
+      margin-left: 80px;
+      gap: 56px;
+    }
   }
 
   &-actions {
@@ -76,7 +113,7 @@
   .enterprise-title {
     font-size: 18px;
     font-weight: 600;
-    background: linear-gradient(to right, #EA475F, #6E0515);
+    background: linear-gradient(to right, $primary-red, $dark-red);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -86,21 +123,26 @@
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.25s ease, transform 0.25s ease;
     display: inline-block;
 
     &:hover {
-      opacity: 0.8;
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
     }
   }
   
   .enterprise-link {
-    color: #d63948;
+    color: $primary-red;
     font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.25s ease;
     margin-right: 8px;
 
     &:hover {
@@ -132,35 +174,42 @@
 
   &.active {
     .menu-link {
-      color: #d63948;
+      color: $primary-red;
+
+      &::after {
+        width: 100%;
+      }
     }
   }
 }
 
 .menu-link {
-  color: #4a4a4a;
+  color: $text-dark;
   text-decoration: none;
   font-size: 15px;
   font-weight: 500;
   white-space: nowrap;
-  transition: color 0.2s ease;
+  transition: color 0.25s ease;
   position: relative;
   display: flex;
   align-items: center;
+  cursor: pointer;
+  padding: 8px 0;
 
   &:hover {
-    color: #d63948;
+    color: $primary-red;
   }
 
   &::after {
     content: '';
     position: absolute;
-    bottom: -4px;
+    bottom: 0;
     left: 0;
     width: 0;
     height: 2px;
-    background-color: #d63948;
-    transition: width 0.3s ease;
+    background: linear-gradient(to right, $primary-red, $dark-red);
+    transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border-radius: 1px;
   }
 
   &:hover::after {
@@ -185,11 +234,12 @@
   right: 0;
   width: 100%;
   background-color: #ffffff;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid $border-color;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   z-index: 999;
   overflow: hidden;
   transform: translateY(-20px);
@@ -204,26 +254,31 @@
   }
 
   .dropdown-header {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 24px 24px 16px;
-    border-bottom: 1px solid #f0f0f0;
+    // Utilise la classe .section pour max-width et padding
+    margin-bottom: 0;
+    padding-top: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid $border-color;
 
-    @media (min-width: 1024px) {
-      padding: 32px 32px 20px;
+    @media (min-width: 768px) {
+      padding-top: 32px;
+      padding-bottom: 20px;
     }
 
-    @media (min-width: 1400px) {
-      padding: 40px 40px 24px;
+    @media (min-width: 1200px) {
+      padding-top: 40px;
+      padding-bottom: 24px;
     }
   }
 
   .dropdown-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 24px;
-    font-weight: 700;
-    color: #1a1a1a;
+    font-weight: 600;
+    color: $text-dark;
     margin: 0;
     line-height: 1.2;
+    letter-spacing: -0.3px;
 
     @media (min-width: 1024px) {
       font-size: 28px;
@@ -235,32 +290,35 @@
   }
 
   .dropdown-content {
-    padding: 24px 24px 40px;
-    max-width: 1400px;
-    margin: 0 auto;
+    // Utilise la classe .section pour max-width et padding
+    margin-bottom: 0;
+    padding-top: 24px;
+    padding-bottom: 40px;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     gap: 32px 24px;
 
-    @media (min-width: 1024px) {
+    @media (min-width: 768px) {
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
       gap: 40px 32px;
-      padding: 32px 32px 48px;
+      padding-top: 32px;
+      padding-bottom: 48px;
     }
 
-    @media (min-width: 1400px) {
+    @media (min-width: 1200px) {
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 48px 40px;
-      padding: 40px 40px 56px;
+      padding-top: 40px;
+      padding-bottom: 56px;
     }
   }
 
   .submenu-link {
-    color: #1a1a1a;
+    color: $text-dark;
     text-decoration: none;
     font-size: 15px;
     font-weight: 500;
-    transition: all 0.2s ease;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -270,9 +328,13 @@
     position: relative;
 
     &:hover {
-      color: #d63948;
-      background-color: #fff5f6;
+      color: $primary-red;
+      background-color: rgba(234, 71, 95, 0.08);
       transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
     }
   }
 
@@ -291,18 +353,18 @@
   .submenu-icon {
     width: 32px;
     height: 32px;
-    color: #d63948;
+    color: $primary-red;
     stroke-width: 1.5;
-    transition: all 0.2s ease;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
 
   .submenu-link:hover .submenu-icon {
     transform: scale(1.1);
-    color: #d63948;
+    color: $primary-red;
   }
 
   .submenu-link:hover .submenu-icon-wrapper {
-    background-color: #fff5f6;
+    background-color: rgba(234, 71, 95, 0.08);
   }
 
   .submenu-label {
@@ -323,6 +385,13 @@
   flex-shrink: 0;
 }
 
+.btn:focus-visible,
+.menu-link:focus-visible,
+.submenu-link:focus-visible {
+  outline: 2px solid #EA475F;
+  outline-offset: 2px;
+}
+
 .btn {
   padding: 10px 24px;
   border: none;
@@ -335,32 +404,34 @@
   color: #ffffff;
 
   &-connexion {
-    background: linear-gradient(to right, #EA475F, #6E0515);
+    background: linear-gradient(to right, $primary-red, $dark-red);
     color: #ffffff;
 
     &:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(234, 71, 95, 0.4);
+      opacity: 0.95;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(234, 71, 95, 0.35);
     }
 
     &:active {
       transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(234, 71, 95, 0.3);
     }
   }
 
   &-inscription {
-    background: linear-gradient(to right, #EA475F, #6E0515);
+    background: linear-gradient(to right, $primary-red, $dark-red);
     color: #ffffff;
 
     &:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(234, 71, 95, 0.4);
+      opacity: 0.95;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(234, 71, 95, 0.35);
     }
 
     &:active {
       transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(234, 71, 95, 0.3);
     }
   }
 }
@@ -379,9 +450,13 @@
   .hamburger-line {
     width: 28px;
     height: 3px;
-    background-color: #4a4a4a;
+    background-color: $text-dark;
     border-radius: 2px;
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  &:hover .hamburger-line {
+    background-color: $primary-red;
   }
 
   &.active {
@@ -399,6 +474,34 @@
   }
 }
 
+.navbar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 900;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+
+  &.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 1280px) {
+  .navbar {
+    &-menu {
+      margin-left: 32px;
+      gap: 32px;
+    }
+  }
+
+  .menu-link {
+    font-size: 14px;
+  }
+}
+
 @media (max-width: 1024px) {
   .navbar {
     &-container {
@@ -406,13 +509,29 @@
     }
 
     &-menu {
-      margin-left: 30px;
+      margin-left: 24px;
       gap: 24px;
     }
   }
 
   .menu-list {
     gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #d63948 transparent;
+  }
+
+  .menu-list::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .menu-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .menu-list::-webkit-scrollbar-thumb {
+    background: $primary-red;
+    border-radius: 999px;
   }
 
   .menu-link {
@@ -446,7 +565,7 @@
   .navbar {
     &-container {
       height: 64px;
-      padding: 0 16px;
+      padding: 0 1rem;
     }
 
     &-logo {
@@ -470,7 +589,7 @@
       align-items: stretch;
       gap: 0;
       margin: 0;
-      padding: 24px;
+      padding: 24px 1rem;
       box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
       max-height: 0;
       overflow: hidden;
@@ -481,6 +600,14 @@
         max-height: calc(100vh - 64px);
         opacity: 1;
         overflow-y: auto;
+      }
+
+      @media (max-width: 480px) {
+        top: 60px;
+
+        &.mobile-open {
+          max-height: calc(100vh - 60px);
+        }
       }
     }
 
@@ -534,7 +661,9 @@
         }
 
         .dropdown-header {
-          padding: 16px 16px 12px;
+          margin-bottom: 0;
+          padding-top: 16px;
+          padding-bottom: 12px;
         }
 
         .dropdown-title {
@@ -542,7 +671,9 @@
         }
 
         .dropdown-content {
-          padding: 16px 16px 24px;
+          margin-bottom: 0;
+          padding-top: 16px;
+          padding-bottom: 24px;
           grid-template-columns: 1fr;
           gap: 12px;
         }
@@ -607,7 +738,9 @@
     }
 
     .dropdown-header {
-      padding: 16px 16px 12px;
+      margin-bottom: 0;
+      padding-top: 16px;
+      padding-bottom: 12px;
     }
 
     .dropdown-title {
@@ -615,7 +748,9 @@
     }
 
     .dropdown-content {
-      padding: 16px 16px 24px;
+      margin-bottom: 0;
+      padding-top: 16px;
+      padding-bottom: 24px;
       grid-template-columns: 1fr;
       gap: 12px;
     }
@@ -671,13 +806,32 @@
 @media (max-width: 480px) {
   .navbar {
     &-container {
-      padding: 0 12px;
+      padding: 0 1rem;
+      height: 60px;
     }
 
     &-logo {
+      .logo-link svg {
+        width: 120px;
+        height: 36px;
+      }
+
       .logo-text {
         font-size: 18px;
       }
     }
+  }
+
+  .mobile-menu-toggle {
+    padding: 6px;
+
+    .hamburger-line {
+      width: 24px;
+      height: 2.5px;
+    }
+  }
+
+  .dropdown-panel {
+    top: 60px;
   }
 }

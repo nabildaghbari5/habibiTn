@@ -1,0 +1,117 @@
+import { Component, ElementRef, ViewChild } from '@angular/core';
+
+interface Provider {
+  id: number;
+  name: string;
+  imageUrl: string;
+  rating: number;
+  reviewCount: number;
+  location: string;
+  price: number;
+  isFavorite: boolean;
+  isPremium: boolean;
+}
+
+interface Category {
+  id: number;
+  label: string;
+}
+
+@Component({
+  selector: 'app-selected-prestataires',
+  templateUrl: './selected-prestataires.component.html',
+  styleUrls: ['./selected-prestataires.component.scss']
+})
+export class SelectedPrestatairesComponent {
+
+  @ViewChild('cardsContainer', { static: false }) cardsContainer!: ElementRef;
+
+  providers: Provider[] = [
+    {
+      id: 1,
+      name: 'Golden Coiffeur',
+      imageUrl: 'assets/images/member.png',
+      rating: 3.9,
+      reviewCount: 18,
+      location: 'Ariana, Manzah 6',
+      price: 150,
+      isFavorite: true,
+      isPremium: true
+    },
+    {
+      id: 2,
+      name: 'Barber chop',
+        imageUrl: 'assets/images/member.png',
+      rating: 3.9,
+      reviewCount: 18,
+      location: 'Tunis, Centre ville',
+      price: 150,
+      isFavorite: false,
+      isPremium: true
+    },
+    {
+      id: 3,
+      name: 'Fleuriste Shop',
+      imageUrl: 'assets/images/member.png',
+      rating: 3.9,
+      reviewCount: 18,
+      location: 'Tunis, Centre ville',
+      price: 150,
+      isFavorite: false,
+      isPremium: true
+    },
+    {
+      id: 4,
+      name: 'Photographes',
+      imageUrl: 'assets/images/member.png',
+      rating: 3.9,
+      reviewCount: 18,
+      location: 'Tunis, Centre ville',
+      price: 150,
+      isFavorite: false,
+      isPremium: true
+    },
+    {
+      id: 5,
+      name: 'Traiteurs Tunis',
+      imageUrl: 'assets/images/member.png',
+      rating: 3.9,
+      reviewCount: 18,
+      location: 'Tunis, Centre ville',
+      price: 150,
+      isFavorite: false,
+      isPremium: true
+    }
+  ];
+
+  categories: Category[] = [
+    { id: 1, label: 'Fleurs de Mariage' },
+    { id: 2, label: 'Wedding Cake' },
+    { id: 3, label: 'Invitations' },
+    { id: 4, label: 'Hammam & Spa' },
+    { id: 5, label: 'Cadeaux aux invités' },
+    { id: 6, label: 'Cadeaux aux invités' }
+  ];
+
+  scrollCards(direction: number) {
+    if (this.cardsContainer) {
+      this.cardsContainer.nativeElement.scrollBy({
+        left: direction * 320,
+        behavior: 'smooth'
+      });
+    }
+  }
+
+  toggleFavorite(provider: Provider) {
+    provider.isFavorite = !provider.isFavorite;
+  }
+
+  getStars(rating: number): number[] {
+    return Array(5).fill(0).map((_, i) => i + 1);
+  }
+
+  isStarFilled(starIndex: number, rating: number): boolean {
+    return starIndex <= Math.round(rating);
+  }
+
+}

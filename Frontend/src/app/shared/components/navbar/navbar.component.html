@@ -1,5 +1,5 @@
 <nav class="navbar">
-  <div class="navbar-container">
+  <div class="section navbar-container">
     <div class="navbar-logo">
       <a href="#" class="logo-link">
         <svg width="150" height="45" viewBox="0 0 174 51" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -88,10 +88,10 @@
           <div *ngIf="item.submenu && item.submenu.length > 0" class="dropdown-panel"
             [class.active]="activeDropdown === i" [class.mobile-active]="activeDropdown === i && mobileMenuOpen"
             (mouseenter)="onMouseEnter(i)" (mouseleave)="onMouseLeave()">
-            <div class="dropdown-header">
+            <div class="section dropdown-header">
               <h3 class="dropdown-title">{{ item.label }}</h3>
             </div>
-            <div class="dropdown-content">
+            <div class="section dropdown-content">
               <a *ngFor="let subItem of item.submenu" [href]="subItem.link" class="submenu-link"
                 (click)="closeDropdown()">
                 <div class="submenu-icon-wrapper">
@@ -153,6 +153,8 @@
     </div>
   </div>
 </nav>
+
+
 
 <app-user-type-selection *ngIf="showUserTypeModal" (close)="closeUserTypeModal()"
   (userTypeSelected)="onUserTypeSelected($event)">

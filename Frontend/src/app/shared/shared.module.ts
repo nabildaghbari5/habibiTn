@@ -4,6 +4,7 @@ import { FooterComponent } from './components/footer/footer.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { UserTypeSelectionComponent } from './components/user-type-selection/user-type-selection.component';
 import { ServicesComponent } from './components/services/services.component';
+import { SelectedPrestatairesComponent } from './components/selected-prestataires/selected-prestataires.component';
 
 
 
@@ -12,7 +13,8 @@ import { ServicesComponent } from './components/services/services.component';
     NavbarComponent,
     FooterComponent,
     UserTypeSelectionComponent,
-    ServicesComponent
+    ServicesComponent,
+    SelectedPrestatairesComponent,
   ],
   imports: [
     CommonModule
@@ -21,7 +23,8 @@ import { ServicesComponent } from './components/services/services.component';
     NavbarComponent,
     FooterComponent,
     UserTypeSelectionComponent, // ✅ indispensable
-    ServicesComponent
+    ServicesComponent,
+    SelectedPrestatairesComponent,
   ]
 })
 export class SharedModule { }

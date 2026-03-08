@@ -1,14 +1,13 @@
-import { VetrineModule } from './vetrine/vetrine.module';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { MainComponent } from './components/main/main.component';
 
 const routes: Routes = [
- {
-    path:'',
-    component:MainComponent
-  },
-
+{
+    path: '',
+    loadChildren: () =>
+      import('./home/home.module').then(m => m.HomeModule)
+  }
+,
   {
     path: 'vetrine',
     loadChildren: () =>
