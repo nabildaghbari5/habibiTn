@@ -10,15 +10,14 @@ $border-color: #e8e3db;
 
 .ideas-tips-section {
   width: 100%;
-  padding: 60px 20px;
-  background-color: #faf9f7;
+  
 
   @media (min-width: 768px) {
-    padding: 80px 40px;
+    padding: 10px 40px;
   }
 
   @media (min-width: 1200px) {
-    padding: 100px 60px;
+    padding: 10px 60px;
   }
 }
 

@@ -2,59 +2,51 @@
   <div class="container-xl">
 
     <!-- Header -->
-    <div class="text-center mb-5">
+    <div class=".services-titlemb-5">
       <h2 class="services-title">Trouvez tous les prestataires dont vous avez besoin</h2>
       <p class="services-subtitle mx-auto mt-4">
-       Conctez-vous avec des professionnels du mariage chevronnés pour vous aider à donner vie à votre journée
+        Conctez-vous avec des professionnels du mariage chevronnés pour vous aider à donner vie à votre journée
       </p>
     </div>
 
     <!-- Carrousel -->
     <div class="services-cards-wrapper mb-5">
-      
-      <button class="scroll-button scroll-button-left"
-              aria-label="Défiler gauche"
-              (click)="scrollCards(-1)">
+
+      <button class="scroll-button scroll-button-left" aria-label="Défiler gauche" (click)="scrollCards(-1)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M15 18L9 12L15 6"/>
+          <path d="M15 18L9 12L15 6" />
         </svg>
       </button>
 
       <div class="services-cards-container" #cardsContainer>
         <div class="service-card" *ngFor="let service of services">
           <div class="service-card-image">
-            <div class="card-placeholder"
-                 [ngStyle]="{ background: service.gradient }">
+            <div class="card-placeholder" [ngStyle]="{ background: service.gradient }">
               {{ service.icon }}
             </div>
           </div>
           <div class="service-card-content">
-            <h3 class="service-card-title">{{ service.title }}</h3>
+            <h6 class="service-card-title">{{ service.title }}</h6>
             <p class="service-card-description">{{ service.description }}</p>
           </div>
         </div>
       </div>
 
-      <button class="scroll-button scroll-button-right"
-              aria-label="Défiler droite"
-              (click)="scrollCards(1)">
+      <button class="scroll-button scroll-button-right" aria-label="Défiler droite" (click)="scrollCards(1)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M9 18L15 12L9 6"/>
+          <path d="M9 18L15 12L9 6" />
         </svg>
       </button>
 
     </div>
 
     <!-- Catégories pills -->
-    <div class="d-flex flex-wrap justify-content-center gap-2">
-      <button
-        *ngFor="let cat of categories"
-        class="category-button"
-        [class.is-active]="activeCategory === cat"
-        (click)="setActive(cat)">
+    <div class="categories-container">
+      <button *ngFor="let cat of categories" class="category-button">
         {{ cat }}
       </button>
     </div>
+
 
   </div>
 </section>
