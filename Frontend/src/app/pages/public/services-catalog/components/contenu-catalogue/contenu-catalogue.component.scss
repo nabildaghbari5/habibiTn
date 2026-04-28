@@ -1,0 +1,26 @@
+.contenu-catalogue {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.contenu-catalogue__sidebar {
+  position: sticky;
+  top: 1rem;
+}
+
+.contenu-catalogue__principal {
+  min-width: 0;
+}
+
+@media (max-width: 991.98px) {
+  .contenu-catalogue {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .contenu-catalogue__sidebar {
+    position: static;
+  }
+}

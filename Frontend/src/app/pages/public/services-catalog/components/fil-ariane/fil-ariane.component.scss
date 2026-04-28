@@ -1,0 +1,50 @@
+@import '../../catalogue-tokens';
+
+.fil-ariane {
+  margin-bottom: 1.25rem;
+}
+
+.fil-ariane__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+.fil-ariane__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: $catalogue-text-muted;
+}
+
+.fil-ariane__link {
+  color: $catalogue-text-muted;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $catalogue-burgundy;
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $catalogue-burgundy;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+.fil-ariane__sep {
+  color: #cbd5e1;
+  user-select: none;
+}
+
+.fil-ariane__current {
+  color: #94a3b8;
+  font-weight: 500;
+}

@@ -1,9 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
 import { Observable } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { UserDto } from 'src/app/core/models/user.model';
-import { AuthService } from 'src/app/core/services/auth.service';
 import { UserService } from 'src/app/core/services/user/user.service';
 
 interface ShowcaseSection {
@@ -20,6 +19,10 @@ interface ShowcaseSection {
   styleUrls: ['./showcase.component.scss']
 })
 export class ShowcaseComponent implements OnInit {
+  @ViewChild('showcaseSidebarToggleEl')
+  private showcaseSidebarToggleEl?: ElementRef<HTMLInputElement>;
+
+  private readonly mobileBreakpointPx = 768;
 
   // Observable pour le user complet
   user$: Observable<UserDto | null>;
@@ -99,6 +102,7 @@ export class ShowcaseComponent implements OnInit {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
         this.updateActiveSectionFromRoute();
+        this.closeMobileSidebar();
       });
   }
 
@@ -121,6 +125,7 @@ export class ShowcaseComponent implements OnInit {
   onSectionClick(section: ShowcaseSection): void {
     this.activeSection = section.id;
     this.navigateToSection(section.route);
+    this.closeMobileSidebar();
   }
 
   isActive(sectionId: string): boolean {
@@ -129,5 +134,12 @@ export class ShowcaseComponent implements OnInit {
 
   viewVetrine(): void {
     this.router.navigate(['/vetrine/prestataire/' , this.prestataireId])
+  }
+
+  private closeMobileSidebar(): void {
+    if (typeof window === 'undefined') return;
+    if (!window.matchMedia(`(max-width: ${this.mobileBreakpointPx}px)`).matches) return;
+    const el = this.showcaseSidebarToggleEl?.nativeElement;
+    if (el) el.checked = false;
   }
 }

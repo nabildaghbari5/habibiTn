@@ -1,0 +1,30 @@
+<section class="mariage-par-ville" aria-labelledby="mariage-par-ville-heading">
+  <div class="section">
+
+    <div class="mb-5">
+      <h2 class="services-title">  Organisez votre mariage dans votre ville</h2>
+    </div>
+
+
+    <div class="mariage-par-ville__grid" role="list">
+      <article
+        *ngFor="let city of cities"
+        class="city-card"
+        role="listitem"
+      >
+        <div class="city-card__media">
+          <img
+            [src]="city.imageSrc"
+            [alt]="city.imageAlt"
+            loading="lazy"
+            width="400"
+            height="300"
+          />
+        </div>
+        <div class="city-card__footer">
+          <h3 class="city-card__label">{{ city.label }}</h3>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,6 +1,27 @@
 <div class="showcase-container">
+  <!-- Mobile drawer toggle (CSS only) -->
+  <input
+    id="showcaseSidebarToggle"
+    class="showcase-sidebar-toggle"
+    type="checkbox"
+    #showcaseSidebarToggleEl
+    aria-hidden="true"
+  />
+  <label
+    for="showcaseSidebarToggle"
+    class="showcase-backdrop"
+    aria-hidden="true"
+  ></label>
+
   <!-- Sidebar Navigation -->
   <aside class="showcase-sidebar">
+    <div class="showcase-sidebar-mobile-top">
+      <div class="showcase-sidebar-mobile-title">Navigation</div>
+      <label for="showcaseSidebarToggle" class="showcase-sidebar-close" aria-label="Fermer le menu">
+        ✕
+      </label>
+    </div>
+
     <!-- Company Card -->
     <div class="company-card">
       <div class="company-name" *ngIf="user$ | async as user">{{ user.prestataireProfile?.businessName }}</div>
@@ -23,6 +44,12 @@
 
   <!-- Main Content Area -->
   <main class="showcase-content">
+    <div class="showcase-mobile-header">
+      <label for="showcaseSidebarToggle" class="showcase-burger" aria-label="Ouvrir le menu">
+        Menu
+      </label>
+      <div class="showcase-mobile-header-title">Ma vitrine</div>
+    </div>
     <router-outlet></router-outlet>
   </main>
 </div>

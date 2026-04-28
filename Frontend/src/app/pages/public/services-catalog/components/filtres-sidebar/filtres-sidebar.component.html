@@ -1,0 +1,69 @@
+<div class="filtres-sidebar">
+  <fieldset class="filtres-sidebar__groupe">
+    <legend class="filtres-sidebar__legends">Filtres spéciaux</legend>
+    <div class="filtres-sidebar__ligne">
+      <span class="filtres-sidebar__label" id="filtre-promotion-label">Promotion</span>
+      <button
+        type="button"
+        class="filtres-sidebar__switch"
+        [class.filtres-sidebar__switch--actif]="promotion"
+        role="switch"
+        [attr.aria-checked]="promotion"
+        aria-labelledby="filtre-promotion-label"
+        (click)="promotion = !promotion"
+      >
+        <span class="filtres-sidebar__switch-thumb"></span>
+      </button>
+    </div>
+    <div class="filtres-sidebar__ligne">
+      <span class="filtres-sidebar__label" id="filtre-reco-label">Recommandés</span>
+      <button
+        type="button"
+        class="filtres-sidebar__switch"
+        [class.filtres-sidebar__switch--actif]="recommandes"
+        role="switch"
+        [attr.aria-checked]="recommandes"
+        aria-labelledby="filtre-reco-label"
+        (click)="recommandes = !recommandes"
+      >
+        <span class="filtres-sidebar__switch-thumb"></span>
+      </button>
+    </div>
+  </fieldset>
+
+  <fieldset class="filtres-sidebar__groupe">
+    <legend class="filtres-sidebar__legend">Prix</legend>
+    <ul class="filtres-sidebar__options">
+      <li *ngFor="let t of tranchesPrix" class="filtres-sidebar__option">
+        <label class="filtres-sidebar__check-label">
+          <input
+            type="checkbox"
+            class="filtres-sidebar__checkbox"
+            [checked]="t.coche"
+            (change)="t.coche = $any($event.target).checked"
+          />
+          <span class="filtres-sidebar__check-ui" aria-hidden="true"></span>
+          <span>{{ t.libelle }}</span>
+        </label>
+      </li>
+    </ul>
+  </fieldset>
+
+  <fieldset class="filtres-sidebar__groupe">
+    <legend class="filtres-sidebar__legend">Type du Service</legend>
+    <ul class="filtres-sidebar__options">
+      <li *ngFor="let s of typesService" class="filtres-sidebar__option">
+        <label class="filtres-sidebar__check-label">
+          <input
+            type="checkbox"
+            class="filtres-sidebar__checkbox"
+            [checked]="s.coche"
+            (change)="s.coche = $any($event.target).checked"
+          />
+          <span class="filtres-sidebar__check-ui" aria-hidden="true"></span>
+          <span>{{ s.libelle }}</span>
+        </label>
+      </li>
+    </ul>
+  </fieldset>
+</div>

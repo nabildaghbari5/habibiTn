@@ -1,29 +1,96 @@
+/* Navbar fixe : hauteur alignée sur main-layout navbar (80px) + marge pour le sticky */
+.vitrine-page {
+  margin-top: 50px;
+  --vitrine-nav-height: 80px;
+  --vitrine-sticky-top: calc(var(--vitrine-nav-height) + 12px + env(safe-area-inset-top, 0px));
+}
 
-/* Wrapper */
+/* Remplace le padding-top de .section--spaced pour compenser la navbar fixe */
+.section.section--spaced.vitrine-page {
+  padding-top: calc(var(--vitrine-nav-height) + 1.25rem);
+}
+
 .vitrine-wrapper {
   max-width: 1400px;
+  overflow: visible;
 }
 
-/* Slider */
+/* Row flex : les deux colonnes ont la même hauteur (stretch) */
+.vitrine-layout {
+  min-width: 0;
+  overflow: visible;
+}
+
+.vitrine-main-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: auto;
+}
+
 .vitrine-slider {
   width: 100%;
+  flex-shrink: 0;
 }
 
-/* Main */
 .vitrine-main {
+  min-width: 0;
+  margin-top: 1.5rem;
+
+  @media (min-width: 992px) {
+    margin-top: 1.25rem;
+  }
+}
+
+/* Colonne sidebar : même hauteur que la colonne gauche (stretch sur la row) */
+.vitrine-sidebar-col {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-width: 0;
+  position: relative;
+  z-index: auto;
+} 
+
+.vitrine-sidebar-track {
+  flex: 1 1 auto;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
   min-width: 0;
 }
 
-/* Sidebar sticky */
-.vitrine-sidebar {
-  position: sticky;
-  top: 96px;
+/*
+  Sticky : suit le défilement vertical jusqu’à la fin de la section, aligné sous la navbar,
+  dans la colonne droite uniquement (pas de chevauchement avec le contenu).
+*/
+@media (min-width: 992px) {
+  .vitrine-sidebar-sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    top: var(--vitrine-sticky-top);
+    align-self: flex-start;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    z-index: 1;
+    max-height: calc(100vh - var(--vitrine-sticky-top) - 24px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-  .vitrine-sidebar {
-    position: relative;
-    top: unset;
+/* Une colonne : flux naturel, pas de sticky */
+@media (max-width: 991.98px) {
+  .vitrine-sidebar-sticky {
+    position: static;
+    top: auto;
+    max-height: none;
+    overflow: visible;
   }
 }

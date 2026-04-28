@@ -6,9 +6,8 @@
 }
 
 .footer-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 24px;
+  // `.section` gère les largeurs + padding responsive
+  margin-bottom: 0;
 }
 
 .footer-top {

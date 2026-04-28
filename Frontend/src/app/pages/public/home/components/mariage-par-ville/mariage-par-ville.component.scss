@@ -1,0 +1,118 @@
+// ============================================================
+// MARIAGE PAR VILLE — grille de destinations régionales
+// ============================================================
+
+$text-label: #4b5563;
+$card-radius: 10px;
+$card-gap: 20px;
+$shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+$shadow-card-hover: 0 12px 36px rgba(0, 0, 0, 0.12);
+
+.mariage-par-ville {
+  width: 100%;
+  background-color: #ffffff;
+
+  @media (min-width: 768px) {
+    padding: 25px 0 10px;
+  }
+
+  @media (min-width: 1200px) {
+    padding: 25px 0 10px;
+  }
+
+  @media (max-width: 767.98px) {
+    padding: 25px 0 10px;
+  }
+}
+
+.mariage-par-ville__header {
+  margin-bottom: 28px;
+
+  @media (min-width: 768px) {
+    margin-bottom: 36px;
+  }
+}
+
+.mariage-par-ville__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $card-gap;
+  align-items: stretch;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.city-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: #ffffff;
+  border-radius: $card-radius;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  transition:
+    transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-card-hover;
+
+    .city-card__media img {
+      transform: scale(1.05);
+    }
+  }
+
+  &:focus-within {
+    outline: 2px solid rgba(234, 71, 95, 0.45);
+    outline-offset: 3px;
+  }
+}
+
+.city-card__media {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: $card-radius $card-radius 0 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}
+
+.city-card__footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px 14px 20px;
+  background-color: #ffffff;
+}
+
+.city-card__label {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: $text-label;
+
+  @media (min-width: 992px) {
+    font-size: 1.0625rem;
+  }
+}

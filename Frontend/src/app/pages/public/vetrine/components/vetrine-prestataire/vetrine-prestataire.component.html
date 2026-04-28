@@ -1,49 +1,37 @@
-<br><br><br>
-
-<div class="section section--spaced">
+<section class="section section--spaced vitrine-page" aria-label="Vitrine prestataire">
   <div class="container-xl vitrine-wrapper">
-
-    <!-- LIGNE 1 : Slider pleine largeur -->
-    <div class="row">
-      <div class="col-12 vitrine-slider">
-        <app-vitrine-slider [photosVedios]="photosVedios"></app-vitrine-slider>
-      </div>
-    </div>
-
-    <!-- LIGNE 2 : Main + Sidebar -->
-    <div class="row mt-5">
-
-      <!-- Colonne principale -->
-      <div class="col-12 col-lg-8">
+    <!--
+      Desktop : slider + contenu (col 8) | sidebar (col 4), même hauteur de ligne.
+      La sidebar est sticky dans la colonne droite pour suivre le scroll du contenu.
+    -->
+    <div class="row vitrine-layout align-items-stretch g-4 g-lg-4">
+      <div class="col-12 col-lg-9 vitrine-main-col">
+        <div class="vitrine-slider">
+          <app-vitrine-slider [photosVedios]="photosVedios"></app-vitrine-slider>
+        </div>
         <main class="vitrine-main">
           <app-vitrine-content
             [informationsProfile]="informationsProfile"
             [faqProfile]="faqProfile">
           </app-vitrine-content>
         </main>
-      
       </div>
 
-      <!-- Sidebar -->
-      <div class="col-12 col-lg-4">
-        <aside class="vitrine-sidebar">
-          <app-vitrine-sidebar
-            [rating]="rating"
-            [reviewCount]="reviewCount"
-            [socials]="socials"
-            [informationsProfile]="informationsProfile"
-            [promotions]="promotions" 
-            [localisation]="localisation" 
-            >
-          </app-vitrine-sidebar>
-        </aside>
+      <div class="col-12 col-lg-3 vitrine-sidebar-col">
+        <div class="vitrine-sidebar-track">
+          <div class="vitrine-sidebar-sticky">
+            <app-vitrine-sidebar
+              [rating]="rating"
+              [reviewCount]="reviewCount"
+              [socials]="socials"
+              [informationsProfile]="informationsProfile"
+              [promotions]="promotions"
+              [localisation]="localisation">
+            </app-vitrine-sidebar>
+          </div>
+        </div>
       </div>
-
     </div>
-
   </div>
-</div>
+</section>
 
-
-<app-services></app-services>
-<app-selected-prestataires></app-selected-prestataires>

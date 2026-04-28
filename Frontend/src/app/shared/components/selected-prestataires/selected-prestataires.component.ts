@@ -81,6 +81,28 @@ export class SelectedPrestatairesComponent {
       price: 150,
       isFavorite: false,
       isPremium: true
+    },
+    {
+      id: 5,
+      name: 'Traiteurs Tunis',
+      imageUrl: 'assets/images/member.png',
+      rating: 3.9,
+      reviewCount: 18,
+      location: 'Tunis, Centre ville',
+      price: 150,
+      isFavorite: false,
+      isPremium: true
+    },
+    {
+      id: 5,
+      name: 'Traiteurs Tunis',
+      imageUrl: 'assets/images/member.png',
+      rating: 3.9,
+      reviewCount: 18,
+      location: 'Tunis, Centre ville',
+      price: 150,
+      isFavorite: false,
+      isPremium: true
     }
   ];
 
@@ -93,13 +115,17 @@ export class SelectedPrestatairesComponent {
     { id: 6, label: 'Cadeaux aux invités' }
   ];
 
-  scrollCards(direction: number) {
-    if (this.cardsContainer) {
-      this.cardsContainer.nativeElement.scrollBy({
-        left: direction * 320,
-        behavior: 'smooth'
-      });
+  /** Doit rester aligné avec `$providers-card-gap` dans selected-prestataires.component.scss */
+  private readonly cardScrollGapPx = 20;
+
+  scrollCards(dir: number) {
+    const el = this.cardsContainer?.nativeElement;
+    if (!el) {
+      return;
     }
+    const card = el.querySelector('.provider-card') as HTMLElement | null;
+    const step = card ? card.offsetWidth + this.cardScrollGapPx : 320;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
   }
 
   toggleFavorite(provider: Provider) {

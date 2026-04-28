@@ -1,0 +1,11 @@
+<section
+  class="liste-services"
+  [class.liste-services--photos]="modeAffichage === 'photos'"
+  aria-label="Liste des prestataires"
+>
+  <ul class="liste-services__liste" role="list">
+    <li *ngFor="let p of prestataires" class="liste-services__item" role="listitem">
+      <app-carte-service [prestataire]="p" [modeAffichage]="modeAffichage" />
+    </li>
+  </ul>
+</section>

@@ -53,6 +53,18 @@ export class ServicesComponent {
       description: 'Gastronomie sur mesure et expériences culinaires privées.',
       icon: '♚',
       gradient: 'linear-gradient(135deg,#253a3d,#3a5a5d)'
+    },
+    {
+      title: 'Traiteur & Chef',
+      description: 'Gastronomie sur mesure et expériences culinaires privées.',
+      icon: '♚',
+      gradient: 'linear-gradient(135deg,#253a3d,#3a5a5d)'
+    },
+    {
+      title: 'Traiteur & Chef',
+      description: 'Gastronomie sur mesure et expériences culinaires privées.',
+      icon: '♚',
+      gradient: 'linear-gradient(135deg,#253a3d,#3a5a5d)'
     }
   ];
 
@@ -65,11 +77,16 @@ export class ServicesComponent {
     'Traiteur'
   ];
 
+  private readonly cardScrollGapPx = 16;
+
   scrollCards(dir: number) {
-    this.cardsContainer.nativeElement.scrollBy({
-      left: dir * 320,
-      behavior: 'smooth'
-    });
+    const el = this.cardsContainer?.nativeElement;
+    if (!el) {
+      return;
+    }
+    const card = el.querySelector('.service-card') as HTMLElement | null;
+    const step = card ? card.offsetWidth + this.cardScrollGapPx : 320;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
   }
 
   setActive(category: string) {

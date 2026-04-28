@@ -1,0 +1,35 @@
+<section
+  class="categorie-mariage"
+  aria-labelledby="categorie-mariage-heading"
+>
+  <div class="section">
+
+    <div class="mb-5">
+      <h2 class="services-title"> Recherchez par catégorie pour trouvez votre équipe de mariage </h2>
+    </div>
+
+
+    <div class="categorie-mariage__list">
+      <section
+        *ngFor="let group of categories; let i = index"
+        class="categorie-mariage__group"
+        [attr.aria-labelledby]="'categorie-mariage-grp-' + i"
+      >
+        <h3 class="categorie-mariage__group-title" [id]="'categorie-mariage-grp-' + i">
+          {{ group.title }}
+        </h3>
+        <ul class="categorie-mariage__sublist">
+          <li *ngFor="let item of group.subcategories" class="categorie-mariage__subitem">
+            <a
+              class="categorie-mariage__link"
+              href="#"
+              (click)="$event.preventDefault()"
+            >
+              {{ item }}
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>

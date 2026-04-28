@@ -1,0 +1,63 @@
+@import '../../catalogue-tokens';
+
+.entete-resultats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.entete-resultats__titre {
+  font-family: Inter;
+  font-weight: 500;
+  font-style: Medium;
+  font-size: Static/Display Large/Size;
+  line-height: Static/Display Large/Line Height;
+  letter-spacing: Static/Display Large/Tracking;
+  margin: 0;
+  color: $catalogue-text;
+}
+
+.entete-resultats__vues {
+  display: inline-flex;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.entete-resultats__vue-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #cbd5e1;
+  color: #fff;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  &:hover:not(.entete-resultats__vue-btn--actif) {
+    background: #94a3b8;
+  }
+
+  &--actif {
+    background: $catalogue-burgundy;
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $catalogue-burgundy;
+    outline-offset: 2px;
+    z-index: 1;
+  }
+}
+
+.entete-resultats__vue-ic {
+  display: flex;
+  opacity: 0.95;
+}

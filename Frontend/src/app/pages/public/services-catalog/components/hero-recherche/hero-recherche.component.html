@@ -1,0 +1,57 @@
+<section class="hero-recherche" aria-label="Recherche de prestataires">
+  <div class="hero-recherche__background">
+    <img
+      src="assets/images/hero_service.png"
+      alt=""
+      loading="eager"
+      decoding="async" 
+    />
+  </div>
+
+  <div class="section hero-recherche__inner">
+    <div class="hero-recherche__content">
+      <form class="hero-recherche__form" (ngSubmit)="onSubmit($event)">
+        <div class="hero-recherche__field">
+          <span class="hero-recherche__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15zM21 21l-4.35-4.35"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <label class="visually-hidden" for="catalogue-q-categorie">Catégorie ou prestataire</label>
+          <input
+            id="catalogue-q-categorie"
+            class="hero-recherche__input"
+            type="search"
+            name="categorie"
+            placeholder="Catégorie ou Prestataire"
+            autocomplete="off"
+            [(ngModel)]="categorieOuPrestataire"
+          />
+        </div>
+
+        <div class="hero-recherche__divider" role="separator" aria-hidden="true"></div>
+
+        <div class="hero-recherche__field hero-recherche__field--lieu">
+          <label class="visually-hidden" for="catalogue-q-lieu">Lieu</label>
+          <input
+            id="catalogue-q-lieu"
+            class="hero-recherche__input"
+            type="text"
+            name="lieu"
+            placeholder="Où ?"
+            autocomplete="off"
+            [(ngModel)]="lieu"
+          />
+        </div>
+
+        <button class="hero-recherche__submit" type="submit">Recherche</button>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+<section class="contenu-catalogue" aria-labelledby="catalogue-titre-resultats">
+  <aside class="contenu-catalogue__sidebar" aria-label="Filtres de recherche">
+    <app-filtres-sidebar />
+  </aside>
+
+  <div class="contenu-catalogue__principal">
+    <app-entete-resultats
+      [titreCategorie]="titreCategorie"
+      [modeAffichage]="modeAffichage"
+      (modeAffichageChange)="onModeChange($event)"
+    />
+
+    <app-liste-services [modeAffichage]="modeAffichage" />
+
+    <app-pagination-catalogue />
+  </div>
+</section>

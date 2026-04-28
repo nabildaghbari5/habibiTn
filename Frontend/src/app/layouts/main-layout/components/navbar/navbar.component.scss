@@ -553,7 +553,7 @@ $border-color: #e8e3db;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .mobile-menu-toggle {
     display: flex;
   }
@@ -565,7 +565,6 @@ $border-color: #e8e3db;
   .navbar {
     &-container {
       height: 64px;
-      padding: 0 1rem;
     }
 
     &-logo {
@@ -806,7 +805,6 @@ $border-color: #e8e3db;
 @media (max-width: 480px) {
   .navbar {
     &-container {
-      padding: 0 1rem;
       height: 60px;
     }
 

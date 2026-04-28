@@ -1,0 +1,275 @@
+@import '../../catalogue-tokens';
+
+.carte-service {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  background: #fff;
+  border: 1px solid $catalogue-border;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.1);
+  }
+
+  &--photos {
+    flex-direction: column;
+
+    .carte-service__media {
+      aspect-ratio: 4 / 3;
+    }
+
+    .carte-service__img {
+      min-height: 200px;
+    }
+
+    .carte-service__pied {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+    }
+
+    .carte-service__contact {
+      width: 100%;
+    }
+  }
+}
+
+.carte-service__media {
+  position: relative;
+  flex: 0 0 42%;
+  max-width: 42%;
+  min-height: 200px;
+  background: #f1f5f9;
+
+  .carte-service--photos & {
+    flex: none;
+    max-width: none;
+    width: 100%;
+  }
+}
+
+.carte-service__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carte-service__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: $catalogue-burgundy;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.carte-service__favori {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.95);
+  color: $catalogue-burgundy-hover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, color 0.2s ease, background 0.2s ease;
+
+  svg {
+    display: block;
+    transform: rotate(0deg);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover {
+    transform: scale(1.06);
+  }
+
+  &--actif {
+    background: $catalogue-burgundy;
+    color: #fff;
+
+    svg {
+      transform: rotate(45deg);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $catalogue-burgundy;
+    outline-offset: 2px;
+  }
+}
+
+.carte-service__body {
+  flex: 1;
+  min-width: 0;
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.carte-service__titre {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: $catalogue-text;
+  line-height: 1.25;
+}
+
+.carte-service__meta {
+  margin-bottom: 0.65rem;
+}
+
+.carte-service__note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.35rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.carte-service__star {
+  color: $catalogue-star-empty;
+  font-size: 1rem;
+  line-height: 1;
+
+  &--plein {
+    color: $catalogue-star;
+  }
+}
+
+.carte-service__note-val {
+  font-weight: 600;
+  color: $catalogue-text;
+  margin-left: 0.15rem;
+}
+
+.carte-service__avis {
+  color: $catalogue-text-muted;
+}
+
+.carte-service__lieu {
+  margin: 0;
+  font-size: 0.88rem;
+  color: $catalogue-text-muted;
+}
+
+.carte-service__desc {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: $catalogue-text-muted;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.carte-service__pied {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.carte-service__offres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.carte-service__offre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: $catalogue-text-muted;
+
+  &--promo {
+    color: $catalogue-burgundy;
+    font-weight: 600;
+  }
+}
+
+.carte-service__offre-ic {
+  display: flex;
+  color: $catalogue-pink-accent;
+
+  .carte-service__offre--promo & {
+    color: $catalogue-burgundy;
+  }
+}
+
+.carte-service__contact {
+  padding: 0.55rem 1.75rem;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: $catalogue-burgundy;
+  color: #fff;
+  transition: background 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+
+ 
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $catalogue-burgundy;
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .carte-service:not(.carte-service--photos) {
+    flex-direction: column;
+
+    .carte-service__media {
+      flex: none;
+      max-width: none;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 180px;
+    }
+  }
+
+  .carte-service__body {
+    padding: 1.1rem 1rem;
+  }
+
+  .carte-service__pied {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .carte-service__contact {
+    width: 100%;
+  }
+}

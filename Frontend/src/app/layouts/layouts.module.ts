@@ -6,6 +6,9 @@ import { SharedModule } from '../shared/shared.module';
 import { RouterModule } from '@angular/router';
 import { ProviderLayoutComponent } from './provider-layout/provider-layout.component';
 import { ProviderNavbarComponent } from './provider-layout/components/provider-navbar/provider-navbar.component';
+import { NavbarComponent } from './main-layout/components/navbar/navbar.component';
+import { FooterComponent } from './main-layout/components/footer/footer.component';
+import { UserTypeSelectionComponent } from './main-layout/components/user-type-selection/user-type-selection.component';
 
 
 
@@ -14,7 +17,10 @@ import { ProviderNavbarComponent } from './provider-layout/components/provider-n
     MainLayoutComponent,
     AuthLayoutComponent,
     ProviderLayoutComponent,
-    ProviderNavbarComponent
+    ProviderNavbarComponent,
+    NavbarComponent,
+    FooterComponent,
+    UserTypeSelectionComponent, // ✅ indispensable
   ],
   imports: [
     CommonModule,

@@ -40,16 +40,50 @@ export class PrincessCornerComponent {
       id: 5,
       title: 'Soins',
       imageUrl: 'assets/images/member.png',
+    },
+    {
+      id: 5,
+      title: 'Soins',
+      imageUrl: 'assets/images/member.png',
+    },
+    {
+      id: 5,
+      title: 'Soins',
+      imageUrl: 'assets/images/member.png',
+    },
+    {
+      id: 5,
+      title: 'Soins',
+      imageUrl: 'assets/images/member.png',
+    },
+    {
+      id: 5,
+      title: 'Soins',
+      imageUrl: 'assets/images/member.png',
+    },
+    {
+      id: 5,
+      title: 'Soins',
+      imageUrl: 'assets/images/member.png',
+    },
+    {
+      id: 5,
+      title: 'Soins',
+      imageUrl: 'assets/images/member.png',
     }
   ];
 
+  /** Aligné avec `$category-card-gap` dans princess-corner.component.scss */
+  private readonly cardScrollGapPx = 20;
+
   scrollCards(direction: number) {
-    if (this.cardsContainer) {
-      this.cardsContainer.nativeElement.scrollBy({
-        left: direction * 280,
-        behavior: 'smooth'
-      });
+    const el = this.cardsContainer?.nativeElement as HTMLElement | undefined;
+    if (!el) {
+      return;
     }
+    const card = el.querySelector('.category-card') as HTMLElement | null;
+    const step = card ? card.offsetWidth + this.cardScrollGapPx : 280;
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
   }
 
 }

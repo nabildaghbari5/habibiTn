@@ -1,0 +1,16 @@
+<nav class="pagination-catalogue" aria-label="Pagination des résultats">
+  <ul class="pagination-catalogue__liste">
+    <li *ngFor="let p of pages" class="pagination-catalogue__item">
+      <button
+        type="button"
+        class="pagination-catalogue__num"
+        [class.pagination-catalogue__num--actif]="p === pageActive"
+        [attr.aria-current]="p === pageActive ? 'page' : null"
+        (click)="pageActive = p"
+      >
+        {{ p }}
+      </button>
+    </li>
+  </ul>
+  <button type="button" class="pagination-catalogue__suivant" (click)="onSuivant()">Suivant</button>
+</nav>

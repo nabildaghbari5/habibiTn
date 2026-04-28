@@ -1,0 +1,18 @@
+@import '../../catalogue-tokens';
+
+:host {
+  display: block;
+  background: $catalogue-bg-page;
+}
+
+.catalogue-services__corps {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+@media (max-width: 767.98px) {
+  .catalogue-services__corps {
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+  }
+}

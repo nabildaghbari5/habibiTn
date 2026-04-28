@@ -15,11 +15,11 @@ $bg-light: #f8f6f2;
   background-color: #ffffff;
 
   @media (min-width: 768px) {
-    padding: 10px 40px;
+    padding: 10px 0;
   }
 
   @media (min-width: 1200px) {
-    padding: 10px 60px;
+    padding: 10px 0;
   }
 }
 
@@ -82,18 +82,32 @@ $bg-light: #f8f6f2;
 
 // ── Conteneur scroll ──────────────────────────────────────
 
+$providers-card-gap: 20px;
+
 .providers-cards-container {
   display: flex;
-  gap: 20px;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: $providers-card-gap;
+  width: 100%;
+  min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
   padding: 16px 8px;
   scrollbar-width: none;
   -ms-overflow-style: none;
 
   &::-webkit-scrollbar {
     display: none;
+  }  
+
+  // Une carte visible à la fois : snap net sur mobile / petit écran
+  @media (max-width: 767px) {
+    scroll-snap-type: x mandatory;
+    padding-left: 12px;
+    padding-right: 12px;
   }
 }
 
@@ -196,8 +210,14 @@ $bg-light: #f8f6f2;
 
 // ── Carte prestataire ─────────────────────────────────────
 
+// Large desktop : 5 cartes visibles dans la ligne (scroll horizontal si plus de 5 items)
+$visible-5: 5;
+$gaps-5: $visible-5 - 1;
+
 .provider-card {
-  flex: 0 0 290px;
+  flex: 0 0 calc((100% - #{$gaps-5} * #{$providers-card-gap}) / #{$visible-5});
+  min-width: 0;
+  scroll-snap-align: start;
   border-radius: 16px;
   overflow: hidden;
   background-color: #ffffff;
@@ -220,16 +240,25 @@ $bg-light: #f8f6f2;
     }
   }
 
+  @media (max-width: 1199px) {
+    flex: 0 0 calc((100% - 3 * #{$providers-card-gap}) / 4);
+  }
+
   @media (max-width: 1024px) {
-    flex: 0 0 268px;
+    flex: 0 0 calc((100% - 2 * #{$providers-card-gap}) / 3);
   }
 
-  @media (max-width: 768px) {
-    flex: 0 0 248px;
+  // Tablette / écran moyen : 2 cartes visibles
+  @media (max-width: 1023px) and (min-width: 768px) {
+    flex: 0 0 calc((100% - 1 * #{$providers-card-gap}) / 2);
   }
 
-  @media (max-width: 480px) {
-    flex: 0 0 220px;
+  // Mobile & petits écrans : une carte par « page » de défilement
+  @media (max-width: 767px) {
+    flex: 0 0 100%;
+    max-width: 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
   }
 }
 

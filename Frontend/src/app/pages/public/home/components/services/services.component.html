@@ -1,25 +1,27 @@
 <section class="services py-5">
-  <div class="container-xl">
-
+  <div class="section">
     <!-- Header -->
-    <div class=".services-titlemb-5">
+    <div class="services-intro mb-5">
       <h2 class="services-title">Trouvez tous les prestataires dont vous avez besoin</h2>
       <p class="services-subtitle mx-auto mt-4">
         Conctez-vous avec des professionnels du mariage chevronnés pour vous aider à donner vie à votre journée
       </p>
     </div>
-
-    <!-- Carrousel -->
+    <!-- Carrousel (grille 5 colonnes ≥ lg, scroll horizontal sinon) -->
     <div class="services-cards-wrapper mb-5">
-
-      <button class="scroll-button scroll-button-left" aria-label="Défiler gauche" (click)="scrollCards(-1)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <button
+        type="button"
+        class="scroll-button scroll-button-left"
+        aria-label="Défiler vers la gauche"
+        (click)="scrollCards(-1)"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
           <path d="M15 18L9 12L15 6" />
         </svg>
       </button>
 
-      <div class="services-cards-container" #cardsContainer>
-        <div class="service-card" *ngFor="let service of services">
+      <div class="services-cards-container" #cardsContainer role="list">
+        <div class="service-card" *ngFor="let service of services" role="listitem">
           <div class="service-card-image">
             <div class="card-placeholder" [ngStyle]="{ background: service.gradient }">
               {{ service.icon }}
@@ -32,12 +34,16 @@
         </div>
       </div>
 
-      <button class="scroll-button scroll-button-right" aria-label="Défiler droite" (click)="scrollCards(1)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <button
+        type="button"
+        class="scroll-button scroll-button-right"
+        aria-label="Défiler vers la droite"
+        (click)="scrollCards(1)"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
           <path d="M9 18L15 12L9 6" />
         </svg>
       </button>
-
     </div>
 
     <!-- Catégories pills -->
@@ -45,7 +51,7 @@
       <button *ngFor="let cat of categories" class="category-button">
         {{ cat }}
       </button>
-    </div>
+    </div> 
 
 
   </div>

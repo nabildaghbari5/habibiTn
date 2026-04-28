@@ -11,7 +11,6 @@ const routes: Routes = [
     component: MainLayoutComponent,
     children: [
       { path: '', loadChildren: () => import('./pages/public/public.module').then(m => m.PublicModule) },
-      { path: 'admin', loadChildren: () => import('./pages/admin/admin.module').then(m => m.AdminModule) }
     ]
   },
 

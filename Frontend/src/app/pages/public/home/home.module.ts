@@ -8,6 +8,9 @@ import { PlanificationComponent } from './components/planification/planification
 import { IdeasTipsComponent } from './components/ideas-tips/ideas-tips.component';
 import { PrincessCornerComponent } from './components/princess-corner/princess-corner.component';
 import { HoneymoonPlannerComponent } from './components/honeymoon-planner/honeymoon-planner.component';
+import { ServicesComponent } from './components/services/services.component';
+import { MariageParVilleComponent } from './components/mariage-par-ville/mariage-par-ville.component';
+import { CategorieMariageComponent } from './components/categorie-mariage/categorie-mariage.component';
 
 
 @NgModule({
@@ -15,10 +18,12 @@ import { HoneymoonPlannerComponent } from './components/honeymoon-planner/honeym
     MainComponent,
     HeroComponent,
     PlanificationComponent,
-   
-    IdeasTipsComponent,
+    ServicesComponent,
+    IdeasTipsComponent,  
     PrincessCornerComponent,
     HoneymoonPlannerComponent,
+    MariageParVilleComponent,
+    CategorieMariageComponent
   ],
   imports: [
     CommonModule,

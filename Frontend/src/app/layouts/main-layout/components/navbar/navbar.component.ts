@@ -24,6 +24,7 @@ interface MenuItem {
 })
 export class NavbarComponent implements OnInit {
 
+  private readonly MOBILE_BREAKPOINT = 1024;
 
   menuItems: MenuItem[] = [
     {
@@ -235,7 +236,7 @@ export class NavbarComponent implements OnInit {
     private authService: AuthService
   ) { }
   ngOnInit(): void {
-    this.getConnectedUser();
+  //  this.getConnectedUser();
   }
 
   getConnectedUser() {
@@ -283,7 +284,7 @@ export class NavbarComponent implements OnInit {
   }
 
   onMouseEnter(index: number): void {
-    if (window.innerWidth > 768) {
+    if (window.innerWidth > this.MOBILE_BREAKPOINT) {
       if (this.hoverTimeout) {
         clearTimeout(this.hoverTimeout);
       }
@@ -292,7 +293,7 @@ export class NavbarComponent implements OnInit {
   }
 
   onMouseLeave(): void {
-    if (window.innerWidth > 768) {
+    if (window.innerWidth > this.MOBILE_BREAKPOINT) {
       this.hoverTimeout = setTimeout(() => {
         this.activeDropdown = null;
       }, 150);
@@ -313,7 +314,7 @@ export class NavbarComponent implements OnInit {
 
   @HostListener('window:resize', ['$event'])
   onResize(): void {
-    if (window.innerWidth > 768) {
+    if (window.innerWidth > this.MOBILE_BREAKPOINT) {
       this.mobileMenuOpen = false;
     }
   }

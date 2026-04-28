@@ -12,6 +12,11 @@ const routes: Routes = [
     path: 'vetrine',
     loadChildren: () =>
       import('./vetrine/vetrine.module').then(m => m.VetrineModule)
+  },
+  {
+    path: 'services-catalog',
+    loadChildren: () =>
+      import('./services-catalog/services-catalog.module').then(m => m.ServicesCatalogModule)
   }
 
 ];

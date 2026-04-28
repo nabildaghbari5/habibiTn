@@ -44,12 +44,14 @@ export class HoneymoonPlannerComponent {
   ]; 
 
   scrollCards(direction: number) {
-    if (this.cardsContainer) {
-      this.cardsContainer.nativeElement.scrollBy({
-        left: direction * 300,
-        behavior: 'smooth'
-      });
+    const el = this.cardsContainer?.nativeElement as HTMLElement | undefined;
+    if (!el) {
+      return;
     }
+    const card = el.querySelector('.destination-card') as HTMLElement | null;
+    const gap = 20;
+    const step = card ? card.offsetWidth + gap : el.clientWidth / 5;
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
   }
 
 }
