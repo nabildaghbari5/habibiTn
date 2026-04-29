@@ -352,6 +352,16 @@ $gaps-5: $visible-5 - 1;
   }
 }
 
+// Call to Action
+.planification-cta {
+  margin-top: 10px;
+  text-align: center;
+
+  @media (min-width: 768px) {
+    margin-top: 10px;
+  }
+}
+
 // ── Contenu carte ─────────────────────────────────────────
 
 .provider-card-content {
@@ -423,6 +433,32 @@ $gaps-5: $visible-5 - 1;
 
 
 
+.provider-promotion {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  color: $primary-red;
+  font-family: Inter;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.provider-promotion svg {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+}
+
+.provider-promotion-text {
+  font-family: Inter;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 11px;
+  line-height: 16.72px;
+  letter-spacing: 0%;
+}
+
 // ── Responsive ────────────────────────────────────────────
 
 @media (max-width: 768px) {
@@ -449,6 +485,17 @@ $gaps-5: $visible-5 - 1;
 
   .provider-name {
     font-size: 1rem;
+  }
+
+  .provider-promotion svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .provider-promotion-text {
+    font-size: 13px;
+    margin-top: 2px;
+    max-width: 200px;
   }
 
   .categories-container {

@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 
 interface Provider {
   id: number;
@@ -23,6 +23,22 @@ interface Category {
   styleUrls: ['./selected-prestataires.component.scss']
 })
 export class SelectedPrestatairesComponent {
+
+  @Input() title: string = 'Prestataires choisis';
+  @Input() subtitle: string = 'Découvrez les prestataires que nous avons sélectionnés pour la qualité de leurs services et leur fiabilité.';
+  @Input() showCategories: boolean = true;
+  @Input() showPalanificationCta: boolean = false;
+  @Input() showPrice: boolean = true;
+  @Input() showPromotion: boolean = false;
+  @Input() palanificationCtaText:string='ccc'
+  @Input() categories: Category[] = [
+    { id: 1, label: 'Fleurs de Mariage' },
+    { id: 2, label: 'Wedding Cake' },
+    { id: 3, label: 'Invitations' },
+    { id: 4, label: 'Hammam & Spa' },
+    { id: 5, label: 'Cadeaux aux invités' },
+    { id: 6, label: 'Cadeaux aux invités' }
+  ];
 
   @ViewChild('cardsContainer', { static: false }) cardsContainer!: ElementRef;
 
@@ -106,14 +122,6 @@ export class SelectedPrestatairesComponent {
     }
   ];
 
-  categories: Category[] = [
-    { id: 1, label: 'Fleurs de Mariage' },
-    { id: 2, label: 'Wedding Cake' },
-    { id: 3, label: 'Invitations' },
-    { id: 4, label: 'Hammam & Spa' },
-    { id: 5, label: 'Cadeaux aux invités' },
-    { id: 6, label: 'Cadeaux aux invités' }
-  ];
 
   /** Doit rester aligné avec `$providers-card-gap` dans selected-prestataires.component.scss */
   private readonly cardScrollGapPx = 20;

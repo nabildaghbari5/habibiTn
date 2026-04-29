@@ -485,3 +485,51 @@ ng-select.ng-select {
     font-size: 0.75rem;
   }
 }
+
+
+// Call to Action
+.planification-cta {
+  margin-top: 20px;
+  text-align: center;
+
+  @media (min-width: 768px) {
+    margin-top: 30px;
+  }
+}
+
+.cta-link {
+  font-family: Inter;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 400;
+  color: #EA475F;
+  text-decoration: none;
+  padding: 8px 8px;
+  transition: all 0.3s ease;
+  position: relative;
+
+  @media (min-width: 768px) {
+    font-size: 18px;
+    padding: 8px 8px;
+  }
+
+  @media (min-width: 1200px) {
+    font-size: 20px;
+    padding: 8px 8px;
+  }
+
+
+
+  &:hover {
+    color: #d63948;
+    transform: translateY(-2px);
+
+    &::after {
+      opacity: 0.6;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}

@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SelectedPrestatairesComponent } from './components/selected-prestataires/selected-prestataires.component';
+import { ServicesComponent } from './components/services/services.component';
 
 
 @NgModule({
@@ -8,10 +9,14 @@ import { SelectedPrestatairesComponent } from './components/selected-prestataire
     CommonModule,
   ],
   declarations: [
-    SelectedPrestatairesComponent
+    SelectedPrestatairesComponent,
+    ServicesComponent,
+
   ],
   exports: [
-    SelectedPrestatairesComponent
+    SelectedPrestatairesComponent,
+    ServicesComponent,
+
   ]
 
 })

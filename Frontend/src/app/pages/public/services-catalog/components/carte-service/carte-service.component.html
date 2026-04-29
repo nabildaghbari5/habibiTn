@@ -42,8 +42,9 @@
         <span *ngFor="let plein of etoilesPlein(prestataire.note)" class="carte-service__star" [class.carte-service__star--plein]="plein" aria-hidden="true">★</span>
         <span class="carte-service__note-val">{{ prestataire.note | number : '1.1-1' }}</span>
         <span class="carte-service__avis">({{ prestataire.nombreAvis }})</span>
+        <p class="carte-service__lieu">{{ prestataire.adresse }}</p>
       </div>
-      <p class="carte-service__lieu">{{ prestataire.adresse }}</p>
+     
     </div>
 
     <p class="carte-service__desc">{{ prestataire.description }}</p>

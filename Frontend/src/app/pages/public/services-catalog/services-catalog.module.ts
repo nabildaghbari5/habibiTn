@@ -14,6 +14,7 @@ import { ListeServicesComponent } from './components/liste-services/liste-servic
 import { CarteServiceComponent } from './components/carte-service/carte-service.component';
 import { PaginationCatalogueComponent } from './components/pagination-catalogue/pagination-catalogue.component';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { VoitureMariageComponent } from './components/voiture-mariage/voiture-mariage.component';
 
 @NgModule({
   declarations: [
@@ -25,7 +26,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
     EnteteResultatsComponent,
     ListeServicesComponent,
     CarteServiceComponent,
-    PaginationCatalogueComponent
+    PaginationCatalogueComponent,
+    VoitureMariageComponent
   ],
   imports: [
     CommonModule,

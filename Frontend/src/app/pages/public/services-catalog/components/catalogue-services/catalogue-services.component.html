@@ -7,7 +7,25 @@
     <app-contenu-catalogue [titreCategorie]="titrePage" />
   </div>
   
-  <app-selected-prestataires></app-selected-prestataires>
+  <app-selected-prestataires
+  [title]="'Autres prestataires qui peuvent vous intéresser'"
+  [subtitle]="''"
+  [showCategories]="false"
+  [showPalanificationCta]="true"
+  [palanificationCtaText]="'Les meilleurs prestataires,'"
+  [showPrice]="true"
+  [showPromotion]="false"
+  ></app-selected-prestataires>
 
+  <app-selected-prestataires
+  [title]="'Promotions qui peuvent vous intéresser'"
+  [subtitle]="''"
+  [showCategories]="false"
+  [showPalanificationCta]="true"
+  [palanificationCtaText]="'Voir toutes les promotions'"
+  [showPrice]="false"
+  [showPromotion]="true"
+  ></app-selected-prestataires>
+  <app-voiture-mariage></app-voiture-mariage>
 </main>
 
