@@ -4,6 +4,7 @@ import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component
 import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
 import { ProviderLayoutComponent } from './layouts/provider-layout/provider-layout.component';
 import { authGuard } from './core/guards/auth-guard.service';
+import { MariageLayoutComponent } from './layouts/mariage-layout/mariage-layout.component';
 
 const routes: Routes = [
   {
@@ -35,6 +36,17 @@ const routes: Routes = [
         path: '',
         loadChildren: () => import('./pages/prestataire/prestataire.module')
           .then(m => m.PrestataireModule)
+      }
+    ]
+  },
+  {
+    path: 'maraige',
+    component: MariageLayoutComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./pages/mariage/mariage.module')
+          .then(m => m.MariageModule)
       }
     ]
   }

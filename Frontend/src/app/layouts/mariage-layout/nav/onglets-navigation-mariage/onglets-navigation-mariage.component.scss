@@ -1,0 +1,62 @@
+
+.mariage-onglets {
+    display: flex;
+    gap: 28px;
+    align-items: flex-end;
+    padding: 14px 18px 0 18px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fff;
+  }
+
+  .onglet {
+    position: relative;
+    display: inline-flex;   
+    align-items: center;
+    gap: 10px;
+    padding: 10px 2px 12px;
+    text-decoration: none;
+    color: #2b2b2b;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .icone {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #9b9b9b;
+  }
+
+  .icone svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }  
+
+  .onglet.actif {
+    color: #d61b4a;
+  }
+
+  .onglet.actif .icone {
+    color: #d61b4a;
+  }
+
+  .onglet.actif::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: #d61b4a;
+    border-radius: 2px 2px 0 0;
+  }
+
+  @media (max-width: 768px) {
+    .mariage-onglets {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }

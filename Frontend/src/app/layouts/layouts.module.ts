@@ -9,6 +9,8 @@ import { ProviderNavbarComponent } from './provider-layout/components/provider-n
 import { NavbarComponent } from './main-layout/components/navbar/navbar.component';
 import { FooterComponent } from './main-layout/components/footer/footer.component';
 import { UserTypeSelectionComponent } from './main-layout/components/user-type-selection/user-type-selection.component';
+import { MariageLayoutComponent } from './mariage-layout/mariage-layout.component';
+import { OngletsNavigationMariageComponent } from './mariage-layout/nav/onglets-navigation-mariage/onglets-navigation-mariage.component';
 
 
 
@@ -20,7 +22,9 @@ import { UserTypeSelectionComponent } from './main-layout/components/user-type-s
     ProviderNavbarComponent,
     NavbarComponent,
     FooterComponent,
-    UserTypeSelectionComponent, // ✅ indispensable
+    UserTypeSelectionComponent,
+    MariageLayoutComponent,
+    OngletsNavigationMariageComponent 
   ],
   imports: [
     CommonModule,
